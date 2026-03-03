@@ -1,0 +1,252 @@
+"use client";
+
+import { useState, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Lightbulb, LayoutGrid, Globe, Check } from "lucide-react";
+import Navbar from "@/components/Navbar";
+import BusinessInputForm from "@/components/tool/BusinessInputForm";
+import NameResultsGrid from "@/components/tool/NameResultsGrid";
+import DomainResults from "@/components/tool/DomainResults";
+import type { FormData } from "@/components/tool/BusinessInputForm";
+import type { AiResult } from "@/components/tool/NameResultsGrid";
+import type { DomainResult } from "@/components/tool/DomainResults";
+
+/* ──────────────────────────────────────────────
+   Step indicator config
+   ────────────────────────────────────────────── */
+const steps = [
+  { num: 1, label: "Describe", icon: Lightbulb },
+  { num: 2, label: "Choose Names", icon: LayoutGrid },
+  { num: 3, label: "Check Domains", icon: Globe },
+];
+
+/* ──────────────────────────────────────────────
+   Page Component
+   ────────────────────────────────────────────── */
+export default function ToolPage() {
+  const [activeStep, setActiveStep] = useState(1);
+  const [formData, setFormData] = useState<FormData | null>(null);
+  const [aiResults, setAiResults] = useState<AiResult[]>([]);
+  const [selectedNames, setSelectedNames] = useState<string[]>([]);
+  const [domainResults, setDomainResults] = useState<DomainResult[]>([]);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [isChecking, setIsChecking] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  /* Step 1 → Step 2: call /api/generate-names */
+  const handleFormSubmit = useCallback(async (data: FormData) => {
+    setFormData(data);
+    setIsGenerating(true);
+    setError(null);
+
+    try {
+      const res = await fetch("/api/generate-names", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          businessDescription: data.businessDescription,
+          industry: data.industry,
+          vibe: data.vibe,
+        }),
+      });
+
+      const json = await res.json();
+
+      if (!res.ok) {
+        setError(json.error || "Failed to generate names");
+        return;
+      }
+
+      setAiResults(json.results);
+      setSelectedNames([]);
+      setActiveStep(2);
+    } catch {
+      setError("Network error. Please check your connection and try again.");
+    } finally {
+      setIsGenerating(false);
+    }
+  }, []);
+
+  /* Toggle name selection */
+  const handleToggleSelect = useCallback((name: string) => {
+    setSelectedNames((prev) =>
+      prev.includes(name)
+        ? prev.filter((n) => n !== name)
+        : [...prev, name]
+    );
+  }, []);
+
+  /* Step 2 → Step 3: call /api/check-domains */
+  const handleCheckDomains = useCallback(async () => {
+    setIsChecking(true);
+    setError(null);
+
+    try {
+      const res = await fetch("/api/check-domains", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ names: selectedNames }),
+      });
+
+      const json = await res.json();
+
+      if (!res.ok) {
+        setError(json.error || "Failed to check domains");
+        return;
+      }
+
+      setDomainResults(json.results);
+      setActiveStep(3);
+    } catch {
+      setError("Network error. Please check your connection and try again.");
+    } finally {
+      setIsChecking(false);
+    }
+  }, [selectedNames]);
+
+  /* Regenerate → back to Step 2 */
+  const handleRegenerate = useCallback(() => {
+    setDomainResults([]);
+    setSelectedNames([]);
+    setActiveStep(2);
+  }, []);
+
+  return (
+    <>
+      <Navbar />
+      <div className="bg-dark-bg text-white min-h-screen pt-24 pb-32 px-6">
+        {/* Mesh overlay */}
+        <div
+          className="fixed inset-0 pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(circle at 30% 10%, rgba(204, 255, 0, 0.06) 0%, transparent 50%), radial-gradient(circle at 70% 80%, rgba(204, 255, 0, 0.04) 0%, transparent 50%)",
+          }}
+        />
+
+        <div className="relative z-10 max-w-4xl mx-auto">
+          {/* Headline */}
+          <div className="text-center mb-12">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
+              <span className="text-gradient">Find Your Perfect Domain</span>
+            </h1>
+            <p className="text-slate-400 text-lg max-w-2xl mx-auto">
+              Describe your business, let AI generate unique brand names, and
+              check domain availability — all in one place.
+            </p>
+          </div>
+
+          {/* Step Indicator */}
+          <div className="flex items-center justify-center gap-3 md:gap-6 mb-10">
+            {steps.map((step, i) => {
+              const StepIcon = step.icon;
+              const isActive = activeStep === step.num;
+              const isCompleted = activeStep > step.num;
+
+              return (
+                <div key={step.num} className="flex items-center gap-3 md:gap-6">
+                  <button
+                    onClick={() => {
+                      // Only allow going back to completed steps
+                      if (isCompleted) setActiveStep(step.num);
+                    }}
+                    disabled={!isCompleted}
+                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                      isActive
+                        ? "bg-lime/10 border border-lime/30 text-lime"
+                        : isCompleted
+                          ? "bg-white/5 border border-white/10 text-white cursor-pointer hover:bg-white/10"
+                          : "bg-white/[0.02] border border-white/5 text-slate-600"
+                    }`}
+                  >
+                    {isCompleted ? (
+                      <div className="h-5 w-5 rounded-full bg-lime flex items-center justify-center">
+                        <Check className="h-3 w-3 text-dark-bg" strokeWidth={3} />
+                      </div>
+                    ) : (
+                      <StepIcon className="h-4 w-4" />
+                    )}
+                    <span className="hidden md:inline">{step.label}</span>
+                    <span className="md:hidden">{step.num}</span>
+                  </button>
+
+                  {/* Connector line */}
+                  {i < steps.length - 1 && (
+                    <div
+                      className={`h-px w-8 md:w-12 transition-colors ${
+                        activeStep > step.num
+                          ? "bg-lime/40"
+                          : "bg-white/10"
+                      }`}
+                    />
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Error banner */}
+          {error && (
+            <div className="mb-6 flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 px-5 py-3 text-sm text-red-400">
+              <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              {error}
+            </div>
+          )}
+
+          {/* Step Content */}
+          <div className="glass-card rounded-3xl p-6 md:p-8 glow-lime">
+            <AnimatePresence mode="wait">
+              {activeStep === 1 && (
+                <motion.div
+                  key="step1"
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: 20 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <BusinessInputForm
+                    onSubmit={handleFormSubmit}
+                    isLoading={isGenerating}
+                  />
+                </motion.div>
+              )}
+
+              {activeStep === 2 && (
+                <motion.div
+                  key="step2"
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: 20 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <NameResultsGrid
+                    results={aiResults}
+                    selectedNames={selectedNames}
+                    onToggleSelect={handleToggleSelect}
+                    onCheckDomains={handleCheckDomains}
+                    isChecking={isChecking}
+                  />
+                </motion.div>
+              )}
+
+              {activeStep === 3 && (
+                <motion.div
+                  key="step3"
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: 20 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <DomainResults
+                    results={domainResults}
+                    onRegenerate={handleRegenerate}
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}

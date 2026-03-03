@@ -2,26 +2,134 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ──────────────────────────────────────────────
+   Base layer: dark defaults
+   ────────────────────────────────────────────── */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    @apply border-dark-border;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-dark-bg text-white antialiased;
+    background-image:
+      radial-gradient(at 20% 20%, rgba(204, 255, 0, 0.08) 0%, transparent 50%),
+      radial-gradient(at 80% 50%, rgba(204, 255, 0, 0.05) 0%, transparent 50%),
+      radial-gradient(at 50% 80%, rgba(10, 10, 15, 0.9) 0%, transparent 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0A0A0F;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1E1E2E;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #CCFF00;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+/* ──────────────────────────────────────────────
+   Component layer: glass & glow utilities
+   ────────────────────────────────────────────── */
+@layer components {
+  /* Glassmorphism card */
+  .glass-card {
+    @apply relative rounded-2xl border border-dark-border;
+    background: rgba(18, 18, 26, 0.6);
+    backdrop-filter: blur(16px) saturate(1.2);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300;
+  }
+
+  .glass-card-hover:hover {
+    border-color: rgba(204, 255, 0, 0.3);
+    box-shadow:
+      0 0 20px rgba(204, 255, 0, 0.08),
+      inset 0 0 20px rgba(204, 255, 0, 0.03);
+  }
+
+  /* Lime glow effect */
+  .glow-lime {
+    box-shadow:
+      0 0 20px rgba(204, 255, 0, 0.15),
+      0 0 60px rgba(204, 255, 0, 0.05);
+  }
+
+  .glow-lime-lg {
+    box-shadow:
+      0 0 30px rgba(204, 255, 0, 0.25),
+      0 0 80px rgba(204, 255, 0, 0.1);
+  }
+
+  /* Lime text glow */
+  .text-glow-lime {
+    text-shadow: 0 0 20px rgba(204, 255, 0, 0.3);
+  }
+
+  /* Primary lime button */
+  .btn-lime {
+    @apply inline-flex items-center justify-center rounded-xl
+           bg-lime px-6 py-3 font-semibold text-dark-bg
+           transition-all duration-200;
+  }
+
+  .btn-lime:hover {
+    @apply shadow-glow;
+    filter: brightness(1.1);
+  }
+
+  .btn-lime:active {
+    transform: scale(0.98);
+  }
+
+  /* Subtle divider */
+  .divider {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-dark-border to-transparent;
+  }
+
+  /* Text gradient lime → white */
+  .text-gradient {
+    background: linear-gradient(to right, #CCFF00, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 }
 
+/* ──────────────────────────────────────────────
+   Utility layer: misc helpers
+   ────────────────────────────────────────────── */
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }
