@@ -1,44 +1,85 @@
 import { NextRequest, NextResponse } from "next/server";
+import dns from "dns/promises";
 
-const EXTENSIONS = [".com", ".io", ".co", ".pk"];
+const DEFAULT_EXTENSIONS = [".com"];
 
 interface DomainResult {
   domain: string;
   extension: string;
-  status: "available" | "taken" | "premium";
+  status: "available" | "taken" | "error";
 }
 
-/**
- * Map Domainr status strings to our simplified status.
- * Domainr returns zone/status combos like:
- *   "undelegated inactive" → available
- *   "active"              → taken
- *   "marketed premium"    → premium
- *   "inactive"            → available
- *   "undelegated"         → available
- */
-function mapStatus(
-  domainrStatus: string
-): "available" | "taken" | "premium" {
-  const s = (domainrStatus || "").toLowerCase();
+/* ──────────────────────────────────────────────
+   Strategy 1: RDAP (free, no API key)
+   - Works reliably for: .com, .net, .org, .ai, .co, .dev, .app, etc.
+   - 200 = domain exists (taken)
+   - 404 = domain not found (available)
+   - Anything else = unsupported TLD, fall back to DNS
+   ────────────────────────────────────────────── */
+async function checkViaRdap(
+  fullDomain: string
+): Promise<"available" | "taken" | "unsupported"> {
+  try {
+    const res = await fetch(`https://rdap.org/domain/${fullDomain}`, {
+      method: "GET",
+      headers: { Accept: "application/rdap+json" },
+      redirect: "follow",
+    });
 
-  if (s.includes("premium") || s.includes("marketed")) {
-    return "premium";
+    if (res.status === 200) return "taken";
+    if (res.status === 404) return "available";
+
+    // Any other status (3xx loop, 5xx, etc.) → TLD likely not in RDAP bootstrap
+    return "unsupported";
+  } catch {
+    return "unsupported";
   }
-  if (
-    s.includes("undelegated") ||
-    s.includes("inactive") ||
-    s.includes("unknown")
-  ) {
-    return "available";
+}
+
+/* ──────────────────────────────────────────────
+   Strategy 2: DNS fallback (free, works for ALL TLDs)
+   - If the domain resolves to any A/AAAA record → taken
+   - ENOTFOUND / ENODATA → available
+   ────────────────────────────────────────────── */
+async function checkViaDns(
+  fullDomain: string
+): Promise<"available" | "taken"> {
+  try {
+    await dns.resolve(fullDomain);
+    return "taken";
+  } catch (err: unknown) {
+    const code = (err as NodeJS.ErrnoException).code;
+    if (code === "ENOTFOUND" || code === "ENODATA") return "available";
+    // Other DNS errors (timeout, etc.) — assume taken to be safe
+    return "taken";
   }
-  // "active", "reserved", "parked", etc.
-  return "taken";
+}
+
+/* ──────────────────────────────────────────────
+   Combined check: RDAP first, DNS fallback
+   ────────────────────────────────────────────── */
+async function checkDomain(fullDomain: string): Promise<"available" | "taken"> {
+  const rdapResult = await checkViaRdap(fullDomain);
+  if (rdapResult !== "unsupported") return rdapResult;
+
+  console.log(`[RDAP] unsupported for ${fullDomain}, falling back to DNS`);
+  return checkViaDns(fullDomain);
 }
 
 export async function POST(req: NextRequest) {
+  console.log("\n========== /api/check-domains HIT ==========");
+
   try {
-    const { names } = (await req.json()) as { names: string[] };
+    /* ── 1. Parse request body ── */
+    const body = await req.json();
+    const names: string[] = body.names;
+    const extensions: string[] =
+      Array.isArray(body.extensions) && body.extensions.length > 0
+        ? body.extensions
+        : DEFAULT_EXTENSIONS;
+
+    console.log("[1] names:", names);
+    console.log("[1] extensions:", extensions);
 
     if (!names || !Array.isArray(names) || names.length === 0) {
       return NextResponse.json(
@@ -47,85 +88,53 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const apiKey = process.env.DOMAIN_API_KEY;
-    const apiUrl = process.env.DOMAIN_API_URL;
-
-    if (!apiKey || !apiUrl) {
-      console.error(
-        "Missing DOMAIN_API_KEY or DOMAIN_API_URL environment variables"
-      );
-      return NextResponse.json(
-        { error: "Domain checking service is not configured" },
-        { status: 500 }
-      );
-    }
-
-    // Build all domain + extension combinations
+    /* ── 2. Build combos ── */
     const combos: { name: string; extension: string; full: string }[] = [];
     for (const rawName of names) {
-      // Sanitize: lowercase, remove spaces & special chars
       const clean = rawName.toLowerCase().replace(/[^a-z0-9]/g, "");
-      for (const ext of EXTENSIONS) {
-        combos.push({
-          name: clean,
-          extension: ext,
-          full: `${clean}${ext}`,
-        });
+      for (const ext of extensions) {
+        combos.push({ name: clean, extension: ext, full: `${clean}${ext}` });
       }
     }
+    console.log("[2] Combos to check:", combos.map((c) => c.full));
 
-    // Check all domains in parallel via Domainr
+    /* ── 3. Check each combo (RDAP → DNS fallback) ── */
     const results: DomainResult[] = await Promise.all(
       combos.map(async (combo) => {
         try {
-          const url = `${apiUrl}?domain=${encodeURIComponent(combo.full)}`;
-          const res = await fetch(url, {
-            method: "GET",
-            headers: {
-              "x-rapidapi-host": "domainr.p.rapidapi.com",
-              "x-rapidapi-key": apiKey,
-            },
-          });
-
-          if (!res.ok) {
-            console.error(
-              `Domainr error for ${combo.full}:`,
-              res.status,
-              await res.text()
-            );
-            // Default to "taken" when we can't verify
-            return {
-              domain: combo.name,
-              extension: combo.extension,
-              status: "taken" as const,
-            };
-          }
-
-          const data = await res.json();
-
-          // Domainr returns: { status: [ { domain, zone, status } ] }
-          const entry = data?.status?.[0];
-          const rawStatus: string = entry?.status ?? "active";
+          console.log(`[3] Checking: ${combo.full}`);
+          const status = await checkDomain(combo.full);
+          console.log(`[3] ${combo.full} → ${status}`);
 
           return {
             domain: combo.name,
             extension: combo.extension,
-            status: mapStatus(rawStatus),
+            status,
           };
         } catch (err) {
-          console.error(`Domain check failed for ${combo.full}:`, err);
+          console.error(`[3] ❌ Failed for ${combo.full}:`, err);
           return {
             domain: combo.name,
             extension: combo.extension,
-            status: "taken" as const,
+            status: "error" as const,
           };
         }
       })
     );
 
+    /* ── 4. Summary ── */
+    const summary = {
+      total: results.length,
+      available: results.filter((r) => r.status === "available").length,
+      taken: results.filter((r) => r.status === "taken").length,
+      error: results.filter((r) => r.status === "error").length,
+    };
+    console.log("[4] ✅ Results summary:", summary);
+    console.log("========== /api/check-domains DONE ==========\n");
+
     return NextResponse.json({ results });
   } catch (error) {
-    console.error("Check domains error:", error);
+    console.error("[CATCH] ❌ Unhandled error:", error);
     return NextResponse.json(
       { error: "Something went wrong. Please try again." },
       { status: 500 }

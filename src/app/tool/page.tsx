@@ -28,8 +28,10 @@ export default function ToolPage() {
   const [formData, setFormData] = useState<FormData | null>(null);
   const [aiResults, setAiResults] = useState<AiResult[]>([]);
   const [selectedNames, setSelectedNames] = useState<string[]>([]);
+  const [selectedExtensions, setSelectedExtensions] = useState<string[]>([".com"]);
   const [domainResults, setDomainResults] = useState<DomainResult[]>([]);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [isRegenerating, setIsRegenerating] = useState(false);
   const [isChecking, setIsChecking] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -76,6 +78,68 @@ export default function ToolPage() {
     );
   }, []);
 
+  /* Toggle extension selection */
+  const handleToggleExtension = useCallback((ext: string) => {
+    setSelectedExtensions((prev) =>
+      prev.includes(ext)
+        ? prev.filter((e) => e !== ext)
+        : [...prev, ext]
+    );
+  }, []);
+
+  /* Set extensions directly (for select-all / deselect-all) */
+  const handleSetExtensions = useCallback((exts: string[]) => {
+    setSelectedExtensions(exts);
+  }, []);
+
+  /* Select all names */
+  const handleSelectAllNames = useCallback(() => {
+    setSelectedNames(aiResults.map((r) => r.name));
+  }, [aiResults]);
+
+  /* Deselect all names */
+  const handleDeselectAllNames = useCallback(() => {
+    setSelectedNames([]);
+  }, []);
+
+  /* Add a custom name to the grid */
+  const handleAddCustomName = useCallback((result: AiResult) => {
+    setAiResults((prev) => [result, ...prev]);
+  }, []);
+
+  /* Regenerate names (re-call AI with same form data) */
+  const handleRegenerateNames = useCallback(async () => {
+    if (!formData) return;
+    setIsRegenerating(true);
+    setError(null);
+
+    try {
+      const res = await fetch("/api/generate-names", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          businessDescription: formData.businessDescription,
+          industry: formData.industry,
+          vibe: formData.vibe,
+        }),
+      });
+
+      const json = await res.json();
+
+      if (!res.ok) {
+        setError(json.error || "Failed to regenerate names");
+        return;
+      }
+
+      setAiResults(json.results);
+      setSelectedNames([]);
+    } catch {
+      setError("Network error. Please check your connection and try again.");
+    } finally {
+      setIsRegenerating(false);
+    }
+  }, [formData]);
+
   /* Step 2 → Step 3: call /api/check-domains */
   const handleCheckDomains = useCallback(async () => {
     setIsChecking(true);
@@ -85,7 +149,7 @@ export default function ToolPage() {
       const res = await fetch("/api/check-domains", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ names: selectedNames }),
+        body: JSON.stringify({ names: selectedNames, extensions: selectedExtensions }),
       });
 
       const json = await res.json();
@@ -102,7 +166,7 @@ export default function ToolPage() {
     } finally {
       setIsChecking(false);
     }
-  }, [selectedNames]);
+  }, [selectedNames, selectedExtensions]);
 
   /* Regenerate → back to Step 2 */
   const handleRegenerate = useCallback(() => {
@@ -222,9 +286,17 @@ export default function ToolPage() {
                   <NameResultsGrid
                     results={aiResults}
                     selectedNames={selectedNames}
+                    selectedExtensions={selectedExtensions}
                     onToggleSelect={handleToggleSelect}
+                    onSelectAllNames={handleSelectAllNames}
+                    onDeselectAllNames={handleDeselectAllNames}
+                    onToggleExtension={handleToggleExtension}
+                    onSetExtensions={handleSetExtensions}
+                    onAddCustomName={handleAddCustomName}
                     onCheckDomains={handleCheckDomains}
+                    onRegenerate={handleRegenerateNames}
                     isChecking={isChecking}
+                    isRegenerating={isRegenerating}
                   />
                 </motion.div>
               )}
