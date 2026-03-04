@@ -1,35 +1,83 @@
 import { Zap } from "lucide-react";
+import Link from "next/link";
+
+const footerLinks = {
+  Product: [
+    { label: "AI Name Generator", href: "/tool" },
+    { label: "Domain Checker", href: "/tool" },
+    { label: "Pricing", href: "#pricing" },
+    { label: "FAQ", href: "#faq" },
+  ],
+  Company: [
+    { label: "About", href: "#" },
+    { label: "Blog", href: "#" },
+    { label: "Careers", href: "#" },
+    { label: "Contact", href: "#" },
+  ],
+  Legal: [
+    { label: "Privacy Policy", href: "#" },
+    { label: "Terms of Service", href: "#" },
+    { label: "Cookie Policy", href: "#" },
+  ],
+};
 
 export default function Footer() {
   return (
-    <footer className="pt-20 pb-12 px-6 border-t border-lime/10">
-      <div className="max-w-7xl mx-auto py-12 flex flex-col md:flex-row justify-between items-center gap-8">
-        {/* Logo */}
-        <div className="flex items-center gap-2">
-          <Zap className="h-6 w-6 text-lime" />
-          <span className="font-bold text-white">CheckMyDomain</span>
+    <footer className="border-t border-white/5 pt-16 pb-10 px-6">
+      <div className="max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-12">
+          {/* Logo & description */}
+          <div className="md:col-span-4">
+            <Link href="/" className="flex items-center gap-2 mb-4">
+              <Zap className="h-5 w-5 text-lime" />
+              <span className="font-bold text-white">CheckMyDomain</span>
+            </Link>
+            <p className="text-sm text-slate-500 leading-relaxed max-w-xs">
+              AI-powered domain discovery for founders, creators, and
+              businesses. Find your perfect domain in seconds.
+            </p>
+          </div>
+
+          {/* Link columns */}
+          {Object.entries(footerLinks).map(([category, links]) => (
+            <div key={category} className="md:col-span-2">
+              <h4 className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">
+                {category}
+              </h4>
+              <ul className="space-y-2.5">
+                {links.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-slate-500 hover:text-lime transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
-        {/* Links */}
-        <div className="flex gap-8 text-xs font-medium text-slate-500">
-          <a className="hover:text-white transition-colors" href="#home">
-            Home
-          </a>
-          <a className="hover:text-white transition-colors" href="#features">
-            Features
-          </a>
-          <a className="hover:text-white transition-colors" href="#steps">
-            How It Works
-          </a>
-          <a className="hover:text-white transition-colors" href="#testimonials">
-            Testimonials
-          </a>
+        {/* Bottom bar */}
+        <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-xs text-slate-600">
+            &copy; {new Date().getFullYear()} CheckMyDomain. All rights
+            reserved.
+          </p>
+          <div className="flex gap-6 text-xs text-slate-600">
+            <Link href="#" className="hover:text-lime transition-colors">
+              Privacy
+            </Link>
+            <Link href="#" className="hover:text-lime transition-colors">
+              Terms
+            </Link>
+            <Link href="#" className="hover:text-lime transition-colors">
+              Cookies
+            </Link>
+          </div>
         </div>
-
-        {/* Copyright */}
-        <p className="text-[10px] text-slate-600 uppercase tracking-widest font-bold">
-          &copy; 2024 ALL RIGHTS RESERVED
-        </p>
       </div>
     </footer>
   );
