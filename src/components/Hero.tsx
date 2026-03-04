@@ -6,10 +6,8 @@ import { useEffect, useState } from "react";
 const LIME = "#CCFF00";
 
 const css = `
-  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=Inter:wght@300;400;500;600&display=swap');
-
   .hero-root *, .hero-root *::before, .hero-root *::after { box-sizing: border-box; }
-  .hero-root { font-family: 'Inter', sans-serif; background: #08090b; color: #f1f5f9; }
+  .hero-root { background: #08090b; color: #f1f5f9; }
   .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
 
   @keyframes fu  { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
@@ -65,7 +63,6 @@ const css = `
 
   /* headline */
   .headline{
-    font-family:'Syne',sans-serif;
     font-size:clamp(2.8rem,7.5vw,5.4rem);
     font-weight:700;line-height:1.05;
     letter-spacing:-.03em;color:#f1f5f9;
@@ -120,7 +117,7 @@ const css = `
   .cta-btn{
     display:inline-flex;align-items:center;
     background:${LIME};color:#08090b;
-    font-family:'Syne',sans-serif;font-weight:700;
+    font-weight:700;
     font-size:1.05rem;padding:1rem 2.4rem;
     border-radius:.75rem;text-decoration:none;
     transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s;
@@ -169,21 +166,47 @@ const css = `
 export default function Hero() {
   const [typed, setTyped] = useState("");
   const [barsOn, setBarsOn] = useState(false);
+  const [showAvailable, setShowAvailable] = useState(false);
   const full = "yourbrand.com";
 
   useEffect(() => {
     let i = 0;
-    const t1 = setTimeout(() => {
-      const iv = setInterval(() => {
-        if (i < full.length) setTyped(full.slice(0, ++i));
-        else clearInterval(iv);
-      }, 75);
-    }, 950);
-    const t2 = setTimeout(() => setBarsOn(true), 1500);
-    return () => { clearTimeout(t1); clearTimeout(t2); };
+    let typingInterval: ReturnType<typeof setInterval> | null = null;
+    const timeoutIds: Array<ReturnType<typeof setTimeout>> = [];
+
+    const runTypewriter = () => {
+      setTyped("");
+      setShowAvailable(false);
+      i = 0;
+
+      timeoutIds.push(
+        setTimeout(() => {
+          typingInterval = setInterval(() => {
+            i += 1;
+            setTyped(full.slice(0, i));
+
+            if (i >= full.length) {
+              if (typingInterval) clearInterval(typingInterval);
+              typingInterval = null;
+
+              timeoutIds.push(setTimeout(() => setShowAvailable(true), 220));
+              timeoutIds.push(setTimeout(runTypewriter, 2300));
+            }
+          }, 75);
+        }, 650)
+      );
+    };
+
+    runTypewriter();
+    timeoutIds.push(setTimeout(() => setBarsOn(true), 1500));
+
+    return () => {
+      if (typingInterval) clearInterval(typingInterval);
+      timeoutIds.forEach((id) => clearTimeout(id));
+    };
   }, []);
 
-  const done = typed.length === full.length;
+  const done = showAvailable;
 
   const badges = [
     { cls:"flt-a", style:{top:"14%",  left:"4%"},  tld:".COM" },
@@ -324,8 +347,7 @@ export default function Hero() {
 
                 {/* 5x stat */}
                 <div className="stat-right">
-                  <div style={{fontFamily:"'Syne',sans-serif",
-                    fontSize:"clamp(2.8rem,5vw,4rem)",fontWeight:700,
+                  <div style={{fontSize:"clamp(2.8rem,5vw,4rem)",fontWeight:700,
                     color:"#f1f5f9",lineHeight:1,marginBottom:".35rem"}}>
                     5x&nbsp;
                     <span style={{fontWeight:300,color:"#64748b",
