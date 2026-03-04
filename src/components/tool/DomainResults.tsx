@@ -504,10 +504,10 @@ export default function DomainResults({ results, onRegenerate }: Props) {
                   {/* Action button */}
                   {result.status === "available" && (
                     <a
-                      href={`https://www.namecheap.com/domains/registration/results/?domain=${result.domain}${result.extension}`}
+                      href={`https://www.hostinger.com/domain-name-search?domain=${encodeURIComponent(`${result.domain}${result.extension}`)}&REFERRALCODE=S2RWASEEMHYI`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="bg-lime text-dark-bg px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 hover:brightness-110 transition-all"
+                      className="bg-lime-500 text-black px-4 py-2 rounded-md font-semibold flex items-center gap-1.5 hover:bg-lime-400 transition-colors"
                     >
                       Buy Now
                       <ExternalLink className="h-3 w-3" />

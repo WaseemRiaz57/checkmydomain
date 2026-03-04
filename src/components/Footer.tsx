@@ -5,19 +5,19 @@ const footerLinks = {
   Product: [
     { label: "AI Name Generator", href: "/tool" },
     { label: "Domain Checker", href: "/tool" },
-    { label: "Pricing", href: "#pricing" },
-    { label: "FAQ", href: "#faq" },
+    { label: "Pricing", href: "/#pricing" },
+    { label: "FAQ", href: "/#faq" },
   ],
   Company: [
-    { label: "About", href: "#" },
-    { label: "Blog", href: "#" },
-    { label: "Careers", href: "#" },
-    { label: "Contact", href: "#" },
+    { label: "About", href: "/about" },
+    { label: "Blog", href: "/blog" },
+    { label: "Careers", href: "/careers" },
+    { label: "Contact", href: "/contact" },
   ],
   Legal: [
-    { label: "Privacy Policy", href: "#" },
-    { label: "Terms of Service", href: "#" },
-    { label: "Cookie Policy", href: "#" },
+    { label: "Privacy Policy", href: "/privacy" },
+    { label: "Terms of Service", href: "/terms" },
+    { label: "Cookie Policy", href: "/cookie-policy" },
   ],
 };
 
@@ -67,13 +67,13 @@ export default function Footer() {
             reserved.
           </p>
           <div className="flex gap-6 text-xs text-slate-600">
-            <Link href="#" className="hover:text-lime transition-colors">
+            <Link href="/privacy" className="hover:text-lime transition-colors">
               Privacy
             </Link>
-            <Link href="#" className="hover:text-lime transition-colors">
+            <Link href="/terms" className="hover:text-lime transition-colors">
               Terms
             </Link>
-            <Link href="#" className="hover:text-lime transition-colors">
+            <Link href="/cookie-policy" className="hover:text-lime transition-colors">
               Cookies
             </Link>
           </div>

@@ -66,7 +66,7 @@ export async function POST(req: NextRequest) {
     let parsedData;
     try {
       parsedData = JSON.parse(content);
-    } catch (e) {
+    } catch {
       console.error("Failed to parse JSON:", content);
       return NextResponse.json(
         { error: "Invalid AI response format." },

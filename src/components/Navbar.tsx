@@ -7,9 +7,9 @@ import Link from "next/link";
 import Image from "next/image";
 
 const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Home", href: "/" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
 export default function Navbar() {
@@ -30,13 +30,13 @@ export default function Navbar() {
         {/* Center nav links (desktop) */}
         <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.href}
               className="text-sm font-medium text-slate-400 hover:text-white transition-colors"
               href={link.href}
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </div>
 
@@ -100,14 +100,14 @@ export default function Navbar() {
       {mobileOpen && (
         <div className="md:hidden border-t border-white/5 bg-dark-bg/95 backdrop-blur-md px-6 pb-6 pt-4 space-y-4">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.href}
               className="block text-sm font-medium text-slate-400 hover:text-white transition-colors"
               href={link.href}
               onClick={() => setMobileOpen(false)}
             >
               {link.label}
-            </a>
+            </Link>
           ))}
           <div className="flex gap-3 pt-2">
             {session ? (

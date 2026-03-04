@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import dns from "dns/promises";
+import { whoisDomain } from "whoiser";
 
 const DEFAULT_EXTENSIONS = [".com"];
+
+/** Stagger delay to avoid WHOIS rate-limiting */
+const STAGGER_MS = 300;
 
 interface DomainResult {
   domain: string;
@@ -9,63 +12,146 @@ interface DomainResult {
   status: "available" | "taken" | "error";
 }
 
+/**
+ * Patterns in WHOIS responses that indicate a domain is NOT registered.
+ * Matched case-insensitively against every string value in the whoiser result.
+ */
+const AVAILABLE_PATTERNS = [
+  "no match",
+  "not found",
+  "no data found",
+  "no entries found",
+  "domain not found",
+  "nothing found",
+  "available",
+  "free",
+  "status: free",
+  "no object found",
+  "domain is available",
+  "the queried object does not exist",
+  "object does not exist",
+  "no information available",
+];
+
 /* ──────────────────────────────────────────────
-   Strategy 1: RDAP (free, no API key)
-   - Works reliably for: .com, .net, .org, .ai, .co, .dev, .app, etc.
-   - 200 = domain exists (taken)
-   - 404 = domain not found (available)
-   - Anything else = unsupported TLD, fall back to DNS
+   Determine availability from the raw whoiser object.
+   whoiser returns { "whois.server.tld": { ... }, ... }
+   We inspect ALL server results for decisive signals.
    ────────────────────────────────────────────── */
-async function checkViaRdap(
-  fullDomain: string
-): Promise<"available" | "taken" | "unsupported"> {
-  try {
-    const res = await fetch(`https://rdap.org/domain/${fullDomain}`, {
-      method: "GET",
-      headers: { Accept: "application/rdap+json" },
-      redirect: "follow",
-    });
+function interpretWhoisResult(
+  data: Awaited<ReturnType<typeof whoisDomain>>
+): "available" | "taken" {
+  // If the result is completely empty → treat as available
+  if (!data || Object.keys(data).length === 0) return "available";
 
-    if (res.status === 200) return "taken";
-    if (res.status === 404) return "available";
+  // Flatten: get the first server's result object (most authoritative)
+  const servers = Object.keys(data);
+  for (const server of servers) {
+    const record = data[server] as Record<string, unknown>;
+    if (!record || typeof record !== "object") continue;
 
-    // Any other status (3xx loop, 5xx, etc.) → TLD likely not in RDAP bootstrap
-    return "unsupported";
-  } catch {
-    return "unsupported";
+    // 1. Quick check: if there's a "Domain Name" or "Creation Date" → taken
+    const domainName = record["Domain Name"] ?? record["domain_name"] ?? record["domain name"];
+    const creationDate = record["Creation Date"] ?? record["created"] ?? record["Created Date"];
+
+    if (domainName && creationDate) return "taken";
+
+    // 2. Check domain status fields for "registered" / "active" indicators
+    const statusField = record["Domain Status"] ?? record["status"] ?? record["Status"];
+    if (statusField) {
+      const statuses = Array.isArray(statusField) ? statusField : [String(statusField)];
+      const statusStr = statuses.join(" ").toLowerCase();
+
+      // Active registration statuses
+      if (
+        statusStr.includes("clienttransferprohibited") ||
+        statusStr.includes("servertransferprohibited") ||
+        statusStr.includes("clientdeleteprohibited") ||
+        statusStr.includes("serverdeleteprohibited") ||
+        statusStr.includes("ok") ||
+        statusStr.includes("active") ||
+        statusStr.includes("registered")
+      ) {
+        return "taken";
+      }
+    }
+
+    // 3. Walk every string value looking for "not found" / "available" patterns
+    const allValues = extractStringValues(record);
+    const blob = allValues.join("\n").toLowerCase();
+
+    for (const pattern of AVAILABLE_PATTERNS) {
+      if (blob.includes(pattern)) return "available";
+    }
+
+    // 4. If the record has meaningful keys beyond just "__raw", assume taken
+    const meaningful = Object.keys(record).filter((k) => k !== "__raw" && k !== "text");
+    if (meaningful.length >= 3) return "taken";
   }
+
+  // Conservative default: if we can't tell, say taken (avoids false "available")
+  return "taken";
+}
+
+/** Recursively extract all string values from a nested object */
+function extractStringValues(obj: unknown): string[] {
+  const strings: string[] = [];
+  if (typeof obj === "string") {
+    strings.push(obj);
+  } else if (Array.isArray(obj)) {
+    for (const item of obj) strings.push(...extractStringValues(item));
+  } else if (obj && typeof obj === "object") {
+    for (const val of Object.values(obj)) strings.push(...extractStringValues(val));
+  }
+  return strings;
 }
 
 /* ──────────────────────────────────────────────
-   Strategy 2: DNS fallback (free, works for ALL TLDs)
-   - If the domain resolves to any A/AAAA record → taken
-   - ENOTFOUND / ENODATA → available
+   Check a single domain via whoiser
    ────────────────────────────────────────────── */
-async function checkViaDns(
+async function checkDomain(
   fullDomain: string
 ): Promise<"available" | "taken"> {
   try {
-    await dns.resolve(fullDomain);
-    return "taken";
+    const data = await whoisDomain(fullDomain, { timeout: 8000 });
+    return interpretWhoisResult(data);
   } catch (err: unknown) {
-    const code = (err as NodeJS.ErrnoException).code;
-    if (code === "ENOTFOUND" || code === "ENODATA") return "available";
-    // Other DNS errors (timeout, etc.) — assume taken to be safe
-    return "taken";
+    const msg = String(err).toLowerCase();
+    // Certain WHOIS errors mean the domain doesn't exist
+    if (
+      msg.includes("no match") ||
+      msg.includes("not found") ||
+      msg.includes("no entries")
+    ) {
+      return "available";
+    }
+    // Re-throw so the caller can mark it as "error"
+    throw err;
   }
 }
 
 /* ──────────────────────────────────────────────
-   Combined check: RDAP first, DNS fallback
+   Helper: staggered Promise.allSettled
+   Launches lookups with a small delay between each
+   to stay under WHOIS rate limits while keeping
+   total wall-time reasonable.
    ────────────────────────────────────────────── */
-async function checkDomain(fullDomain: string): Promise<"available" | "taken"> {
-  const rdapResult = await checkViaRdap(fullDomain);
-  if (rdapResult !== "unsupported") return rdapResult;
-
-  console.log(`[RDAP] unsupported for ${fullDomain}, falling back to DNS`);
-  return checkViaDns(fullDomain);
+function staggeredLookups<T>(
+  tasks: (() => Promise<T>)[],
+  delayMs: number
+): Promise<PromiseSettledResult<T>[]> {
+  const promises = tasks.map(
+    (task, i) =>
+      new Promise<T>((resolve, reject) =>
+        setTimeout(() => task().then(resolve, reject), i * delayMs)
+      )
+  );
+  return Promise.allSettled(promises);
 }
 
+/* ──────────────────────────────────────────────
+   POST handler
+   ────────────────────────────────────────────── */
 export async function POST(req: NextRequest) {
   console.log("\n========== /api/check-domains HIT ==========");
 
@@ -91,36 +177,39 @@ export async function POST(req: NextRequest) {
     /* ── 2. Build combos ── */
     const combos: { name: string; extension: string; full: string }[] = [];
     for (const rawName of names) {
-      const clean = rawName.toLowerCase().replace(/[^a-z0-9]/g, "");
+      const clean = rawName.toLowerCase().replace(/[^a-z0-9-]/g, "");
       for (const ext of extensions) {
         combos.push({ name: clean, extension: ext, full: `${clean}${ext}` });
       }
     }
     console.log("[2] Combos to check:", combos.map((c) => c.full));
 
-    /* ── 3. Check each combo (RDAP → DNS fallback) ── */
-    const results: DomainResult[] = await Promise.all(
-      combos.map(async (combo) => {
-        try {
-          console.log(`[3] Checking: ${combo.full}`);
-          const status = await checkDomain(combo.full);
-          console.log(`[3] ${combo.full} → ${status}`);
+    /* ── 3. Check each combo via whoiser (staggered) ── */
+    const tasks = combos.map((combo) => () => {
+      console.log(`[3] Checking: ${combo.full}`);
+      return checkDomain(combo.full);
+    });
 
-          return {
-            domain: combo.name,
-            extension: combo.extension,
-            status,
-          };
-        } catch (err) {
-          console.error(`[3] ❌ Failed for ${combo.full}:`, err);
-          return {
-            domain: combo.name,
-            extension: combo.extension,
-            status: "error" as const,
-          };
-        }
-      })
-    );
+    const settled = await staggeredLookups(tasks, STAGGER_MS);
+
+    const results: DomainResult[] = settled.map((outcome, idx) => {
+      const combo = combos[idx];
+      if (outcome.status === "fulfilled") {
+        console.log(`[3] ${combo.full} → ${outcome.value}`);
+        return {
+          domain: combo.name,
+          extension: combo.extension,
+          status: outcome.value,
+        };
+      } else {
+        console.error(`[3] ❌ Failed for ${combo.full}:`, outcome.reason);
+        return {
+          domain: combo.name,
+          extension: combo.extension,
+          status: "error" as const,
+        };
+      }
+    });
 
     /* ── 4. Summary ── */
     const summary = {

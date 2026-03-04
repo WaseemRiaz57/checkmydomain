@@ -64,13 +64,13 @@ function CustomSelect({
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-sm text-left transition-all hover:border-white/20 focus:border-lime/50 focus:outline-none focus:ring-1 focus:ring-lime/50"
+        className="w-full flex items-center justify-between rounded-xl border border-neutral-700 bg-neutral-900 px-4 py-3.5 text-sm text-left transition-all hover:border-neutral-600 focus:border-transparent focus:outline-none focus:ring-1 focus:ring-lime-500"
       >
-        <span className={value ? "text-white" : "text-slate-500"}>
+        <span className={value ? "text-white" : "text-neutral-500"}>
           {value || placeholder}
         </span>
         <ChevronDown
-          className={`h-4 w-4 text-slate-400 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+          className={`h-4 w-4 text-neutral-400 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
         />
       </button>
 
@@ -80,7 +80,7 @@ function CustomSelect({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.15 }}
-          className="absolute z-50 mt-2 w-full max-h-60 overflow-y-auto rounded-xl border border-white/10 bg-dark-card/95 backdrop-blur-xl shadow-2xl no-scrollbar"
+          className="absolute z-50 mt-2 w-full max-h-60 overflow-y-auto rounded-xl border border-neutral-700 bg-neutral-900/95 backdrop-blur-xl shadow-xl no-scrollbar"
         >
           {options.map((opt) => (
             <button
@@ -92,8 +92,8 @@ function CustomSelect({
               }}
               className={`w-full text-left px-4 py-2.5 text-sm transition-colors hover:bg-white/5 ${
                 value === opt
-                  ? "text-lime bg-lime/5"
-                  : "text-slate-300"
+                  ? "text-lime-500 bg-lime-500/10"
+                  : "text-neutral-300"
               }`}
             >
               {opt}
@@ -128,7 +128,7 @@ export default function BusinessInputForm({ onSubmit, isLoading }: Props) {
     >
       {/* Description */}
       <div>
-        <label className="block text-sm font-medium text-slate-300 mb-2">
+        <label className="block text-sm font-medium text-neutral-300 mb-2">
           Describe your business
         </label>
         <textarea
@@ -139,9 +139,9 @@ export default function BusinessInputForm({ onSubmit, isLoading }: Props) {
           placeholder="e.g. An AI-powered platform that helps small businesses generate unique brand names and check domain availability instantly..."
           required
           rows={5}
-          className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-sm text-white placeholder:text-slate-500 focus:border-lime/50 focus:outline-none focus:ring-1 focus:ring-lime/50 transition-all resize-none leading-relaxed"
+          className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-4 py-3.5 text-sm text-white placeholder:text-neutral-500 focus:border-transparent focus:outline-none focus:ring-1 focus:ring-lime-500 transition-all resize-none leading-relaxed"
         />
-        <p className="text-xs text-slate-500 mt-1.5">
+        <p className="text-xs text-neutral-500 mt-1.5">
           Be as detailed as possible — the AI uses this to generate better names.
         </p>
       </div>
@@ -168,7 +168,7 @@ export default function BusinessInputForm({ onSubmit, isLoading }: Props) {
       <button
         type="submit"
         disabled={isLoading || !formData.businessDescription.trim()}
-        className="bg-lime text-dark-bg px-10 py-5 rounded-lg font-bold text-lg w-full flex justify-center items-center gap-2 hover:brightness-110 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+        className="bg-lime-500 text-black px-10 py-5 rounded-lg font-semibold text-lg w-full flex justify-center items-center gap-2 hover:bg-lime-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {isLoading ? (
           <>

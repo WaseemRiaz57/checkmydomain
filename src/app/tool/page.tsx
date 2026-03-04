@@ -3,10 +3,10 @@
 import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Lightbulb, LayoutGrid, Globe, Check } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import BusinessInputForm from "@/components/tool/BusinessInputForm";
 import NameResultsGrid from "@/components/tool/NameResultsGrid";
 import DomainResults from "@/components/tool/DomainResults";
+import DomainCheckingOverlay from "@/components/tool/DomainCheckingOverlay";
 import type { FormData } from "@/components/tool/BusinessInputForm";
 import type { AiResult } from "@/components/tool/NameResultsGrid";
 import type { DomainResult } from "@/components/tool/DomainResults";
@@ -176,9 +176,10 @@ export default function ToolPage() {
   }, []);
 
   return (
-    <>
-      <Navbar />
-      <div className="bg-dark-bg text-white min-h-screen pt-24 pb-32 px-6">
+    <div className="bg-dark-bg text-white min-h-screen pt-24 pb-32 px-6">
+        {/* Domain checking full-screen overlay */}
+        <DomainCheckingOverlay visible={isChecking} />
+
         {/* Mesh overlay */}
         <div
           className="fixed inset-0 pointer-events-none"
@@ -192,9 +193,11 @@ export default function ToolPage() {
           {/* Headline */}
           <div className="text-center mb-12">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
-              <span className="text-gradient">Find Your Perfect Domain</span>
+              <span className="text-white">Find Your </span>
+              <span className="text-lime-500">Perfect</span>
+              <span className="text-white"> Domain</span>
             </h1>
-            <p className="text-slate-400 text-lg max-w-2xl mx-auto">
+            <p className="text-neutral-400 text-lg max-w-2xl mx-auto">
               Describe your business, let AI generate unique brand names, and
               check domain availability — all in one place.
             </p>
@@ -217,10 +220,10 @@ export default function ToolPage() {
                     disabled={!isCompleted}
                     className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
                       isActive
-                        ? "bg-lime/10 border border-lime/30 text-lime"
+                        ? "bg-lime-500/10 border border-lime-500 text-lime-500"
                         : isCompleted
-                          ? "bg-white/5 border border-white/10 text-white cursor-pointer hover:bg-white/10"
-                          : "bg-white/[0.02] border border-white/5 text-slate-600"
+                          ? "bg-white/5 border border-white/10 text-neutral-300 cursor-pointer hover:bg-white/10"
+                          : "bg-white/[0.02] border border-white/5 text-neutral-500"
                     }`}
                   >
                     {isCompleted ? (
@@ -258,7 +261,7 @@ export default function ToolPage() {
           )}
 
           {/* Step Content */}
-          <div className="glass-card rounded-3xl p-6 md:p-8 glow-lime">
+          <div className="rounded-3xl p-6 md:p-8 bg-[#1a1a1a] border border-neutral-800 shadow-[0_8px_30px_rgba(0,0,0,0.35)]">
             <AnimatePresence mode="wait">
               {activeStep === 1 && (
                 <motion.div
@@ -318,7 +321,6 @@ export default function ToolPage() {
             </AnimatePresence>
           </div>
         </div>
-      </div>
-    </>
+    </div>
   );
 }
