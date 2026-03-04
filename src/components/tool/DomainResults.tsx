@@ -468,13 +468,14 @@ export default function DomainResults({ results, onRegenerate }: Props) {
                 variants={rowVariants}
                 initial="hidden"
                 animate="visible"
-                className={`p-4 border-b border-white/5 last:border-b-0 flex justify-between items-center transition-colors ${config.row}`}
+                className={`flex items-center justify-between gap-2 p-2 sm:p-3 border-b border-white/5 last:border-b-0 transition-colors ${config.row}`}
               >
-                <div className="flex items-center gap-3 min-w-0">
+                {/* Left: checkbox + icon + domain text */}
+                <div className="flex items-center gap-2 flex-1 min-w-0">
                   {/* Selection checkbox */}
                   <button
                     onClick={() => toggleDomainSelection(domainKey)}
-                    className={`h-5 w-5 rounded-md border-2 flex items-center justify-center shrink-0 transition-all ${
+                    className={`h-5 w-5 rounded-md border-2 flex items-center justify-center flex-shrink-0 transition-all ${
                       isSelected
                         ? "bg-lime border-lime"
                         : "border-white/15 hover:border-white/30"
@@ -484,18 +485,17 @@ export default function DomainResults({ results, onRegenerate }: Props) {
                   </button>
 
                   {/* Status icon */}
-                  <StatusIcon className={`h-4 w-4 shrink-0 ${config.iconColor}`} />
+                  <StatusIcon className={`h-4 w-4 flex-shrink-0 ${config.iconColor}`} />
 
                   {/* Domain name */}
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold text-white truncate">
-                      {result.domain}
-                      <span className="text-slate-400">{result.extension}</span>
-                    </p>
-                  </div>
+                  <p className="truncate text-sm sm:text-base font-medium text-white">
+                    {result.domain}
+                    <span className="text-slate-400">{result.extension}</span>
+                  </p>
                 </div>
 
-                <div className="flex items-center gap-2.5 shrink-0">
+                {/* Right: status badge + action button */}
+                <div className="flex items-center gap-2 flex-shrink-0">
                   {/* Status badge */}
                   <span className={`${config.badge} px-3 py-1 rounded-full text-xs font-bold hidden sm:inline-flex`}>
                     {config.label}
@@ -507,7 +507,7 @@ export default function DomainResults({ results, onRegenerate }: Props) {
                       href={`https://www.hostinger.com/domain-name-search?domain=${encodeURIComponent(`${result.domain}${result.extension}`)}&REFERRALCODE=S2RWASEEMHYI`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="bg-lime-500 text-black px-4 py-2 rounded-md font-semibold flex items-center gap-1.5 hover:bg-lime-400 transition-colors"
+                      className="bg-lime-500 text-black text-xs px-2 py-1.5 sm:text-sm sm:px-4 sm:py-2 rounded-md font-semibold flex items-center gap-1 sm:gap-1.5 hover:bg-lime-400 transition-colors whitespace-nowrap"
                     >
                       Buy Now
                       <ExternalLink className="h-3 w-3" />
@@ -518,7 +518,7 @@ export default function DomainResults({ results, onRegenerate }: Props) {
                       href={`https://www.namecheap.com/domains/registration/results/?domain=${result.domain}${result.extension}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="border border-amber-500/30 text-amber-400 px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 hover:bg-amber-500/10 transition-all"
+                      className="border border-amber-500/30 text-amber-400 text-xs px-2 py-1.5 sm:text-sm sm:px-4 sm:py-2 rounded-lg font-bold flex items-center gap-1 sm:gap-1.5 hover:bg-amber-500/10 transition-all whitespace-nowrap"
                     >
                       Inquire
                       <ExternalLink className="h-3 w-3" />

@@ -354,21 +354,21 @@ export default function NameResultsGrid({
             className="fixed bottom-0 left-0 right-0 z-50 p-4"
           >
             <div className="max-w-4xl mx-auto glass-card rounded-2xl p-4 glow-lime border-lime/20">
-              <div className="flex items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-xl bg-lime/10 flex items-center justify-center">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="h-10 w-10 rounded-xl bg-lime/10 flex items-center justify-center shrink-0">
                     <span className="text-lime font-bold text-sm">
                       {selectedNames.length}
                     </span>
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-sm font-medium text-white">
                       {selectedNames.length} name{selectedNames.length > 1 ? "s" : ""} × {selectedExtensions.length} ext{selectedExtensions.length !== 1 ? "s" : ""}
                       <span className="text-slate-500 ml-1">
                         = {selectedNames.length * selectedExtensions.length} checks
                       </span>
                     </p>
-                    <p className="text-xs text-slate-400 truncate max-w-[200px] sm:max-w-none">
+                    <p className="text-xs text-slate-400 truncate hidden sm:block">
                       {selectedExtensions.join(", ")}
                     </p>
                   </div>
@@ -377,7 +377,7 @@ export default function NameResultsGrid({
                 <button
                   onClick={onCheckDomains}
                   disabled={isChecking || selectedExtensions.length === 0}
-                  className="bg-lime text-dark-bg px-6 py-3 rounded-xl font-bold text-sm flex items-center gap-2 hover:brightness-110 transition-all disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
+                  className="bg-lime text-dark-bg w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 hover:brightness-110 transition-all disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
                 >
                   {isChecking ? (
                     <>
