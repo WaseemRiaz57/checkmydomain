@@ -11,6 +11,26 @@ import type { FormData } from "@/components/tool/BusinessInputForm";
 import type { AiResult } from "@/components/tool/NameResultsGrid";
 import type { DomainResult } from "@/components/tool/DomainResults";
 
+const DEFAULT_EXTENSIONS = [
+  ".com",
+  ".net",
+  ".org",
+  ".io",
+  ".co",
+  ".ai",
+  ".biz",
+  ".info",
+  ".me",
+  ".us",
+  ".uk",
+  ".de",
+  ".fr",
+  ".it",
+  ".br",
+  ".in",
+  ".pk",
+];
+
 /* ──────────────────────────────────────────────
    Step indicator config
    ────────────────────────────────────────────── */
@@ -28,7 +48,7 @@ export default function ToolPage() {
   const [formData, setFormData] = useState<FormData | null>(null);
   const [aiResults, setAiResults] = useState<AiResult[]>([]);
   const [selectedNames, setSelectedNames] = useState<string[]>([]);
-  const [selectedExtensions, setSelectedExtensions] = useState<string[]>([".com"]);
+  const [selectedExtensions, setSelectedExtensions] = useState<string[]>(DEFAULT_EXTENSIONS);
   const [domainResults, setDomainResults] = useState<DomainResult[]>([]);
   const [isGenerating, setIsGenerating] = useState(false);
   const [isRegenerating, setIsRegenerating] = useState(false);

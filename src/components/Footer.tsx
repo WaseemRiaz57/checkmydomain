@@ -5,13 +5,13 @@ const footerLinks = {
   Product: [
     { label: "AI Name Generator", href: "/tool" },
     { label: "Domain Checker", href: "/tool" },
-    { label: "Pricing", href: "/#pricing" },
+    // { label: "Pricing", href: "/#pricing" },
     { label: "FAQ", href: "/#faq" },
   ],
   Company: [
     { label: "About", href: "/about" },
-    { label: "Blog", href: "/blog" },
-    { label: "Careers", href: "/careers" },
+    // { label: "Blog", href: "/blog" },
+    // { label: "Careers", href: "/careers" },
     { label: "Contact", href: "/contact" },
   ],
   Legal: [

@@ -1,7 +1,25 @@
 import { NextRequest, NextResponse } from "next/server";
 import { whoisDomain } from "whoiser";
 
-const DEFAULT_EXTENSIONS = [".com"];
+const DEFAULT_EXTENSIONS = [
+  ".com",
+  ".net",
+  ".org",
+  ".io",
+  ".co",
+  ".ai",
+  ".biz",
+  ".info",
+  ".me",
+  ".us",
+  ".uk",
+  ".de",
+  ".fr",
+  ".it",
+  ".br",
+  ".in",
+  ".pk",
+];
 
 /** Stagger delay to avoid WHOIS rate-limiting */
 const STAGGER_MS = 300;

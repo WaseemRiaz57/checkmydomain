@@ -8,7 +8,7 @@ import Image from "next/image";
 
 const navLinks = [
   { label: "Home", href: "/" },
-  { label: "Pricing", href: "/#pricing" },
+  { label: "Domain Checker", href: "/domain-checker" },
   { label: "FAQ", href: "/#faq" },
 ];
 
@@ -32,7 +32,7 @@ export default function Navbar() {
           {navLinks.map((link) => (
             <Link
               key={link.href}
-              className="text-sm font-medium text-slate-400 hover:text-white transition-colors"
+              className="text-sm font-medium text-slate-400 hover:text-[#84CC16] transition-colors"
               href={link.href}
             >
               {link.label}
@@ -40,8 +40,8 @@ export default function Navbar() {
           ))}
         </div>
 
-        {/* Right side: auth buttons (desktop) */}
-        <div className="hidden md:flex items-center gap-3">
+        {/* Right side: auth buttons (desktop) - COMMENTED OUT FOR FRICTIONLESS UX */}
+        {/* <div className="hidden md:flex items-center gap-3">
           {status === "loading" ? (
             <div className="h-9 w-20 rounded-lg bg-white/5 animate-pulse" />
           ) : session ? (
@@ -85,7 +85,8 @@ export default function Navbar() {
               </Link>
             </>
           )}
-        </div>
+        </div> 
+        */}
 
         {/* Mobile toggle */}
         <button
@@ -102,14 +103,16 @@ export default function Navbar() {
           {navLinks.map((link) => (
             <Link
               key={link.href}
-              className="block text-sm font-medium text-slate-400 hover:text-white transition-colors"
+              className="block text-sm font-medium text-slate-400 hover:text-[#84CC16] transition-colors"
               href={link.href}
               onClick={() => setMobileOpen(false)}
             >
               {link.label}
             </Link>
           ))}
-          <div className="flex gap-3 pt-2">
+          
+          {/* Mobile Auth Buttons - COMMENTED OUT FOR FRICTIONLESS UX */}
+          {/* <div className="flex gap-3 pt-2">
             {session ? (
               <>
                 <div className="flex items-center gap-2 text-sm text-slate-300">
@@ -153,7 +156,8 @@ export default function Navbar() {
                 </Link>
               </>
             )}
-          </div>
+          </div> 
+          */}
         </div>
       )}
     </nav>

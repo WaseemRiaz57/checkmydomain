@@ -154,26 +154,34 @@ const jsonLd = {
       mainEntity: [
         {
           "@type": "Question",
-          name: "How does CheckMyDomain work?",
+          name: "What is CheckMyDomain?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Enter your business idea or niche. Our AI generates a list of unique, brandable business name suggestions and instantly checks domain availability for all of them in real-time.",
+            text: "CheckMyDomain is an AI-powered business name generator and bulk domain availability checker. We help founders and marketers brainstorm brandable names and instantly verify if the domains are available.",
           },
         },
         {
           "@type": "Question",
-          name: "Is CheckMyDomain free to use?",
+          name: "How does the Bulk Domain Checker work?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes, CheckMyDomain is completely free to use. No sign-up required.",
+            text: "You can enter multiple brand names at once and instantly check their availability across 15+ domain extensions (like .com, .ai, .io, .pk) simultaneously, saving you hours of manual searching.",
           },
         },
         {
           "@type": "Question",
-          name: "Which domain extensions does CheckMyDomain check?",
+          name: "Is the AI business name generator free?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "CheckMyDomain checks popular domain extensions including .com, .net, .org, .io, and more for each generated business name.",
+            text: "Yes, our AI naming tool and domain checker are 100% free to use. No sign-up, credit card, or hidden fees are required.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Which domain extensions do you support?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "We support a wide range of global and tech extensions by default, including .com, .net, .org, .ai, .io, and country-specific TLDs like .us, .uk, .de, .fr, .it ,ca, .jp, .br, in and .pk. You can also add your own custom extensions dynamically!",
           },
         },
       ],

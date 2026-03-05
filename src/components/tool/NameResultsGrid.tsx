@@ -8,7 +8,25 @@ export interface AiResult {
   explanation: string;
 }
 
-const PRESET_EXTENSIONS = [".com", ".net", ".org", ".io", ".co", ".ai", ".biz", ".info", ".pk"];
+const PRESET_EXTENSIONS = [
+  ".com",
+  ".net",
+  ".org",
+  ".io",
+  ".co",
+  ".ai",
+  ".biz",
+  ".info",
+  ".me",
+  ".us",
+  ".uk",
+  ".de",
+  ".fr",
+  ".it",
+  ".br",
+  ".in",
+  ".pk",
+];
 
 interface Props {
   results: AiResult[];
