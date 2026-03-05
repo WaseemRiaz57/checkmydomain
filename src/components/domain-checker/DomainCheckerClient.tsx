@@ -1,7 +1,8 @@
 "use client";
 
 import { FormEvent, KeyboardEvent, useMemo, useState } from "react";
-import { Loader2, Plus, Search, X } from "lucide-react";
+// Yahan Check icon import kiya gaya hai
+import { Loader2, Plus, Search, X, Check } from "lucide-react";
 import DomainResults, { type DomainResult } from "@/components/tool/DomainResults";
 
 const DEFAULT_EXTENSIONS = [
@@ -290,8 +291,11 @@ export default function DomainCheckerClient() {
               <div>
                 <div className="flex items-center justify-between gap-3 mb-3">
                   <p className="text-sm font-medium text-slate-300">Select Extensions</p>
-                  <label className="inline-flex items-center gap-2 text-sm text-slate-300 cursor-pointer select-none">
+                  
+                  {/* Yahan Checkbox ki UI update ki gayi hai */}
+                  <label htmlFor="select-all-extensions" className="inline-flex items-center gap-2 text-sm text-slate-300 cursor-pointer select-none group relative">
                     <input
+                      id="select-all-extensions"
                       type="checkbox"
                       checked={allExtensionsSelected}
                       onChange={(e) => {
@@ -301,9 +305,10 @@ export default function DomainCheckerClient() {
                           deselectAllExtensions();
                         }
                       }}
-                      className="h-4 w-4 rounded border-white/30 bg-white/5 text-[#84CC16] focus:ring-[#84CC16] focus:ring-2"
+                      className="peer appearance-none shrink-0 w-5 h-5 rounded-[4px] border border-white/20 bg-white/5 checked:bg-[#84CC16] checked:border-[#84CC16] cursor-pointer transition-all focus:outline-none focus:ring-2 focus:ring-[#84CC16] focus:ring-offset-0"
                     />
-                    <span>Select All</span>
+                    <Check className="absolute left-[2px] top-[2px] w-4 h-4 text-[#0f172a] pointer-events-none opacity-0 peer-checked:opacity-100 transition-opacity" strokeWidth={4} />
+                    <span className="group-hover:text-white transition-colors">Select All</span>
                   </label>
                 </div>
 
