@@ -108,23 +108,35 @@ async function checkDomain(
   fullDomain: string
 ): Promise<"available" | "taken"> {
   try {
-    await dns.lookup(fullDomain);
-    return "taken"; 
-  } catch { 
-    // dnsError variable remove kar diya taake linter khush rahay
+    // 1. Lightning Fast DNS Check: Ab hum Name Servers (NS) check kar rahe hain.
+    // Agar domain parked bhi hai, toh uske NS zaroor honge aur wo foran 'taken' ho jayega.
+    try {
+      await dns.resolveNs(fullDomain);
+      return "taken";
+    } catch {
+      // Agar NS na milein, toh IP (A record) ka fallback check
+      await dns.resolve4(fullDomain);
+      return "taken";
+    }
+  } catch {
+    // 2. Agar DNS mein bilkul wajood nahi, toh WHOIS check karein
     try {
       const data = await whoisDomain(fullDomain, { timeout: 8000 });
       return interpretWhoisResult(data);
     } catch (err: unknown) {
       const msg = String(err).toLowerCase();
+      
+      // STRICT CHECK: Sirf tab available bolo jab explicitly "Not Found" ka message ho.
+      // Timeout ya Rate Limit ko available nahi bolna.
       if (
         msg.includes("no match") ||
-        msg.includes("not found") ||
-        msg.includes("no entries") ||
-        msg.includes("timeout") 
+        (msg.includes("not found") && !msg.includes("limit") && !msg.includes("error")) ||
+        msg.includes("no entries")
       ) {
         return "available";
       }
+      
+      // Agar timeout ya rate limit hit ho, toh error throw karo (UI mein error show hoga)
       throw err;
     }
   }
