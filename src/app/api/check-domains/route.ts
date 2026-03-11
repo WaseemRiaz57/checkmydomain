@@ -12,26 +12,27 @@ interface DomainResult {
   status: "available" | "taken" | "error";
 }
 
-function interpretWhoisResult(data: any): "available" | "taken" {
+// 1. YAHAN TYPE THEEK KI HAI TA K VERCEL ERROR NA DE
+function interpretWhoisResult(
+  data: Awaited<ReturnType<typeof whoisDomain>>
+): "available" | "taken" {
   if (!data || Object.keys(data).length === 0) return "available";
 
-  for (const server in data) {
-    const record = data[server];
+  const servers = Object.keys(data);
+  for (const server of servers) {
+    const record = (data as Record<string, unknown>)[server] as Record<string, unknown>;
     if (!record || typeof record !== "object") continue;
 
-    // 1. Sirf in main cheezon ko check karein
     const domainName = record["Domain Name"] ?? record["domain_name"] ?? record["domain name"] ?? record["domain"];
     const nameServers = record["Name Server"] ?? record["name server"] ?? record["nserver"];
     const status = record["Domain Status"] ?? record["status"] ?? record["Status"];
 
     // GDPR FIX: Agar in mein se koi ek bhi cheez exist karti hai, toh domain 100% taken hai.
-    // Hum "Creation Date" par depend nahi kar rahe kyunke wo hidden ho sakti hai.
     if (domainName || nameServers || status) {
       return "taken";
     }
   }
 
-  // Agar poora data check kar liya aur upper wali koi cheez nahi mili, tab hi usay available declare karein
   return "available";
 }
 
@@ -53,7 +54,6 @@ async function checkDomain(fullDomain: string): Promise<"available" | "taken"> {
       } catch (err: unknown) {
         const msg = String(err).toLowerCase();
         
-        // Agar clearly 'no match' hai tab hi available dein
         if (
           msg.includes("no match") ||
           msg.includes("no entries") ||
@@ -62,7 +62,6 @@ async function checkDomain(fullDomain: string): Promise<"available" | "taken"> {
           return "available";
         }
         
-        // Agar timeout aaye toh error throw karein taake UI mein (❌) show ho, galat available na ho
         throw err;
       }
     }
@@ -111,7 +110,7 @@ export async function POST(req: NextRequest) {
         return {
           domain: combo.name,
           extension: combo.extension,
-          status: "error" as const, // Timeout hone par error status jayega
+          status: "error" as const,
         };
       }
     });
