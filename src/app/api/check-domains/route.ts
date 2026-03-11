@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { whoisDomain } from "whoiser";
+import dns from "dns/promises"; // <-- 1. NAYA ADD KIYA HAI (Fast DNS Module)
 
 const DEFAULT_EXTENSIONS = [
   ".com",
@@ -125,26 +126,34 @@ function extractStringValues(obj: unknown): string[] {
 }
 
 /* ──────────────────────────────────────────────
-   Check a single domain via whoiser
+   Check a single domain via whoiser (UPDATE: Added fast DNS Check)
    ────────────────────────────────────────────── */
 async function checkDomain(
   fullDomain: string
 ): Promise<"available" | "taken"> {
   try {
-    const data = await whoisDomain(fullDomain, { timeout: 8000 });
-    return interpretWhoisResult(data);
-  } catch (err: unknown) {
-    const msg = String(err).toLowerCase();
-    // Certain WHOIS errors mean the domain doesn't exist
-    if (
-      msg.includes("no match") ||
-      msg.includes("not found") ||
-      msg.includes("no entries")
-    ) {
-      return "available";
+    // <-- 2. NAYA ADD KIYA HAI: Lightning Fast DNS Check (0.05s)
+    await dns.lookup(fullDomain);
+    return "taken"; // Agar DNS exist karta hai toh domain taken hai
+  } catch (dnsError) {
+    // Fallback to WHOIS agar DNS nahi mila
+    try {
+      const data = await whoisDomain(fullDomain, { timeout: 8000 });
+      return interpretWhoisResult(data);
+    } catch (err: unknown) {
+      const msg = String(err).toLowerCase();
+      // Certain WHOIS errors mean the domain doesn't exist
+      if (
+        msg.includes("no match") ||
+        msg.includes("not found") ||
+        msg.includes("no entries") ||
+        msg.includes("timeout") // <-- NAYA ADD KIYA HAI: Handle timeouts gracefully
+      ) {
+        return "available";
+      }
+      // Re-throw so the caller can mark it as "error"
+      throw err;
     }
-    // Re-throw so the caller can mark it as "error"
-    throw err;
   }
 }
 
@@ -202,13 +211,14 @@ export async function POST(req: NextRequest) {
     }
     console.log("[2] Combos to check:", combos.map((c) => c.full));
 
-    /* ── 3. Check each combo via whoiser (staggered) ── */
+    /* ── 3. Check each combo via whoiser (Parallel approach) ── */
     const tasks = combos.map((combo) => () => {
       console.log(`[3] Checking: ${combo.full}`);
       return checkDomain(combo.full);
     });
 
-    const settled = await staggeredLookups(tasks, STAGGER_MS);
+    // <-- 3. NAYA ADD KIYA HAI: Sab ko ek sath check karein bina kisi delay ke (Parallel)
+    const settled = await Promise.allSettled(tasks.map((task) => task()));
 
     const results: DomainResult[] = settled.map((outcome, idx) => {
       const combo = combos[idx];

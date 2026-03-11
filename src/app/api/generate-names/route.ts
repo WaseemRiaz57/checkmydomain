@@ -22,19 +22,22 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const prompt = `You are an expert branding agency with 20 years of experience.
-    Generate exactly 12 unique, creative, and memorable brand name ideas for:
-    Description: ${businessDescription}
-    Industry: ${industry || "General"}
-    Brand Vibe: ${vibe || "Modern"}
-
-    You MUST respond with a valid JSON object. The object must contain a single key called "names" which holds an array of 12 objects. Do NOT include any markdown, explanation, or backticks outside the JSON.
+    // System role AI ki shakhsiyat aur rules define karta hai
+    const systemInstruction = `You are an expert branding agency with 20 years of experience.
+    You MUST respond with a valid JSON object. The object must contain a single key called "names" which holds an array of exactly 12 objects. 
     Format:
     {
       "names": [
         {"name": "BrandName", "tagline": "Short tagline", "explanation": "Why it works"}
       ]
-    }`;
+    }
+    Do NOT include any markdown, explanation, or backticks outside the JSON.`;
+
+    // User role mein sirf user ka data jata hai
+    const userPrompt = `Generate exactly 12 unique, creative, and memorable brand name ideas for:
+    Description: ${businessDescription}
+    Industry: ${industry || "General"}
+    Brand Vibe: ${vibe || "Modern"}`;
 
     // Groq API Fetch Call
     const response = await fetch(apiUrl, {
@@ -44,9 +47,13 @@ export async function POST(req: NextRequest) {
         "Authorization": `Bearer ${apiKey}`, 
       },
       body: JSON.stringify({
-        model: "llama-3.3-70b-versatile", // Updated to the latest supported model
-        messages: [{ role: "user", content: prompt }],
+        model: "llama-3.3-70b-versatile",
+        messages: [
+          { role: "system", content: systemInstruction },
+          { role: "user", content: userPrompt }
+        ],
         temperature: 0.9,
+        max_tokens: 1500, // Zaroori: Taake response adha cut na ho aur JSON pura mile
         response_format: { type: "json_object" }, 
       }),
     });
@@ -61,7 +68,16 @@ export async function POST(req: NextRequest) {
     }
 
     const data = await response.json();
-    const content = data.choices[0].message.content;
+    
+    // Safe extraction: Agar choices na bhi ho toh crash nahi hoga
+    const content = data?.choices?.[0]?.message?.content;
+
+    if (!content) {
+      return NextResponse.json(
+        { error: "AI returned an empty response." },
+        { status: 500 }
+      );
+    }
 
     let parsedData;
     try {
