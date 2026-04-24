@@ -58,14 +58,13 @@ const statusConfig = {
   },
 };
 
-type SortOption = "default" | "a-z" | "z-a" | "extension" | "status";
+type SortOption = "default" | "a-z" | "z-a" | "extension";
 
 const SORT_OPTIONS: { value: SortOption; label: string }[] = [
   { value: "default", label: "Default Order" },
   { value: "a-z", label: "Name: A → Z" },
   { value: "z-a", label: "Name: Z → A" },
   { value: "extension", label: "Group by Extension" },
-  { value: "status", label: "Available First" },
 ];
 
 const rowVariants = {
@@ -80,7 +79,6 @@ const rowVariants = {
 export default function DomainResults({ results, onRegenerate }: Props) {
   /* ── Local state ── */
   const [searchQuery, setSearchQuery] = useState("");
-  const [showOnlyAvailable, setShowOnlyAvailable] = useState(false);
   const [showOnlySelected, setShowOnlySelected] = useState(false);
   const [activeExtFilters, setActiveExtFilters] = useState<string[]>([]);
   const [sortBy, setSortBy] = useState<SortOption>("default");
@@ -88,11 +86,16 @@ export default function DomainResults({ results, onRegenerate }: Props) {
   const [filtersOpen, setFiltersOpen] = useState(true);
   const [selectedDomains, setSelectedDomains] = useState<Set<string>>(new Set());
 
-  /* ── Derived: unique extensions from results ── */
+  const availableResults = useMemo(
+    () => results.filter((r) => r.status === "available"),
+    [results]
+  );
+
+  /* ── Derived: unique extensions from available results ── */
   const uniqueExtensions = useMemo(() => {
-    const exts = new Set(results.map((r) => r.extension));
+    const exts = new Set(availableResults.map((r) => r.extension));
     return Array.from(exts).sort();
-  }, [results]);
+  }, [availableResults]);
 
   /* ── Toggle extension filter ── */
   const toggleExtFilter = useCallback((ext: string) => {
@@ -113,7 +116,7 @@ export default function DomainResults({ results, onRegenerate }: Props) {
 
   /* ── Filtered + Sorted results ── */
   const filteredResults = useMemo(() => {
-    let list = [...results];
+    let list = [...availableResults];
 
     // Search filter
     if (searchQuery.trim()) {
@@ -124,11 +127,6 @@ export default function DomainResults({ results, onRegenerate }: Props) {
           r.extension.toLowerCase().includes(q) ||
           `${r.domain}${r.extension}`.toLowerCase().includes(q)
       );
-    }
-
-    // Status filter
-    if (showOnlyAvailable) {
-      list = list.filter((r) => r.status === "available");
     }
 
     // Extension filter
@@ -152,15 +150,10 @@ export default function DomainResults({ results, onRegenerate }: Props) {
       case "extension":
         list.sort((a, b) => a.extension.localeCompare(b.extension) || a.domain.localeCompare(b.domain));
         break;
-      case "status": {
-        const order = { available: 0, premium: 1, error: 2, taken: 3 };
-        list.sort((a, b) => order[a.status] - order[b.status] || a.domain.localeCompare(b.domain));
-        break;
-      }
     }
 
     return list;
-  }, [results, searchQuery, showOnlyAvailable, activeExtFilters, showOnlySelected, selectedDomains, sortBy]);
+  }, [availableResults, searchQuery, activeExtFilters, showOnlySelected, selectedDomains, sortBy]);
 
   /* ── Select-all on filtered list ── */
   const allFilteredSelected = filteredResults.length > 0 && filteredResults.every((r) => selectedDomains.has(`${r.domain}${r.extension}`));
@@ -187,7 +180,6 @@ export default function DomainResults({ results, onRegenerate }: Props) {
   const totalTaken = results.filter((r) => r.status === "taken").length;
   const totalError = results.filter((r) => r.status === "error").length;
   const activeFilterCount =
-    (showOnlyAvailable ? 1 : 0) +
     (showOnlySelected ? 1 : 0) +
     activeExtFilters.length;
 
@@ -330,19 +322,6 @@ export default function DomainResults({ results, onRegenerate }: Props) {
             <div className="mb-4 p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
               {/* Toggle Filters Row */}
               <div className="flex flex-wrap items-center gap-3 mb-4">
-                {/* Available Only */}
-                <button
-                  onClick={() => setShowOnlyAvailable(!showOnlyAvailable)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all flex items-center gap-1.5 ${
-                    showOnlyAvailable
-                      ? "bg-lime/15 border-lime/40 text-lime"
-                      : "bg-white/[0.03] border-white/10 text-slate-400 hover:border-white/20"
-                  }`}
-                >
-                  <CheckCircle2 className="h-3 w-3" />
-                  Available Only
-                </button>
-
                 {/* Selected Only */}
                 <button
                   onClick={() => setShowOnlySelected(!showOnlySelected)}
@@ -363,7 +342,6 @@ export default function DomainResults({ results, onRegenerate }: Props) {
                 {activeFilterCount > 0 && (
                   <button
                     onClick={() => {
-                      setShowOnlyAvailable(false);
                       setShowOnlySelected(false);
                       setActiveExtFilters([]);
                       setSearchQuery("");
@@ -384,7 +362,7 @@ export default function DomainResults({ results, onRegenerate }: Props) {
                 <div className="flex flex-wrap gap-1.5">
                   {uniqueExtensions.map((ext) => {
                     const isActive = activeExtFilters.includes(ext);
-                    const extCount = results.filter((r) => r.extension === ext).length;
+                    const extCount = availableResults.filter((r) => r.extension === ext).length;
                     return (
                       <button
                         key={ext}
@@ -412,7 +390,7 @@ export default function DomainResults({ results, onRegenerate }: Props) {
          ════════════════════════════════════════ */}
       <div className="flex items-center justify-between mb-3">
         <p className="text-xs text-slate-500">
-          Showing <span className="text-white font-medium">{filteredResults.filter((r) => r.status === "available").length}</span> of {results.length} results
+          Showing <span className="text-white font-medium">{filteredResults.length}</span> of {results.length} results
         </p>
         <button
           onClick={handleSelectAllFiltered}
@@ -438,14 +416,13 @@ export default function DomainResults({ results, onRegenerate }: Props) {
           DOMAIN LIST
          ════════════════════════════════════════ */}
       <div className="glass-card rounded-xl overflow-hidden">
-        {filteredResults.filter((r) => r.status === "available").length === 0 ? (
+        {filteredResults.length === 0 ? (
           <div className="p-8 text-center">
             <Search className="h-8 w-8 text-slate-600 mx-auto mb-3" />
             <p className="text-sm text-slate-400">No domains match your filters.</p>
             <button
               onClick={() => {
                 setSearchQuery("");
-                setShowOnlyAvailable(false);
                 setShowOnlySelected(false);
                 setActiveExtFilters([]);
               }}
@@ -455,9 +432,7 @@ export default function DomainResults({ results, onRegenerate }: Props) {
             </button>
           </div>
         ) : (
-          filteredResults
-            .filter((result) => result.status === "available")
-            .map((result, i) => {
+          filteredResults.map((result, i) => {
             const config = statusConfig[result.status];
             const StatusIcon = config.icon;
             const domainKey = `${result.domain}${result.extension}`;
@@ -515,26 +490,10 @@ export default function DomainResults({ results, onRegenerate }: Props) {
                       <ExternalLink className="h-3 w-3" />
                     </a>
                   )}
-                  {result.status === "premium" && (
-                    <a
-                      href={`https://www.namecheap.com/domains/registration/results/?domain=${result.domain}${result.extension}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="border border-amber-500/30 text-amber-400 text-xs px-2 py-1.5 sm:text-sm sm:px-4 sm:py-2 rounded-lg font-bold flex items-center gap-1 sm:gap-1.5 hover:bg-amber-500/10 transition-all whitespace-nowrap"
-                    >
-                      Inquire
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
-                  )}
-                  {(result.status === "taken" || result.status === "error") && (
-                    <span className={`${config.badge} px-3 py-1 rounded-full text-xs font-bold sm:hidden`}>
-                      {config.label}
-                    </span>
-                  )}
                 </div>
               </motion.div>
             );
-            })
+          })
         )}
       </div>
 
