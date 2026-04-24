@@ -482,7 +482,7 @@ export default function DomainResults({ results, onRegenerate }: Props) {
                   {/* Action button */}
                   {result.status === "available" && (
                     <a
-                      href={`https://www.hostinger.com/pk?REFERRALCODE=checkmydomain&domain=${encodeURIComponent(domainName)}`}
+                      href={`https://www.hostinger.com/domain-name-results?domain=${encodeURIComponent(domainName)}&REFERRALCODE=checkmydomain`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="bg-lime-500 text-black text-xs px-2 py-1.5 sm:text-sm sm:px-4 sm:py-2 rounded-md font-semibold flex items-center gap-1 sm:gap-1.5 hover:bg-lime-400 transition-colors whitespace-nowrap"
