@@ -412,7 +412,7 @@ export default function DomainResults({ results, onRegenerate }: Props) {
          ════════════════════════════════════════ */}
       <div className="flex items-center justify-between mb-3">
         <p className="text-xs text-slate-500">
-          Showing <span className="text-white font-medium">{filteredResults.length}</span> of {results.length} results
+          Showing <span className="text-white font-medium">{filteredResults.filter((r) => r.status === "available").length}</span> of {results.length} results
         </p>
         <button
           onClick={handleSelectAllFiltered}
@@ -438,7 +438,7 @@ export default function DomainResults({ results, onRegenerate }: Props) {
           DOMAIN LIST
          ════════════════════════════════════════ */}
       <div className="glass-card rounded-xl overflow-hidden">
-        {filteredResults.length === 0 ? (
+        {filteredResults.filter((r) => r.status === "available").length === 0 ? (
           <div className="p-8 text-center">
             <Search className="h-8 w-8 text-slate-600 mx-auto mb-3" />
             <p className="text-sm text-slate-400">No domains match your filters.</p>
@@ -455,7 +455,9 @@ export default function DomainResults({ results, onRegenerate }: Props) {
             </button>
           </div>
         ) : (
-          filteredResults.map((result, i) => {
+          filteredResults
+            .filter((result) => result.status === "available")
+            .map((result, i) => {
             const config = statusConfig[result.status];
             const StatusIcon = config.icon;
             const domainKey = `${result.domain}${result.extension}`;
@@ -532,7 +534,7 @@ export default function DomainResults({ results, onRegenerate }: Props) {
                 </div>
               </motion.div>
             );
-          })
+            })
         )}
       </div>
 
