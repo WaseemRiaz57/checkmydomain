@@ -1,166 +1,41 @@
 import { NextRequest, NextResponse } from "next/server";
-import { whoisDomain } from "whoiser";
 import dns from "dns/promises";
 
 const DEFAULT_EXTENSIONS = [
   ".com", ".net", ".org", ".io", ".co", ".ai", ".biz", ".info", ".me", ".us", ".uk", ".de", ".fr", ".it", ".br", ".in", ".pk",
 ];
 
-const MAX_CHECK_CONCURRENCY = 8;
-
 interface DomainResult {
   domain: string;
   extension: string;
   status: "available" | "taken" | "error";
 }
-
-type DomainStatus = "available" | "taken" | "error";
-
-const WHOIS_AVAILABLE_PATTERNS = [
-  "no match for",
-  "no entries found",
-  "domain not found",
-  "status: free",
-  "no data found",
-  "is free",
-  "object does not exist",
-  "no object found",
-  "is available",
-];
-
-const WHOIS_TAKEN_PATTERNS = [
-  "domain name:",
-  "registrar:",
-  "creation date",
-  "created on",
-  "registry expiry",
-  "name server",
-  "domain status",
-  "registered",
-  "updated date",
-];
-
-function toSearchText(value: unknown): string {
-  if (!value) return "";
-  if (typeof value === "string") return value.toLowerCase();
-  return JSON.stringify(value).toLowerCase();
-}
-
-function interpretWhoisResult(
-  data: Awaited<ReturnType<typeof whoisDomain>>
-): DomainStatus {
-  // Empty or unparseable WHOIS response should not be treated as available.
-  if (!data || Object.keys(data).length === 0) return "error";
-
-  const raw = toSearchText(data);
-
-  const servers = Object.keys(data);
-  for (const server of servers) {
-    const record = (data as Record<string, unknown>)[server] as Record<string, unknown>;
-    if (!record || typeof record !== "object") continue;
-
-    const domainName =
-      record["Domain Name"] ??
-      record["domain_name"] ??
-      record["domain name"] ??
-      record["domain"];
-
-    const nameServers =
-      record["Name Server"] ??
-      record["name server"] ??
-      record["nserver"];
-
-    const status =
-      record["Domain Status"] ??
-      record["status"] ??
-      record["Status"];
-
-    // GDPR can hide registrant identity, but these registry-level signals still indicate registration.
-    if (domainName || nameServers || status) {
-      return "taken";
-    }
-  }
-
-  const hasTakenSignal = WHOIS_TAKEN_PATTERNS.some((token) => raw.includes(token));
-  if (hasTakenSignal) return "taken";
-
-  const hasAvailableSignal = WHOIS_AVAILABLE_PATTERNS.some((token) => raw.includes(token));
-  if (hasAvailableSignal) return "available";
-
-  // Ambiguous WHOIS output should be retried, not shown as available.
-  return "error";
-}
-
-async function checkDomain(fullDomain: string): Promise<DomainStatus> {
+async function checkDomain(fullDomain: string): Promise<"available" | "taken"> {
   try {
-    await dns.resolve4(fullDomain);
+    // 1) NS lookup first: parked/active domains usually have name servers.
+    await dns.resolveNs(fullDomain);
     return "taken";
   } catch {
     try {
-      await dns.resolveNs(fullDomain);
+      // 2) Fallback to A lookup.
+      await dns.resolve4(fullDomain);
       return "taken";
     } catch {
-      try {
-        const data = await whoisDomain(fullDomain, { timeout: 8000 });
-        return interpretWhoisResult(data);
-      } catch (err: unknown) {
-        const msg = String(err).toLowerCase();
+      // 3) RDAP fallback when DNS has no signal.
+      const response = await fetch(`https://rdap.org/domain/${fullDomain}`, {
+        method: "GET",
+        headers: {
+          Accept: "application/rdap+json",
+        },
+        signal: AbortSignal.timeout(5000),
+      });
 
-        if (
-          msg.includes("timed out") ||
-          msg.includes("timeout") ||
-          msg.includes("too many requests") ||
-          msg.includes("rate limit") ||
-          msg.includes("quota") ||
-          msg.includes("try again later")
-        ) {
-          return "error";
-        }
+      if (response.status === 200) return "taken";
+      if (response.status === 404) return "available";
 
-        if (
-          msg.includes("no match") ||
-          msg.includes("no entries") ||
-          msg.includes("domain not found") ||
-          msg.includes("object does not exist") ||
-          msg.includes("status: free")
-        ) {
-          return "available";
-        }
-
-        return "error";
-      }
+      throw new Error(`RDAP unexpected status ${response.status} for ${fullDomain}`);
     }
   }
-}
-
-async function runChecksWithLimit(
-  combos: { name: string; extension: string; full: string }[],
-  limit: number
-): Promise<PromiseSettledResult<DomainStatus>[]> {
-  const settled: PromiseSettledResult<DomainStatus>[] = new Array(combos.length);
-  let cursor = 0;
-
-  const worker = async () => {
-    while (true) {
-      const index = cursor++;
-      if (index >= combos.length) return;
-
-      try {
-        const status = await checkDomain(combos[index].full);
-        settled[index] = { status: "fulfilled", value: status };
-      } catch (reason) {
-        settled[index] = { status: "rejected", reason };
-      }
-    }
-  };
-
-  const workers = Array.from(
-    { length: Math.min(limit, combos.length) },
-    () => worker()
-  );
-
-  await Promise.all(workers);
-  return settled;
 }
 
 export async function POST(req: NextRequest) {
@@ -189,7 +64,8 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    const settled = await runChecksWithLimit(combos, MAX_CHECK_CONCURRENCY);
+    const tasks = combos.map((combo) => () => checkDomain(combo.full));
+    const settled = await Promise.allSettled(tasks.map((task) => task()));
 
     const results: DomainResult[] = settled.map((outcome, idx) => {
       const combo = combos[idx];
