@@ -203,11 +203,11 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="font-sans flex flex-col min-h-screen relative">
+      <body className="font-sans flex flex-col min-h-screen relative overflow-x-hidden">
         <AuthProvider>
           <ScrollAnimationProvider>
             <Navbar />
-            <main className="flex-grow">
+            <main id="main-content" className="flex-grow">
               {children}
               <Analytics />
             </main>

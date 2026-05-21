@@ -46,7 +46,7 @@ export default function FAQ() {
             >
               <summary className="cursor-pointer list-none px-6 py-5 text-sm font-semibold text-white marker:content-[''] flex items-center justify-between gap-4">
                 <span>{faq.question}</span>
-                <span className="text-slate-500 group-open:text-lime transition-colors">+</span>
+                <span className="text-slate-400 group-open:text-lime transition-colors">+</span>
               </summary>
               <div className="px-6 pb-5">
                 <p className="text-sm text-slate-400 leading-relaxed">

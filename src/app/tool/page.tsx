@@ -196,7 +196,10 @@ export default function ToolPage() {
   }, []);
 
   return (
-    <div className="bg-dark-bg text-white min-h-screen pt-24 pb-32 px-6">
+    <section
+      aria-labelledby="tool-heading"
+      className="bg-dark-bg text-white min-h-screen pt-20 sm:pt-24 pb-32 px-4 sm:px-6 overflow-x-hidden"
+    >
         {/* Domain checking full-screen overlay */}
         <DomainCheckingOverlay visible={isChecking} />
 
@@ -212,7 +215,7 @@ export default function ToolPage() {
         <div className="relative z-10 max-w-4xl mx-auto">
           {/* Headline */}
           <div className="text-center mb-12">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
+            <h1 id="tool-heading" className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
               <span className="text-white">Find Your </span>
               <span className="text-lime-500">Perfect</span>
               <span className="text-white"> Domain</span>
@@ -243,7 +246,7 @@ export default function ToolPage() {
                         ? "bg-lime-500/10 border border-lime-500 text-lime-500"
                         : isCompleted
                           ? "bg-white/5 border border-white/10 text-neutral-300 cursor-pointer hover:bg-white/10"
-                          : "bg-white/[0.02] border border-white/5 text-neutral-500"
+                          : "bg-white/[0.02] border border-white/5 text-neutral-400"
                     }`}
                   >
                     {isCompleted ? (
@@ -274,7 +277,7 @@ export default function ToolPage() {
 
           {/* Error banner */}
           {error && (
-            <div className="mb-6 flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 px-5 py-3 text-sm text-red-400">
+            <div className="mb-6 flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 px-4 sm:px-5 py-3 text-sm text-red-300 break-words">
               <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
               {error}
             </div>
@@ -341,6 +344,6 @@ export default function ToolPage() {
             </AnimatePresence>
           </div>
         </div>
-    </div>
+    </section>
   );
 }

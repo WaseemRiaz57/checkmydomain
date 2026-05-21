@@ -4,14 +4,11 @@ import Link from "next/link";
 const footerLinks = {
   Product: [
     { label: "AI Name Generator", href: "/tool" },
-    { label: "Domain Checker", href: "/tool" },
-    // { label: "Pricing", href: "/#pricing" },
+    { label: "Domain Checker", href: "/domain-checker" },
     { label: "FAQ", href: "/#faq" },
   ],
   Company: [
     { label: "About", href: "/about" },
-    // { label: "Blog", href: "/blog" },
-    // { label: "Careers", href: "/careers" },
     { label: "Contact", href: "/contact" },
   ],
   Legal: [
@@ -23,7 +20,7 @@ const footerLinks = {
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/5 pt-16 pb-10 px-6">
+    <footer className="border-t border-white/5 pt-16 pb-10 px-4 sm:px-6">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-12">
           {/* Logo & description */}
@@ -32,7 +29,7 @@ export default function Footer() {
               <Zap className="h-5 w-5 text-lime" />
               <span className="font-bold text-white">CheckMyDomain</span>
             </Link>
-            <p className="text-sm text-slate-500 leading-relaxed max-w-xs">
+            <p className="text-sm text-slate-400 leading-relaxed max-w-xs">
               AI-powered domain discovery for founders, creators, and
               businesses. Find your perfect domain in seconds.
             </p>
@@ -41,15 +38,15 @@ export default function Footer() {
           {/* Link columns */}
           {Object.entries(footerLinks).map(([category, links]) => (
             <div key={category} className="md:col-span-2">
-              <h4 className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">
+              <h2 className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">
                 {category}
-              </h4>
+              </h2>
               <ul className="space-y-2.5">
                 {links.map((link) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-sm text-slate-500 hover:text-lime transition-colors"
+                      className="text-sm text-slate-400 hover:text-lime transition-colors"
                     >
                       {link.label}
                     </Link>
@@ -62,11 +59,11 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-slate-400">
             &copy; {new Date().getFullYear()} CheckMyDomain. All rights
             reserved.
           </p>
-          <div className="flex gap-6 text-xs text-slate-600">
+          <div className="flex flex-wrap justify-center gap-6 text-xs text-slate-400">
             <Link href="/privacy" className="hover:text-lime transition-colors">
               Privacy
             </Link>

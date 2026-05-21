@@ -208,7 +208,7 @@ export default function DomainCheckerClient() {
   }
 
   return (
-    <main className="bg-dark-bg text-white min-h-screen pt-24 pb-24 px-6">
+    <section className="bg-dark-bg text-white min-h-screen pt-20 sm:pt-24 pb-24 px-4 sm:px-6 overflow-x-hidden">
       <div
         className="fixed inset-0 pointer-events-none"
         style={{
@@ -222,7 +222,7 @@ export default function DomainCheckerClient() {
           <header className="text-center mb-8">
             <h1
               id="bulk-domain-checker-heading"
-              className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4"
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4 break-words"
             >
               Bulk <span className="text-[#84CC16]">Domain Availability</span> Checker
             </h1>
@@ -243,7 +243,7 @@ export default function DomainCheckerClient() {
                 </label>
                 <div className="flex flex-col sm:flex-row items-stretch gap-2">
                   <div className="relative flex-1 min-w-0">
-                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-500" />
+                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
                     <input
                       id="domain-name-input"
                       type="text"
@@ -251,7 +251,7 @@ export default function DomainCheckerClient() {
                       onChange={(e) => setNameInput(e.target.value)}
                       onKeyDown={handleNameInputEnter}
                       placeholder="Enter a brand name..."
-                      className="w-full h-12 rounded-xl bg-white/[0.04] border border-white/10 pl-12 pr-4 text-white placeholder:text-slate-500 text-base focus:outline-none focus:border-[#84CC16]/60 focus:ring-2 focus:ring-[#84CC16]/20"
+                      className="w-full h-12 rounded-xl bg-white/[0.04] border border-white/10 pl-12 pr-4 text-white placeholder:text-slate-400 text-base focus:outline-none focus:border-[#84CC16]/60 focus:ring-2 focus:ring-[#84CC16]/20"
                     />
                   </div>
                   <button
@@ -266,7 +266,7 @@ export default function DomainCheckerClient() {
 
                 <div className="mt-3 flex flex-wrap gap-2">
                   {namesList.length === 0 ? (
-                    <p className="text-xs text-slate-500">No names added yet.</p>
+                    <p className="text-xs text-slate-400">No names added yet.</p>
                   ) : (
                     namesList.map((name) => (
                       <span
@@ -344,8 +344,9 @@ export default function DomainCheckerClient() {
                         addCustomExtension();
                       }
                     }}
+                    aria-label="Add a custom domain extension"
                     placeholder="e.g. .xyz"
-                    className="h-10 sm:max-w-[220px] w-full rounded-lg bg-white/[0.04] border border-white/10 px-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#84CC16]/60 focus:ring-2 focus:ring-[#84CC16]/20"
+                    className="h-10 sm:max-w-[220px] w-full rounded-lg bg-white/[0.04] border border-white/10 px-3 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#84CC16]/60 focus:ring-2 focus:ring-[#84CC16]/20"
                   />
                   <button
                     type="button"
@@ -358,7 +359,7 @@ export default function DomainCheckerClient() {
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-400">
                   Estimated checks: {namesList.length} name{namesList.length !== 1 ? "s" : ""} × {selectedExtensions.length} ext{selectedExtensions.length !== 1 ? "s" : ""} = {checksPreview}
                 </p>
                 <button
@@ -381,8 +382,9 @@ export default function DomainCheckerClient() {
         </section>
 
         {error && (
-          <div className="mb-6 flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 px-5 py-3 text-sm text-red-400">
+          <div className="mb-6 flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 px-4 sm:px-5 py-3 text-sm text-red-300 break-words">
             <svg
+              aria-hidden="true"
               className="h-4 w-4 shrink-0"
               viewBox="0 0 24 24"
               fill="none"
@@ -408,16 +410,16 @@ export default function DomainCheckerClient() {
               </p>
             </header>
 
-            <article>
+            <article className="min-w-0">
               <DomainResults results={results} onRegenerate={handleReset} />
             </article>
 
-            <div className="px-1 text-xs text-slate-500">
+            <div className="px-1 text-xs text-slate-400 break-words">
               Names checked: {submittedNames.join(", ")}
             </div>
           </section>
         )}
       </div>
-    </main>
+    </section>
   );
 }

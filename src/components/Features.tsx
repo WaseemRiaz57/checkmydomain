@@ -29,8 +29,15 @@ const features = [
 
 export default function Features() {
   return (
-    <section id="features" className="py-24 px-6 border-y border-lime/5 bg-gradient-to-b from-transparent to-lime/5">
+    <section
+      id="features"
+      aria-labelledby="features-heading"
+      className="py-24 px-4 sm:px-6 border-y border-lime/5 bg-gradient-to-b from-transparent to-lime/5"
+    >
       <div className="max-w-5xl mx-auto">
+        <h2 id="features-heading" className="sr-only">
+          Domain Search Features
+        </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12">
           {features.map((feature) => (
             <div key={feature.title} className="flex items-start gap-5">

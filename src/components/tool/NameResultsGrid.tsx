@@ -136,6 +136,8 @@ export default function NameResultsGrid({
       animate={{ opacity: 1 }}
       transition={{ duration: 0.3 }}
     >
+      <h2 className="sr-only">Generated Business Names</h2>
+
       {/* Header */}
       <div className="text-center mb-6">
         <p className="text-slate-400 text-sm">
@@ -148,7 +150,7 @@ export default function NameResultsGrid({
           ════════════════════════════════════════════ */}
       <div className="mb-6 p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
         <div className="flex items-center justify-between mb-3">
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
             Domain Extensions
           </p>
           {/* Select All Extensions */}
@@ -203,8 +205,9 @@ export default function NameResultsGrid({
             value={customExt}
             onChange={(e) => setCustomExt(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleAddCustomExt()}
+            aria-label="Add custom domain extension"
             placeholder=".store, .dev, .xyz..."
-            className="flex-1 max-w-[200px] bg-white/[0.04] border border-white/10 rounded-lg px-3 py-1.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-lime/40 focus:ring-1 focus:ring-lime/20 transition-all"
+            className="flex-1 max-w-[200px] bg-white/[0.04] border border-white/10 rounded-lg px-3 py-1.5 text-xs text-white placeholder:text-slate-400 focus:outline-none focus:border-lime/40 focus:ring-1 focus:ring-lime/20 transition-all"
           />
           <button
             onClick={handleAddCustomExt}
@@ -228,8 +231,9 @@ export default function NameResultsGrid({
               value={customName}
               onChange={(e) => setCustomName(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleAddCustomName()}
+              aria-label="Add a custom business name"
               placeholder="Add your own name..."
-              className="w-full bg-white/[0.04] border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-lime/40 focus:ring-1 focus:ring-lime/20 transition-all"
+              className="w-full bg-white/[0.04] border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-lime/40 focus:ring-1 focus:ring-lime/20 transition-all"
             />
           </div>
           <button
@@ -265,7 +269,7 @@ export default function NameResultsGrid({
           SELECT ALL NAMES + GRID
           ════════════════════════════════════════════ */}
       <div className="flex items-center justify-between mb-4">
-        <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+        <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
           Generated Names ({results.length})
         </p>
         <button
@@ -301,6 +305,15 @@ export default function NameResultsGrid({
               initial="hidden"
               animate="visible"
               onClick={() => onToggleSelect(result.name)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  onToggleSelect(result.name);
+                }
+              }}
+              role="button"
+              tabIndex={0}
+              aria-pressed={isSelected}
               className={`glass-card rounded-xl p-6 relative group cursor-pointer transition-all duration-300 ${
                 isSelected
                   ? "border-lime/40 shadow-[0_0_20px_rgba(204,255,0,0.1)]"
@@ -309,6 +322,7 @@ export default function NameResultsGrid({
             >
               {/* Checkbox */}
               <div
+                aria-hidden="true"
                 className={`absolute top-4 right-4 h-5 w-5 rounded-md border-2 flex items-center justify-center transition-all duration-200 ${
                   isSelected
                     ? "bg-lime border-lime"
@@ -348,7 +362,7 @@ export default function NameResultsGrid({
                 <div className="mt-3 overflow-hidden">
                   <div className="flex items-start gap-2 pt-3 border-t border-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <Info className="h-3.5 w-3.5 text-lime mt-0.5 shrink-0" />
-                    <p className="text-xs text-slate-500 leading-relaxed">
+                    <p className="text-xs text-slate-400 leading-relaxed">
                       {result.explanation}
                     </p>
                   </div>
@@ -382,7 +396,7 @@ export default function NameResultsGrid({
                   <div className="min-w-0">
                     <p className="text-sm font-medium text-white">
                       {selectedNames.length} name{selectedNames.length > 1 ? "s" : ""} × {selectedExtensions.length} ext{selectedExtensions.length !== 1 ? "s" : ""}
-                      <span className="text-slate-500 ml-1">
+                      <span className="text-slate-400 ml-1">
                         = {selectedNames.length * selectedExtensions.length} checks
                       </span>
                     </p>

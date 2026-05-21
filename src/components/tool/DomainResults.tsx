@@ -202,11 +202,11 @@ export default function DomainResults({ results, onRegenerate }: Props) {
           </div>
           <div className="flex items-center gap-3 text-xs">
             <span className="text-lime">{totalAvailable} available</span>
-            <span className="text-slate-500">·</span>
+            <span className="text-slate-400">·</span>
             <span className="text-red-400">{totalTaken} taken</span>
             {totalError > 0 && (
               <>
-                <span className="text-slate-500">·</span>
+                <span className="text-slate-400">·</span>
                 <span className="text-slate-400">{totalError} error</span>
               </>
             )}
@@ -229,18 +229,20 @@ export default function DomainResults({ results, onRegenerate }: Props) {
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-4">
         {/* Search */}
         <div className="relative flex-1">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
+            aria-label="Search available domains"
             placeholder="Search domains..."
-            className="w-full bg-white/[0.04] border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-lime/40 focus:ring-1 focus:ring-lime/20 transition-all"
+            className="w-full bg-white/[0.04] border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-lime/40 focus:ring-1 focus:ring-lime/20 transition-all"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white transition-colors"
+              aria-label="Clear domain search"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white transition-colors"
             >
               <X className="h-4 w-4" />
             </button>
@@ -248,12 +250,15 @@ export default function DomainResults({ results, onRegenerate }: Props) {
         </div>
 
         {/* Sort Dropdown */}
-        <div className="relative shrink-0">
+        <div className="relative shrink-0 w-full sm:w-auto">
           <button
+            id="domain-results-sort"
             onClick={() => setSortOpen(!sortOpen)}
+            aria-expanded={sortOpen}
+            aria-haspopup="listbox"
             className="h-[42px] px-4 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-slate-300 flex items-center gap-2 hover:bg-white/[0.08] hover:border-white/20 transition-all w-full sm:w-auto"
           >
-            <span className="text-slate-500 text-xs">Sort:</span>
+            <span className="text-slate-400 text-xs">Sort:</span>
             <span className="font-medium">{SORT_OPTIONS.find((o) => o.value === sortBy)?.label}</span>
             <ChevronDown className={`h-3.5 w-3.5 ml-1 transition-transform ${sortOpen ? "rotate-180" : ""}`} />
           </button>
@@ -264,11 +269,15 @@ export default function DomainResults({ results, onRegenerate }: Props) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -8, scale: 0.96 }}
                 transition={{ duration: 0.15 }}
+                role="listbox"
+                aria-labelledby="domain-results-sort"
                 className="absolute right-0 top-full mt-2 z-50 w-52 bg-[#1a1a2e] border border-white/10 rounded-xl shadow-2xl overflow-hidden"
               >
                 {SORT_OPTIONS.map((opt) => (
                   <button
                     key={opt.value}
+                    role="option"
+                    aria-selected={sortBy === opt.value}
                     onClick={() => {
                       setSortBy(opt.value);
                       setSortOpen(false);
@@ -291,6 +300,7 @@ export default function DomainResults({ results, onRegenerate }: Props) {
         {/* Filter Toggle */}
         <button
           onClick={() => setFiltersOpen(!filtersOpen)}
+          aria-expanded={filtersOpen}
           className={`h-[42px] px-4 rounded-xl border text-sm font-medium flex items-center gap-2 transition-all shrink-0 ${
             filtersOpen || activeFilterCount > 0
               ? "bg-lime/10 border-lime/30 text-lime"
@@ -325,6 +335,7 @@ export default function DomainResults({ results, onRegenerate }: Props) {
                 {/* Selected Only */}
                 <button
                   onClick={() => setShowOnlySelected(!showOnlySelected)}
+                  aria-pressed={showOnlySelected}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all flex items-center gap-1.5 ${
                     showOnlySelected
                       ? "bg-lime/15 border-lime/40 text-lime"
@@ -356,7 +367,7 @@ export default function DomainResults({ results, onRegenerate }: Props) {
 
               {/* Extension Filter Pills */}
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-600 mb-2">
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-2">
                   Filter by Extension
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -367,6 +378,7 @@ export default function DomainResults({ results, onRegenerate }: Props) {
                       <button
                         key={ext}
                         onClick={() => toggleExtFilter(ext)}
+                        aria-pressed={isActive}
                         className={`px-3 py-1 rounded-full text-xs font-semibold border transition-all ${
                           isActive
                             ? "bg-lime/15 border-lime/40 text-lime"
@@ -389,7 +401,7 @@ export default function DomainResults({ results, onRegenerate }: Props) {
           SELECT ALL + RESULTS COUNT
          ════════════════════════════════════════ */}
       <div className="flex items-center justify-between mb-3">
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-slate-400">
           Showing <span className="text-white font-medium">{filteredResults.length}</span> of {results.length} results
         </p>
         <button
@@ -418,7 +430,7 @@ export default function DomainResults({ results, onRegenerate }: Props) {
       <div className="glass-card rounded-xl overflow-hidden">
         {filteredResults.length === 0 ? (
           <div className="p-8 text-center">
-            <Search className="h-8 w-8 text-slate-600 mx-auto mb-3" />
+            <Search className="h-8 w-8 text-slate-400 mx-auto mb-3" />
             <p className="text-sm text-slate-400">No domains match your filters.</p>
             <button
               onClick={() => {
@@ -453,6 +465,8 @@ export default function DomainResults({ results, onRegenerate }: Props) {
                   {/* Selection checkbox */}
                   <button
                     onClick={() => toggleDomainSelection(domainKey)}
+                    aria-label={`${isSelected ? "Deselect" : "Select"} ${domainName}`}
+                    aria-pressed={isSelected}
                     className={`h-5 w-5 rounded-md border-2 flex items-center justify-center flex-shrink-0 transition-all ${
                       isSelected
                         ? "bg-lime border-lime"
@@ -511,12 +525,12 @@ export default function DomainResults({ results, onRegenerate }: Props) {
             className="fixed bottom-0 left-0 right-0 z-50 p-4"
           >
             <div className="max-w-4xl mx-auto glass-card rounded-2xl p-4 glow-lime border-lime/20">
-              <div className="flex items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <div className="flex items-center gap-3 min-w-0">
                   <div className="h-10 w-10 rounded-xl bg-lime/10 flex items-center justify-center">
                     <Star className="h-4 w-4 text-lime" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-sm font-medium text-white">
                       {selectedDomains.size} domain{selectedDomains.size > 1 ? "s" : ""} saved
                     </p>
@@ -527,7 +541,7 @@ export default function DomainResults({ results, onRegenerate }: Props) {
                 </div>
                 <button
                   onClick={() => setSelectedDomains(new Set())}
-                  className="px-4 py-2 rounded-xl border border-white/10 text-xs font-medium text-slate-300 hover:bg-white/5 transition-all"
+                  className="w-full sm:w-auto px-4 py-2 rounded-xl border border-white/10 text-xs font-medium text-slate-300 hover:bg-white/5 transition-all"
                 >
                   Clear Selection
                 </button>

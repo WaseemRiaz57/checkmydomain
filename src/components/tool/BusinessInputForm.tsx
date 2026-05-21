@@ -55,18 +55,22 @@ function CustomSelect({
   placeholder: string;
 }) {
   const [open, setOpen] = useState(false);
+  const selectId = `${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-select`;
 
   return (
     <div className="relative">
-      <label className="block text-sm font-medium text-slate-300 mb-2">
+      <label htmlFor={selectId} className="block text-sm font-medium text-slate-300 mb-2">
         {label}
       </label>
       <button
+        id={selectId}
         type="button"
         onClick={() => setOpen(!open)}
+        aria-expanded={open}
+        aria-haspopup="listbox"
         className="w-full flex items-center justify-between rounded-xl border border-neutral-700 bg-neutral-900 px-4 py-3.5 text-sm text-left transition-all hover:border-neutral-600 focus:border-transparent focus:outline-none focus:ring-1 focus:ring-lime-500"
       >
-        <span className={value ? "text-white" : "text-neutral-500"}>
+        <span className={value ? "text-white" : "text-neutral-400"}>
           {value || placeholder}
         </span>
         <ChevronDown
@@ -80,12 +84,16 @@ function CustomSelect({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.15 }}
+          role="listbox"
+          aria-labelledby={selectId}
           className="absolute z-50 mt-2 w-full max-h-60 overflow-y-auto rounded-xl border border-neutral-700 bg-neutral-900/95 backdrop-blur-xl shadow-xl no-scrollbar"
         >
           {options.map((opt) => (
             <button
               type="button"
               key={opt}
+              role="option"
+              aria-selected={value === opt}
               onClick={() => {
                 onChange(opt);
                 setOpen(false);
@@ -128,10 +136,11 @@ export default function BusinessInputForm({ onSubmit, isLoading }: Props) {
     >
       {/* Description */}
       <div>
-        <label className="block text-sm font-medium text-neutral-300 mb-2">
+        <label htmlFor="business-description" className="block text-sm font-medium text-neutral-300 mb-2">
           Describe your business
         </label>
         <textarea
+          id="business-description"
           value={formData.businessDescription}
           onChange={(e) =>
             setFormData({ ...formData, businessDescription: e.target.value })
@@ -139,9 +148,9 @@ export default function BusinessInputForm({ onSubmit, isLoading }: Props) {
           placeholder="e.g. An AI-powered platform that helps small businesses generate unique brand names and check domain availability instantly..."
           required
           rows={5}
-          className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-4 py-3.5 text-sm text-white placeholder:text-neutral-500 focus:border-transparent focus:outline-none focus:ring-1 focus:ring-lime-500 transition-all resize-none leading-relaxed"
+          className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-4 py-3.5 text-sm text-white placeholder:text-neutral-400 focus:border-transparent focus:outline-none focus:ring-1 focus:ring-lime-500 transition-all resize-none leading-relaxed"
         />
-        <p className="text-xs text-neutral-500 mt-1.5">
+        <p className="text-xs text-neutral-400 mt-1.5">
           Be as detailed as possible — the AI uses this to generate better names.
         </p>
       </div>

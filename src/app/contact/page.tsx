@@ -27,7 +27,7 @@ export default function ContactPage() {
                   id="name"
                   type="text"
                   placeholder="Your full name"
-                  className="w-full rounded-lg border border-neutral-700 bg-[#121212] px-4 py-3 text-white placeholder:text-neutral-500 focus:outline-none focus:ring-1 focus:ring-lime-500 focus:border-transparent"
+                  className="w-full rounded-lg border border-neutral-700 bg-[#121212] px-4 py-3 text-white placeholder:text-neutral-400 focus:outline-none focus:ring-1 focus:ring-lime-500 focus:border-transparent"
                 />
               </div>
               <div>
@@ -38,7 +38,7 @@ export default function ContactPage() {
                   id="email"
                   type="email"
                   placeholder="you@company.com"
-                  className="w-full rounded-lg border border-neutral-700 bg-[#121212] px-4 py-3 text-white placeholder:text-neutral-500 focus:outline-none focus:ring-1 focus:ring-lime-500 focus:border-transparent"
+                  className="w-full rounded-lg border border-neutral-700 bg-[#121212] px-4 py-3 text-white placeholder:text-neutral-400 focus:outline-none focus:ring-1 focus:ring-lime-500 focus:border-transparent"
                 />
               </div>
               <div>
@@ -49,7 +49,7 @@ export default function ContactPage() {
                   id="message"
                   rows={6}
                   placeholder="How can we help you today?"
-                  className="w-full rounded-lg border border-neutral-700 bg-[#121212] px-4 py-3 text-white placeholder:text-neutral-500 focus:outline-none focus:ring-1 focus:ring-lime-500 focus:border-transparent resize-none"
+                  className="w-full rounded-lg border border-neutral-700 bg-[#121212] px-4 py-3 text-white placeholder:text-neutral-400 focus:outline-none focus:ring-1 focus:ring-lime-500 focus:border-transparent resize-none"
                 />
               </div>
               <button

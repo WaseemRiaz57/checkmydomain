@@ -51,7 +51,7 @@ const css = `
     border:1px solid rgba(255,255,255,.09);
     background:rgba(255,255,255,.04);
     font-size:.62rem;font-weight:700;letter-spacing:.12em;
-    text-transform:uppercase;color:#64748b;
+    text-transform:uppercase;color:#94a3b8;
     margin-bottom:1.8rem;
   }
   .badge-dot{
@@ -79,7 +79,7 @@ const css = `
   /* subtitle */
   .subtitle{
     font-size:clamp(.95rem,2vw,1.15rem);
-    color:#64748b;font-weight:300;line-height:1.72;
+    color:#cbd5e1;font-weight:300;line-height:1.72;
     max-width:37rem;margin:0 auto 1.1rem;
   }
 
@@ -90,7 +90,7 @@ const css = `
     border:1px solid rgba(255,255,255,.08);
     background:rgba(255,255,255,.03);
     font-size:.67rem;font-weight:600;
-    color:#64748b;letter-spacing:.04em;
+    color:#cbd5e1;letter-spacing:.04em;
     transition:border-color .2s,background .2s,color .2s;
     cursor:default;
   }
@@ -258,7 +258,7 @@ export default function Hero() {
             <h1 className="headline fu2" itemProp="name">
               Find Your Perfect<br/>
               <span className="shimmer-word">Domain Name.</span><br/>
-              <span style={{fontWeight:400,color:"rgba(255,255,255,.35)"}}>Instantly.</span>
+              <span style={{fontWeight:400,color:"rgba(255,255,255,.72)"}}>Instantly.</span>
             </h1>
 
             {/* AEO subtitle — answers "what does CheckMyDomain do?" */}
@@ -296,7 +296,7 @@ export default function Hero() {
                 Check Your Domain Free
                 <ArrowUpRight style={{marginLeft:"8px",width:20,height:20}}/>
               </a>
-              <p style={{fontSize:".7rem",color:"#334155",margin:0}}>
+              <p style={{fontSize:".7rem",color:"#94a3b8",margin:0}}>
                 No account required &nbsp;·&nbsp; 500+ TLDs &nbsp;·&nbsp; Results in &lt;5 seconds
               </p>
             </div>
@@ -311,7 +311,7 @@ export default function Hero() {
 
                 {/* bars */}
                 <div style={{display:"flex",flexDirection:"column",gap:"1.8rem"}}>
-                  <p style={{fontSize:".59rem",color:"#1e293b",textTransform:"uppercase",
+                  <p style={{fontSize:".59rem",color:"#94a3b8",textTransform:"uppercase",
                     letterSpacing:".1em",fontWeight:700,margin:0}}>
                     Domain Search: Old Way vs AI Way
                   </p>
@@ -320,7 +320,7 @@ export default function Hero() {
                   <div style={{display:"flex",flexDirection:"column",gap:"6px"}}>
                     <div style={{display:"flex",justifyContent:"space-between",
                       fontSize:".59rem",fontWeight:700,letterSpacing:".09em",
-                      textTransform:"uppercase",color:"#475569"}}>
+                      textTransform:"uppercase",color:"#cbd5e1"}}>
                       <span>Manual Search</span><span>Slow & Frustrating</span>
                     </div>
                     <div style={{height:"14px",background:"rgba(255,255,255,.04)",borderRadius:"999px",overflow:"hidden"}}>
@@ -350,17 +350,17 @@ export default function Hero() {
                   <div style={{fontSize:"clamp(2.8rem,5vw,4rem)",fontWeight:700,
                     color:"#f1f5f9",lineHeight:1,marginBottom:".35rem"}}>
                     5x&nbsp;
-                    <span style={{fontWeight:300,color:"#64748b",
+                    <span style={{fontWeight:300,color:"#cbd5e1",
                       fontSize:"clamp(2rem,4vw,3rem)"}}>faster</span>
                   </div>
-                  <p style={{fontSize:".82rem",color:"#64748b",lineHeight:1.65,marginBottom:"1rem"}}>
+                  <p style={{fontSize:".82rem",color:"#cbd5e1",lineHeight:1.65,marginBottom:"1rem"}}>
                     Find and register your domain in seconds — not hours of
                     manual searching across multiple registrars.
                   </p>
                   <div className="trust-chips" style={{display:"flex",flexWrap:"wrap",gap:"12px"}}>
                     {["✓ 500+ TLDs","✓ Real-Time WHOIS","✓ AI Alternatives"].map(t=>(
                       <span key={t} style={{fontSize:".58rem",fontWeight:700,
-                        textTransform:"uppercase",letterSpacing:".08em",color:"#334155"}}>
+                        textTransform:"uppercase",letterSpacing:".08em",color:"#94a3b8"}}>
                         {t}
                       </span>
                     ))}
