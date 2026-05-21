@@ -24,6 +24,7 @@ async function checkDomain(fullDomain: string): Promise<"available" | "taken"> {
       // 3) RDAP fallback when DNS has no signal.
       const response = await fetch(`https://rdap.org/domain/${fullDomain}`, {
         method: "GET",
+        cache: "no-store",
         headers: {
           Accept: "application/rdap+json",
         },

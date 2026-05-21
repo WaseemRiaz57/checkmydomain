@@ -1,9 +1,18 @@
 "use client";
 
 import { FormEvent, KeyboardEvent, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 // Yahan Check icon import kiya gaya hai
 import { Loader2, Plus, Search, X, Check } from "lucide-react";
-import DomainResults, { type DomainResult } from "@/components/tool/DomainResults";
+import type { DomainResult } from "@/components/tool/DomainResults";
+
+const DomainResults = dynamic(() => import("@/components/tool/DomainResults"), {
+  loading: () => (
+    <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center text-sm text-slate-300">
+      Loading domain results...
+    </div>
+  ),
+});
 
 const DEFAULT_EXTENSIONS = [
   ".com",

@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   description: "Insights, guides, and updates from the CheckMyDomain team.",
 };
 
+export const dynamic = "force-static";
+
 export default function BlogPage() {
   return (
     <section className="min-h-screen bg-[#121212] text-white px-4">

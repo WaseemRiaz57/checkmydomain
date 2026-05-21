@@ -6,6 +6,8 @@ export const metadata: Metadata = {
     "Review the Terms of Service for using CheckMyDomain, including acceptable use, account responsibilities, and liability limitations.",
 };
 
+export const dynamic = "force-static";
+
 export default function TermsPage() {
   return (
     <section className="min-h-screen bg-[#121212] text-white px-4">

@@ -6,6 +6,8 @@ export const metadata: Metadata = {
     "Contact CheckMyDomain for product support, partnerships, and general inquiries.",
 };
 
+export const dynamic = "force-static";
+
 export default function ContactPage() {
   return (
     <section className="min-h-screen bg-[#121212] text-white px-4">

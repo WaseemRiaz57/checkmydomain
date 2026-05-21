@@ -1,7 +1,5 @@
-"use client";
-
 import { ArrowUpRight, Search, Zap, Shield } from "lucide-react";
-import { useEffect, useState } from "react";
+import HeroTypewriter from "@/components/HeroTypewriter";
 
 const LIME = "#CCFF00";
 
@@ -164,50 +162,6 @@ const css = `
 `;
 
 export default function Hero() {
-  const [typed, setTyped] = useState("");
-  const [barsOn, setBarsOn] = useState(false);
-  const [showAvailable, setShowAvailable] = useState(false);
-  const full = "yourbrand.com";
-
-  useEffect(() => {
-    let i = 0;
-    let typingInterval: ReturnType<typeof setInterval> | null = null;
-    const timeoutIds: Array<ReturnType<typeof setTimeout>> = [];
-
-    const runTypewriter = () => {
-      setTyped("");
-      setShowAvailable(false);
-      i = 0;
-
-      timeoutIds.push(
-        setTimeout(() => {
-          typingInterval = setInterval(() => {
-            i += 1;
-            setTyped(full.slice(0, i));
-
-            if (i >= full.length) {
-              if (typingInterval) clearInterval(typingInterval);
-              typingInterval = null;
-
-              timeoutIds.push(setTimeout(() => setShowAvailable(true), 220));
-              timeoutIds.push(setTimeout(runTypewriter, 2300));
-            }
-          }, 75);
-        }, 650)
-      );
-    };
-
-    runTypewriter();
-    timeoutIds.push(setTimeout(() => setBarsOn(true), 1500));
-
-    return () => {
-      if (typingInterval) clearInterval(typingInterval);
-      timeoutIds.forEach((id) => clearTimeout(id));
-    };
-  }, []);
-
-  const done = showAvailable;
-
   const badges = [
     { cls:"flt-a", style:{top:"14%",  left:"4%"},  tld:".COM" },
     { cls:"flt-b", style:{top:"64%",  left:"11%"}, tld:".AI"  },
@@ -281,11 +235,7 @@ export default function Hero() {
 
             {/* typewriter */}
             <div className="fu4" style={{display:"flex",justifyContent:"center",marginBottom:"2rem"}}>
-              <div className="tw-bar" aria-hidden="true">
-                <Search size={13} style={{color:LIME,flexShrink:0}}/>
-                <span>{typed}<span className="tw-cursor">|</span></span>
-                <span className="tw-avail" style={{opacity:done?1:0}}>AVAILABLE ✓</span>
-              </div>
+              <HeroTypewriter />
             </div>
 
             {/* CTA */}
@@ -324,9 +274,9 @@ export default function Hero() {
                       <span>Manual Search</span><span>Slow & Frustrating</span>
                     </div>
                     <div style={{height:"14px",background:"rgba(255,255,255,.04)",borderRadius:"999px",overflow:"hidden"}}>
-                      <div className={barsOn?"bar-manual":""}
+                      <div className="bar-manual"
                         style={{height:"100%",background:"rgba(255,255,255,.17)",
-                          borderRadius:"999px",width:barsOn?undefined:"0%"}}/>
+                          borderRadius:"999px"}}/>
                     </div>
                   </div>
 
@@ -338,9 +288,9 @@ export default function Hero() {
                       <span>AI-Powered Search</span><span>Instant Results</span>
                     </div>
                     <div style={{height:"14px",background:"rgba(255,255,255,.04)",borderRadius:"999px",overflow:"hidden"}}>
-                      <div className={barsOn?"bar-ai":""}
+                      <div className="bar-ai"
                         style={{height:"100%",background:LIME,borderRadius:"999px",
-                          boxShadow:`0 0 18px ${LIME}`,width:barsOn?undefined:"0%"}}/>
+                          boxShadow:`0 0 18px ${LIME}`}}/>
                     </div>
                   </div>
                 </div>

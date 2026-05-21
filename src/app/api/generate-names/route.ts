@@ -42,6 +42,7 @@ export async function POST(req: NextRequest) {
     // Groq API Fetch Call
     const response = await fetch(apiUrl, {
       method: "POST",
+      cache: "no-store",
       headers: {
         "Content-Type": "application/json",
         "Authorization": `Bearer ${apiKey}`, 

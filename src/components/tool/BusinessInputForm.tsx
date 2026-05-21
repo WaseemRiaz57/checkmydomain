@@ -1,5 +1,6 @@
+"use client";
+
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { Sparkles, ChevronDown, Loader2 } from "lucide-react";
 
 export interface FormData {
@@ -79,11 +80,7 @@ function CustomSelect({
       </button>
 
       {open && (
-        <motion.div
-          initial={{ opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.15 }}
+        <div
           role="listbox"
           aria-labelledby={selectId}
           className="absolute z-50 mt-2 w-full max-h-60 overflow-y-auto rounded-xl border border-neutral-700 bg-neutral-900/95 backdrop-blur-xl shadow-xl no-scrollbar"
@@ -107,7 +104,7 @@ function CustomSelect({
               {opt}
             </button>
           ))}
-        </motion.div>
+        </div>
       )}
     </div>
   );
@@ -127,11 +124,8 @@ export default function BusinessInputForm({ onSubmit, isLoading }: Props) {
   };
 
   return (
-    <motion.form
+    <form
       onSubmit={handleSubmit}
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
       className="space-y-6"
     >
       {/* Description */}
@@ -191,6 +185,6 @@ export default function BusinessInputForm({ onSubmit, isLoading }: Props) {
           </>
         )}
       </button>
-    </motion.form>
+    </form>
   );
 }

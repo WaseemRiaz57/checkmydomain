@@ -6,6 +6,8 @@ export const metadata: Metadata = {
     "Learn how CheckMyDomain helps founders generate brand names with AI and instantly verify domain availability.",
 };
 
+export const dynamic = "force-static";
+
 export default function AboutPage() {
   return (
     <section className="min-h-screen bg-[#121212] text-white px-4">

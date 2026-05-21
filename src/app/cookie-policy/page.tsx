@@ -6,6 +6,8 @@ export const metadata: Metadata = {
     "Understand how CheckMyDomain uses cookies and similar technologies to improve your experience.",
 };
 
+export const dynamic = "force-static";
+
 export default function CookiePolicyPage() {
   return (
     <section className="min-h-screen bg-[#121212] text-white px-4">

@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   description: "Join CheckMyDomain and help build the future of AI-powered naming.",
 };
 
+export const dynamic = "force-static";
+
 export default function CareersPage() {
   return (
     <section className="min-h-screen bg-[#121212] text-white px-4">

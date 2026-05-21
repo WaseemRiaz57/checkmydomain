@@ -6,6 +6,8 @@ export const metadata: Metadata = {
     "Read how CheckMyDomain collects, uses, and protects your data when using our AI naming and domain checking platform.",
 };
 
+export const dynamic = "force-static";
+
 export default function PrivacyPage() {
   return (
     <section className="min-h-screen bg-[#121212] text-white px-4">

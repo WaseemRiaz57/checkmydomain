@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import AuthProvider from "@/components/AuthProvider";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import ScrollAnimationProvider from "@/components/ScrollAnimationProvider";
 import { Analytics } from "@vercel/analytics/react";
 
 const inter = Inter({
@@ -195,7 +193,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en">
       <head>
         {/* JSON-LD for AEO — AI & rich search results */}
         <script
@@ -203,17 +201,15 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="font-sans flex flex-col min-h-screen relative overflow-x-hidden">
-        <AuthProvider>
-          <ScrollAnimationProvider>
-            <Navbar />
-            <main id="main-content" className="flex-grow">
-              {children}
-              <Analytics />
-            </main>
-            <Footer />
-          </ScrollAnimationProvider>
-        </AuthProvider>
+      <body
+        className={`${inter.variable} font-sans flex flex-col min-h-screen relative overflow-x-hidden`}
+      >
+        <Navbar />
+        <main id="main-content" className="flex-grow">
+          {children}
+          <Analytics />
+        </main>
+        <Footer />
       </body>
     </html>
   );

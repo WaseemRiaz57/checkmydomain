@@ -4,6 +4,8 @@ import Steps from "@/components/Steps";
 import FAQ from "@/components/FAQ";
 import CTA from "@/components/CTA";
 
+export const dynamic = "force-static";
+
 export default function Home() {
   return (
     <>

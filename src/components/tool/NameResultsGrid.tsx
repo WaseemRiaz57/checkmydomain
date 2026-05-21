@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check, Search, Loader2, Info, RefreshCw, Plus, Minus } from "lucide-react";

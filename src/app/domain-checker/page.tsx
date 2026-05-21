@@ -7,6 +7,8 @@ export const metadata: Metadata = {
     "Instantly check multiple domain names at once. Bulk search custom domain extensions (.com, .net, .io, .ai, .pk, etc.) for free. Fast, accurate, and AI-ready.",
 };
 
+export const dynamic = "force-static";
+
 export default function DomainCheckerPage() {
   return <DomainCheckerClient />;
 }
