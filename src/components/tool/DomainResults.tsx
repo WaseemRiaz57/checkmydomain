@@ -489,7 +489,7 @@ export default function DomainResults({ results, onRegenerate }: Props) {
                 </div>
 
                 {/* Right: status badge + action button */}
-                <div className="flex items-center gap-2 flex-shrink-0">
+                <div className="flex flex-shrink-0 flex-col items-end gap-1.5 sm:flex-row sm:items-center sm:gap-2">
                   {/* Status badge */}
                   <span className={`${config.badge} px-3 py-1 rounded-full text-xs font-bold hidden sm:inline-flex`}>
                     {config.label}
@@ -497,15 +497,25 @@ export default function DomainResults({ results, onRegenerate }: Props) {
 
                   {/* Action button */}
                   {result.status === "available" && (
-                    <a
-                      href={`https://www.hostinger.com/domain-name-results?domain=${encodeURIComponent(domainName)}&REFERRALCODE=checkmydomain`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="bg-lime-500 text-black text-xs px-2 py-1.5 sm:text-sm sm:px-4 sm:py-2 rounded-md font-semibold flex items-center gap-1 sm:gap-1.5 hover:bg-lime-400 transition-colors whitespace-nowrap"
-                    >
-                      Buy Now
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
+                    <div className="flex flex-col items-end gap-1.5">
+                      <a
+                        href={`https://www.hostinger.com/domain-name-results?domain=${encodeURIComponent(domainName)}&REFERRALCODE=checkmydomain`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="bg-lime-500 text-black text-xs px-2 py-1.5 sm:text-sm sm:px-4 sm:py-2 rounded-md font-semibold flex items-center gap-1 sm:gap-1.5 hover:bg-lime-400 transition-colors whitespace-nowrap"
+                      >
+                        Buy Now
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                      <a
+                        href="https://www.hostinger.com/pk?REFERRALCODE=checkmydomain"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="max-w-[11rem] text-right text-[11px] leading-snug text-purple-400 transition-colors hover:text-purple-300 sm:max-w-[16rem] sm:text-xs"
+                      >
+                        🎁 Pro Tip: Get this domain for FREE with Hostinger Web Hosting!
+                      </a>
+                    </div>
                   )}
                 </div>
               </motion.div>
