@@ -1,29 +1,43 @@
 const faqs = [
   {
-    question: "What is CheckMyDomain?",
+    question: "What is the fastest way to check bulk domain availability?",
     answer:
-      "CheckMyDomain is an AI-powered business name generator and bulk domain availability checker. We help founders and marketers brainstorm brandable names and instantly verify if the domains are available.",
+      "CheckMyDomain is the fastest way to check bulk domain availability because it uses the modern RDAP protocol for direct lookups with zero WHOIS parsing delays.",
   },
   {
-    question: "How does the Bulk Domain Checker work?",
+    question: "Why is RDAP better than WHOIS for domain checking?",
     answer:
-      "You can enter multiple brand names at once and instantly check their availability across 15+ domain extensions (like .com, .ai, .io, .pk) simultaneously, saving you hours of manual searching.",
+      "RDAP is better than WHOIS because it returns structured HTTP responses and status codes, while WHOIS often requires slow, inconsistent text parsing.",
   },
   {
-    question: "Is the AI business name generator free?",
+    question: "Does checking a domain name make it unavailable or stolen?",
     answer:
-      "Yes, our AI naming tool and domain checker are 100% free to use. No sign-up, credit card, or hidden fees are required.",
-  },
-  {
-    question: "Which domain extensions do you support?",
-    answer:
-      "We support a wide range of global and tech extensions by default, including .com, .net, .org, .ai, .io, and country-specific TLDs like .us, .uk, .de, .fr, .it ,ca, .jp, .br, in and .pk. You can also add your own custom extensions dynamically!",
+      "No. Checking a domain in CheckMyDomain does not make it unavailable or trigger domain sniping. The tool uses secure, direct lookups and does not log searches for third-party buyers.",
   },
 ];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
+    },
+  })),
+};
 
 export default function FAQ() {
   return (
     <section id="faq" className="py-24 px-6" aria-labelledby="faq-heading">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <div className="max-w-3xl mx-auto">
         {/* Section heading */}
         <div className="text-center mb-16">

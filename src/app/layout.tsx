@@ -100,91 +100,17 @@ export const metadata: Metadata = {
 // batata hai tumhara tool exactly kya karta hai.
 const jsonLd = {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebApplication",
-      "@id": `${BASE_URL}/#webapp`,
-      name: "CheckMyDomain",
-      url: BASE_URL,
-      description:
-        "AI-powered business name generator that instantly checks domain availability for all generated names.",
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Web",
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-      },
-      featureList: [
-        "AI-generated business name suggestions",
-        "Real-time domain availability checking",
-        "Multiple domain extensions checked simultaneously",
-        "Free to use with no sign-up required",
-      ],
-    },
-    {
-      "@type": "Organization",
-      "@id": `${BASE_URL}/#organization`,
-      name: "CheckMyDomain",
-      url: BASE_URL,
-      logo: {
-        "@type": "ImageObject",
-        url: `${BASE_URL}/logo.png`,
-      },
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${BASE_URL}/#website`,
-      url: BASE_URL,
-      name: "CheckMyDomain",
-      publisher: { "@id": `${BASE_URL}/#organization` },
-      potentialAction: {
-        "@type": "SearchAction",
-        target: {
-          "@type": "EntryPoint",
-          urlTemplate: `${BASE_URL}/?q={search_term_string}`,
-        },
-        "query-input": "required name=search_term_string",
-      },
-    },
-    {
-      "@type": "FAQPage",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "What is CheckMyDomain?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "CheckMyDomain is an AI-powered business name generator and bulk domain availability checker. We help founders and marketers brainstorm brandable names and instantly verify if the domains are available.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "How does the Bulk Domain Checker work?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "You can enter multiple brand names at once and instantly check their availability across 15+ domain extensions (like .com, .ai, .io, .pk) simultaneously, saving you hours of manual searching.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Is the AI business name generator free?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes, our AI naming tool and domain checker are 100% free to use. No sign-up, credit card, or hidden fees are required.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Which domain extensions do you support?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "We support a wide range of global and tech extensions by default, including .com, .net, .org, .ai, .io, and country-specific TLDs like .us, .uk, .de, .fr, .it ,ca, .jp, .br, in and .pk. You can also add your own custom extensions dynamically!",
-          },
-        },
-      ],
-    },
-  ],
+  "@type": "WebApplication",
+  name: "CheckMyDomain",
+  description:
+    "A blazing-fast, AI-powered bulk domain availability checker using the modern RDAP protocol.",
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "All",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+  },
 };
 
 export default function RootLayout({
