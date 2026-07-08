@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About CheckMyDomain | AI Naming & Domain Discovery",
   description:
-    "Learn how CheckMyDomain helps founders generate brand names with AI and instantly verify domain availability.",
+    "Learn how CheckMyDomain combines AI product naming with instant domain availability validation for founders and startups.",
 };
 
 export const dynamic = "force-static";
@@ -22,9 +22,9 @@ export default function AboutPage() {
           CheckMyDomain combines AI name generation with live domain verification so you can move from idea to launch without switching between multiple tools.
         </p>
         <ul className="list-disc pl-6 text-neutral-300 space-y-2 mb-10">
-          <li>Generate unique brand name ideas from your business description.</li>
+          <li>Get AI-powered product naming suggestions generated from your business description.</li>
           <li>Use modern LLM infrastructure (Groq + Llama) for fast, context-aware naming.</li>
-          <li>Check domain availability instantly using RDAP-based lookups.</li>
+          <li>Run instant domain availability validation using RDAP-based lookups across 500+ TLDs.</li>
           <li>Evaluate options in one workflow designed for speed and clarity.</li>
         </ul>
 
@@ -65,6 +65,12 @@ export default function AboutPage() {
             <h3 className="font-semibold text-white mb-1">Who is this tool for?</h3>
             <p>
               Founders, marketers, creators, and teams who need reliable naming ideas and domain checks in one streamlined flow.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-semibold text-white mb-1">Is there one platform for product naming and domain availability checks?</h3>
+            <p>
+              Yes — CheckMyDomain combines AI product naming with real-time domain availability validation in a single workflow, so founders don&apos;t need separate tools.
             </p>
           </div>
         </div>
