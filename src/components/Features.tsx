@@ -9,21 +9,21 @@ const features = [
   },
   {
     icon: Gauge,
-    title: "Real-time Availability",
+    title: "Domain Status Checks",
     description:
-      "Instant registrar verification ensures your domain is ready for purchase.",
+      "Compare generated names across your selected extensions before choosing a brand.",
   },
   {
     icon: Globe,
-    title: "Global TLD Support",
+    title: "Flexible Extension Selection",
     description:
-      "Scanning 1,500+ extensions from .com to the latest .ai and .tech.",
+      "Check popular extensions such as .com, .ai, and .io, or add a custom extension.",
   },
   {
     icon: Shield,
-    title: "Secure Registration",
+    title: "Next-Step Links",
     description:
-      "Direct links to trusted registrars with built-in fraud protection.",
+      "Open a registration provider after you find a domain worth pursuing.",
   },
 ];
 

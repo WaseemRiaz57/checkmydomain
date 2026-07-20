@@ -13,14 +13,14 @@ const steps = [
     icon: Brain,
     title: "AI Suggests",
     description:
-      "Our engine generates hundreds of unique, brandable names in seconds.",
+      "Our AI suggests a set of brandable names based on your description.",
   },
   {
     number: "03",
     icon: BadgeCheck,
     title: "Check Availability",
     description:
-      "We verify domain availability across all major TLDs in real-time.",
+      "Check each selected name across the domain extensions that matter to you.",
   },
 ];
 

@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Cookie Policy | CheckMyDomain",
   description:
     "Understand how CheckMyDomain uses cookies and similar technologies to improve your experience.",
-};
+  path: "/cookie-policy",
+});
 
 export const dynamic = "force-static";
 

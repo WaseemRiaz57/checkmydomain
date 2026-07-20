@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Careers | CheckMyDomain",
+  title: { absolute: "Careers | CheckMyDomain" },
   description: "Join CheckMyDomain and help build the future of AI-powered naming.",
+  robots: { index: false, follow: true },
 };
 
 export const dynamic = "force-static";

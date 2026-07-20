@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Terms of Service | CheckMyDomain",
   description:
     "Review the Terms of Service for using CheckMyDomain, including acceptable use, account responsibilities, and liability limitations.",
-};
+  path: "/terms",
+});
 
 export const dynamic = "force-static";
 

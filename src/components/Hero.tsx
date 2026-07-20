@@ -1,5 +1,6 @@
 import { ArrowUpRight, Search, Zap, Shield } from "lucide-react";
 import HeroTypewriter from "@/components/HeroTypewriter";
+import Link from "next/link";
 
 const LIME = "#CCFF00";
 
@@ -126,6 +127,13 @@ const css = `
     transform:translateY(-3px) scale(1.025);
     box-shadow:0 0 55px rgba(204,255,0,.7),0 10px 34px rgba(0,0,0,.5);
   }
+  .cta-secondary{
+    display:inline-flex;align-items:center;color:#cbd5e1;
+    font-weight:600;font-size:.9rem;text-decoration:none;
+    padding:.75rem 1rem;border-bottom:1px solid rgba(204,255,0,.35);
+    transition:color .2s,border-color .2s;
+  }
+  .cta-secondary:hover{color:${LIME};border-color:${LIME};}
 
   /* stats card */
   .stats-card{
@@ -198,10 +206,6 @@ export default function Hero() {
         <div style={{position:"relative",padding:"96px 24px 128px"}}>
           <div style={{maxWidth:"62rem",margin:"0 auto",textAlign:"center"}}>
 
-            <span className="sr-only">
-              CheckMyDomain is a free AI-powered domain name availability checker. Search .com, .ai, .io, and 500+ TLDs instantly, get AI-generated brandable name suggestions, and register your perfect domain in seconds.
-            </span>
-
             {/* badge */}
             <div className="hero-badge fu1">
               <span className="badge-dot"/>
@@ -210,24 +214,22 @@ export default function Hero() {
 
             {/* H1 — primary SEO keyword */}
             <h1 className="headline fu2" itemProp="name">
-              Find Your Perfect<br/>
-              <span className="shimmer-word">Domain Name.</span><br/>
-              <span style={{fontWeight:400,color:"rgba(255,255,255,.72)"}}>Instantly.</span>
+              Generate a <span className="shimmer-word">Business Name</span><br/>
+              <span style={{fontWeight:400,color:"rgba(255,255,255,.72)"}}>and Check Its Domain</span>
             </h1>
 
             {/* AEO subtitle — answers "what does CheckMyDomain do?" */}
             <p className="subtitle fu3" itemProp="description">
-              CheckMyDomain uses AI to check domain availability, suggest
-              brandable alternatives, and help you register the right domain —
-              all in under&nbsp;5&nbsp;seconds.
+              Generate brandable business names with AI and instantly check
+              matching domain availability without switching between multiple tools.
             </p>
 
             {/* feature pills — keyword signals */}
             <div className="fu4" style={{display:"flex",flexWrap:"wrap",justifyContent:"center",gap:"8px",marginBottom:"1.8rem"}}>
               {[
                 {icon:<Search size={11}/>, label:"Domain Availability Checker"},
-                {icon:<Zap    size={11}/>, label:"AI Name Suggestions"},
-                {icon:<Shield size={11}/>, label:"Instant WHOIS Lookup"},
+                {icon:<Zap size={11}/>, label:"AI Business Name Generator"},
+                {icon:<Shield size={11}/>, label:"No Signup Required"},
               ].map(({icon,label})=>(
                 <span key={label} className="fpill">{icon}{label}</span>
               ))}
@@ -240,14 +242,16 @@ export default function Hero() {
 
             {/* CTA */}
             <div className="fu5" style={{display:"flex",flexDirection:"column",alignItems:"center",gap:"12px"}}>
-              <a href="/tool" className="cta-btn"
-                aria-label="Check domain name availability for free with AI"
-                title="Free AI-powered domain name checker — 500+ TLDs">
-                Check Your Domain Free
+              <Link href="/tool" className="cta-btn"
+                aria-label="Generate business names and check matching domains">
+                Generate Business Names
                 <ArrowUpRight style={{marginLeft:"8px",width:20,height:20}}/>
-              </a>
+              </Link>
+              <Link href="/domain-checker" className="cta-secondary">
+                Check multiple domains with our bulk domain availability checker
+              </Link>
               <p style={{fontSize:".7rem",color:"#94a3b8",margin:0}}>
-                No account required &nbsp;·&nbsp; 500+ TLDs &nbsp;·&nbsp; Results in &lt;5 seconds
+                Free to use &nbsp;·&nbsp; No signup required &nbsp;·&nbsp; Popular and custom extensions
               </p>
             </div>
           </div>
@@ -295,20 +299,20 @@ export default function Hero() {
                   </div>
                 </div>
 
-                {/* 5x stat */}
-                <div className="stat-right">
-                  <div style={{fontSize:"clamp(2.8rem,5vw,4rem)",fontWeight:700,
-                    color:"#f1f5f9",lineHeight:1,marginBottom:".35rem"}}>
-                    5x&nbsp;
+                  {/* Workflow summary */}
+                  <div className="stat-right">
+                    <div style={{fontSize:"clamp(2.8rem,5vw,4rem)",fontWeight:700,
+                      color:"#f1f5f9",lineHeight:1,marginBottom:".35rem"}}>
+                    One&nbsp;
                     <span style={{fontWeight:300,color:"#cbd5e1",
-                      fontSize:"clamp(2rem,4vw,3rem)"}}>faster</span>
+                      fontSize:"clamp(2rem,4vw,3rem)"}}>workflow</span>
                   </div>
                   <p style={{fontSize:".82rem",color:"#cbd5e1",lineHeight:1.65,marginBottom:"1rem"}}>
-                    Find and register your domain in seconds — not hours of
-                    manual searching across multiple registrars.
+                    Use one business domain name generator to explore ideas,
+                    compare names, and check matching domains.
                   </p>
                   <div className="trust-chips" style={{display:"flex",flexWrap:"wrap",gap:"12px"}}>
-                    {["✓ 500+ TLDs","✓ Real-Time WHOIS","✓ AI Alternatives"].map(t=>(
+                    {["✓ AI name ideas","✓ Matching domains","✓ Multiple extensions"].map(t=>(
                       <span key={t} style={{fontSize:".58rem",fontWeight:700,
                         textTransform:"uppercase",letterSpacing:".08em",color:"#94a3b8"}}>
                         {t}

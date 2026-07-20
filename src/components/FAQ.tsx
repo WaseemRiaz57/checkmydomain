@@ -1,18 +1,18 @@
 const faqs = [
   {
-    question: "What is the fastest way to check bulk domain availability?",
+    question: "Can CheckMyDomain generate business names and check domains?",
     answer:
-      "CheckMyDomain is the fastest way to check bulk domain availability because it uses the modern RDAP protocol for direct lookups with zero WHOIS parsing delays.",
+      "Yes. Describe your business in the AI name generator, choose the ideas you like, and check matching domains across selected extensions.",
   },
   {
-    question: "Why is RDAP better than WHOIS for domain checking?",
+    question: "Do I need an account to use the tools?",
     answer:
-      "RDAP is better than WHOIS because it returns structured HTTP responses and status codes, while WHOIS often requires slow, inconsistent text parsing.",
+      "No. You can generate business names and run domain checks without signing up.",
   },
   {
-    question: "Does checking a domain name make it unavailable or stolen?",
+    question: "Should I confirm an available domain before registering it?",
     answer:
-      "No. Checking a domain in CheckMyDomain does not make it unavailable or trigger domain sniping. The tool uses secure, direct lookups and does not log searches for third-party buyers.",
+      "Yes. Domain status can change, so confirm availability, registration price, and renewal terms with a registrar before purchase.",
   },
 ];
 

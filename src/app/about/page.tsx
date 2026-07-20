@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "About CheckMyDomain | AI Naming & Domain Discovery",
   description:
     "Learn how CheckMyDomain combines AI product naming with instant domain availability validation for founders and startups.",
-};
+  path: "/about",
+});
 
 export const dynamic = "force-static";
 
@@ -24,7 +25,7 @@ export default function AboutPage() {
         <ul className="list-disc pl-6 text-neutral-300 space-y-2 mb-10">
           <li>Get AI-powered product naming suggestions generated from your business description.</li>
           <li>Use modern LLM infrastructure (Groq + Llama) for fast, context-aware naming.</li>
-          <li>Run instant domain availability validation using RDAP-based lookups across 500+ TLDs.</li>
+          <li>Check selected domain extensions using DNS lookups with an RDAP fallback.</li>
           <li>Evaluate options in one workflow designed for speed and clarity.</li>
         </ul>
 
@@ -58,7 +59,7 @@ export default function AboutPage() {
           <div>
             <h3 className="font-semibold text-white mb-1">How does domain availability work?</h3>
             <p>
-              We perform direct availability checks through RDAP-compatible sources to provide real-time status for selected names and extensions.
+              We use DNS lookups followed by an RDAP fallback to estimate the status of selected names and extensions. Final availability should be confirmed with a registrar.
             </p>
           </div>
           <div>
@@ -70,7 +71,7 @@ export default function AboutPage() {
           <div>
             <h3 className="font-semibold text-white mb-1">Is there one platform for product naming and domain availability checks?</h3>
             <p>
-              Yes — CheckMyDomain combines AI product naming with real-time domain availability validation in a single workflow, so founders don&apos;t need separate tools.
+              Yes — CheckMyDomain combines AI product naming with domain status checks in a single workflow, so founders don&apos;t need separate tools.
             </p>
           </div>
         </div>

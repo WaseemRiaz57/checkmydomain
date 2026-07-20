@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Analytics } from "@vercel/analytics/react";
+import { SITE_URL, SOCIAL_IMAGE } from "@/lib/seo";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -11,10 +12,8 @@ const inter = Inter({
   display: "swap",
 });
 
-const BASE_URL = "https://checkmydomain.me";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(BASE_URL),
+  metadataBase: new URL(SITE_URL),
 
   // ── Core SEO ──────────────────────────────────────────────
   title: {
@@ -35,15 +34,12 @@ export const metadata: Metadata = {
     "check domain availability",
     "business name ideas",
   ],
-  authors: [{ name: "CheckMyDomain", url: BASE_URL }],
+  authors: [{ name: "CheckMyDomain", url: SITE_URL }],
   creator: "CheckMyDomain",
   publisher: "CheckMyDomain",
   category: "Technology",
 
-  // ── Canonical & Robots ────────────────────────────────────
-  alternates: {
-    canonical: BASE_URL,
-  },
+  // Canonicals and social URLs are route-specific.
   robots: {
     index: true,
     follow: true,
@@ -60,14 +56,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: BASE_URL,
     siteName: "CheckMyDomain",
     title: "CheckMyDomain — AI Business Name Generator & Domain Checker",
     description:
       "Stop wasting hours brainstorming names. Let AI generate brandable business names and instantly check which domains are available.",
     images: [
       {
-        url: `${BASE_URL}/og-image.png`, // 1200x630 image banao
+        url: SOCIAL_IMAGE,
         width: 1200,
         height: 630,
         alt: "CheckMyDomain — AI Business Name Generator & Domain Checker",
@@ -81,8 +76,7 @@ export const metadata: Metadata = {
     title: "CheckMyDomain — AI Business Name Generator & Domain Checker",
     description:
       "Generate unique business names with AI + instantly check domain availability. Free tool for founders and startups.",
-    images: [`${BASE_URL}/og-image.png`],
-    creator: "@checkmydomain", // apna Twitter handle yahan
+    images: [SOCIAL_IMAGE],
   },
 
   // ── App / PWA hints ───────────────────────────────────────
@@ -95,24 +89,6 @@ export const metadata: Metadata = {
   },
 };
 
-// ── JSON-LD Structured Data (AEO) ─────────────────────────
-// Yeh AI search engines (Perplexity, ChatGPT, Google SGE) ko
-// batata hai tumhara tool exactly kya karta hai.
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  name: "CheckMyDomain",
-  description:
-    "A blazing-fast, AI-powered bulk domain availability checker using the modern RDAP protocol.",
-  applicationCategory: "DeveloperApplication",
-  operatingSystem: "All",
-  offers: {
-    "@type": "Offer",
-    price: "0",
-    priceCurrency: "USD",
-  },
-};
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -120,13 +96,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        {/* JSON-LD for AEO — AI & rich search results */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </head>
       <body
         className={`${inter.variable} font-sans flex flex-col min-h-screen relative overflow-x-hidden`}
       >

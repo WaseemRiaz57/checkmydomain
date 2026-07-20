@@ -224,13 +224,12 @@ export default function ToolClient() {
             id="tool-heading"
             className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4"
           >
-            <span className="text-white">Find Your </span>
-            <span className="text-lime-500">Perfect</span>
-            <span className="text-white"> Domain</span>
+            <span className="text-white">AI Business Name Generator </span>
+            <span className="text-lime-500">and Domain Checker</span>
           </h1>
           <p className="text-neutral-400 text-lg max-w-2xl mx-auto">
-            Describe your business, let AI generate unique brand names, and
-            check domain availability all in one place.
+            Describe your business, generate brandable company names with AI,
+            then check matching domain availability in one guided workflow.
           </p>
         </div>
 

@@ -236,9 +236,16 @@ export default function DomainCheckerClient() {
               Bulk <span className="text-[#84CC16]">Domain Availability</span> Checker
             </h1>
             <p className="text-neutral-400 text-base md:text-lg max-w-3xl mx-auto">
-              Check multiple brand names at once with custom TLD selection.
-              Fast, free, and accurate lookup for founders, agencies, and AI-assisted naming workflows.
+              Paste or add multiple names, select the domain extensions you
+              want, and check every combination at once. No signup required.
             </p>
+            <ul className="mt-5 flex flex-wrap justify-center gap-2 text-xs font-medium text-slate-300">
+              {["Add multiple names", "Select extensions", "Check all combinations", "No signup required"].map((item) => (
+                <li key={item} className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5">
+                  {item}
+                </li>
+              ))}
+            </ul>
           </header>
 
           <article className="glass-card p-4 sm:p-5 rounded-2xl border border-white/10 max-w-4xl mx-auto">

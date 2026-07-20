@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Privacy Policy | CheckMyDomain",
   description:
     "Read how CheckMyDomain collects, uses, and protects your data when using our AI naming and domain checking platform.",
-};
+  path: "/privacy",
+});
 
 export const dynamic = "force-static";
 

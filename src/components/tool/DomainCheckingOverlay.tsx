@@ -5,16 +5,15 @@ import { motion, AnimatePresence } from "framer-motion";
 
 /* ── Rotating tips / facts ── */
 const TIPS = [
-  "Querying global WHOIS databases...",
+  "Checking DNS and domain registration signals...",
   "Did you know? The first domain, symbolics.com, was registered in 1985.",
   "Checking availability across multiple extensions...",
   "Pro Tip: Short, memorable names are easier for customers to recall.",
-  "Almost there! Fetching the latest registration data...",
-  "Fun fact: There are over 1,500 top-level domain extensions available today.",
-  "Pro Tip: A .com domain still carries the most brand trust worldwide.",
-  "Scanning registrar records in real-time...",
+  "Almost there! Comparing the selected combinations...",
+  "Pro Tip: Compare a few relevant extensions before choosing a name.",
+  "Checking the selected domain extensions...",
   "Pro Tip: Avoid hyphens — they make domains harder to share verbally.",
-  "Fun fact: The most expensive domain ever sold was cars.com for $872 million.",
+  "Pro Tip: Confirm availability and pricing with a registrar before purchase.",
 ];
 
 const TIP_INTERVAL_MS = 3500;
