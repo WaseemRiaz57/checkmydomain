@@ -72,7 +72,7 @@ export default function TermsPage() {
           <li>
             <h2 className="text-2xl font-semibold text-lime-500 mb-2">Disclaimer and Limitation of Liability</h2>
             <p>
-              The service is provided "as is". To the maximum extent permitted by law, CheckMyDomain is not liable for indirect, incidental, or consequential damages arising from use of the platform.
+              The service is provided &quot;as is&quot;. To the maximum extent permitted by law, CheckMyDomain is not liable for indirect, incidental, or consequential damages arising from use of the platform.
             </p>
           </li>
 
