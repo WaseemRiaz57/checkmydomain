@@ -1,0 +1,26 @@
+# CheckMyDomain
+
+> CheckMyDomain is a free AI business name generator with built-in domain availability checking. Users describe their brand, receive AI-generated brandable name suggestions, and check each name's domain availability across selected extensions using RDAP. It is free to use, requires no signup, and is live in beta. CheckMyDomain does not register domains and does not check trademarks; registration is completed with an external registrar.
+
+## Tools
+
+- [AI Business Name Generator](https://www.checkmydomain.me/tool): Describe your brand, values and industry; get AI-generated brandable business name suggestions; check matching domain availability across .com, .ai, .io, .co or a custom extension in the same flow.
+- [Bulk Domain Availability Checker](https://www.checkmydomain.me/domain-checker): Add multiple names, select extensions, and check every name-and-extension combination in one organized search. Results combine DNS lookups with an RDAP fallback. Built-in extensions include .com, .net, .org, .io, .co, .ai, .biz, .info, .me, .us, .uk, .de, .fr, .it, .br, .in and .pk, plus custom extensions.
+
+## Key facts
+
+- Price: Free. No signup or account required.
+- Availability checking method: DNS lookups with RDAP fallback; on the generator, RDAP-based checking across the extensions the user selects.
+- Workflow: Describe the brand, get AI name suggestions, check domain availability, then register through an external registrar if you choose.
+- Limitations: Domain status can change; confirm availability, price and renewal terms with a registrar before buying. CheckMyDomain does not assess trademark risk.
+
+## Company
+
+- [About CheckMyDomain](https://www.checkmydomain.me/about): What CheckMyDomain is, why it was built, and quick answers about the tool.
+- [Contact](https://www.checkmydomain.me/contact): Support, feedback and partnership contact for CheckMyDomain.
+
+## Legal
+
+- [Privacy Policy](https://www.checkmydomain.me/privacy)
+- [Terms of Service](https://www.checkmydomain.me/terms)
+- [Cookie Policy](https://www.checkmydomain.me/cookie-policy)
