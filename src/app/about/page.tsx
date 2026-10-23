@@ -71,7 +71,7 @@ export default function AboutPage() {
           <div>
             <h3 className="font-semibold text-white mb-1">Is there one platform for product naming and domain availability checks?</h3>
             <p>
-              Yes — CheckMyDomain combines AI product naming with domain status checks in a single workflow, so founders don't need separate tools.
+              Yes — CheckMyDomain combines AI product naming with domain status checks in a single workflow, so founders don&apos;t need separate tools.
             </p>
           </div>
         </div>
