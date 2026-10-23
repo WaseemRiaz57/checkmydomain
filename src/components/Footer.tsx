@@ -38,9 +38,9 @@ export default function Footer() {
           {/* Link columns */}
           {Object.entries(footerLinks).map(([category, links]) => (
             <div key={category} className="md:col-span-2">
-              <h2 className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">
+              <p className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">
                 {category}
-              </h2>
+              </p>
               <ul className="space-y-2.5">
                 {links.map((link) => (
                   <li key={link.label}>
