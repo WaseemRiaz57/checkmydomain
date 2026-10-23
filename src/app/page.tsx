@@ -8,7 +8,7 @@ import { createPageMetadata, SITE_URL } from "@/lib/seo";
 const title =
   "Free AI Business Name Generator with Domain Check | CheckMyDomain";
 const description =
-  "Generate brandable business names with AI and instantly check matching domain availability across popular extensions. Free to use with no signup required.";
+  "Generate brandable business names with AI and check domain availability instantly across .com, .ai, .io and more. Free to use, no signup. Try CheckMyDomain.";
 
 export const metadata = createPageMetadata({
   title,
