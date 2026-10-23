@@ -14,14 +14,13 @@ export default function AboutPage() {
     <section className="min-h-screen bg-[#121212] text-white px-4">
       <div className="max-w-4xl mx-auto py-12 md:py-16">
         <h1 className="text-3xl md:text-5xl font-bold mb-6">About CheckMyDomain</h1>
-
         <p className="text-neutral-300 text-lg leading-relaxed mb-10">
-          CheckMyDomain is an AI-powered platform built to help founders solve one of the hardest early-stage problems: finding a strong product or company name with an available domain.
+          CheckMyDomain is an AI-powered platform built to help founders solve one of the hardest early-stage challenges: finding a strong business name and a matching available domain quickly.
         </p>
 
         <h2 className="text-2xl md:text-3xl font-semibold text-lime-500 mb-4">What is CheckMyDomain?</h2>
         <p className="text-neutral-300 leading-relaxed mb-6">
-          CheckMyDomain combines AI name generation with live domain verification so you can move from idea to shortlist quickly. Instead of jumping between brainstorming tools and domain registrars, you can generate, review, and validate options in one focused flow.
+          CheckMyDomain combines AI name generation with live domain verification so you can move from idea to launch without switching between multiple tools.
         </p>
         <ul className="list-disc pl-6 text-neutral-300 space-y-2 mb-10">
           <li>Get AI-powered product naming suggestions generated from your business description.</li>
@@ -32,9 +31,8 @@ export default function AboutPage() {
 
         <h2 className="text-2xl md:text-3xl font-semibold text-lime-500 mb-4">Why Choose Our AI Naming Tool?</h2>
         <p className="text-neutral-300 leading-relaxed mb-6">
-          Most naming workflows are slow and fragmented. We built CheckMyDomain to reduce cognitive load and help you make confident naming decisions faster, whether you are launching a startup, SaaS product, agency offer, or side project.
+          Most naming workflows are slow and fragmented. We built CheckMyDomain to reduce cognitive load and help teams make naming decisions with confidence.
         </p>
-
         <div className="grid sm:grid-cols-2 gap-4 mb-10">
           <div className="rounded-xl border border-neutral-800 bg-neutral-900 p-5">
             <h3 className="text-lg font-semibold mb-2">Founder-Focused</h3>
@@ -61,19 +59,19 @@ export default function AboutPage() {
           <div>
             <h3 className="font-semibold text-white mb-1">How does domain availability work?</h3>
             <p>
-              We use DNS lookups followed by an RDAP fallback to estimate the status of selected names and extensions before you visit a registrar.
+              We use DNS lookups followed by an RDAP fallback to estimate the status of selected names and extensions. Final availability should be confirmed with a registrar.
             </p>
           </div>
           <div>
             <h3 className="font-semibold text-white mb-1">Who is this tool for?</h3>
             <p>
-              Founders, marketers, creators, and teams who need reliable naming ideas and domain checks in one streamlined workflow.
+              Founders, marketers, creators, and teams who need reliable naming ideas and domain checks in one streamlined flow.
             </p>
           </div>
           <div>
-            <h3 className="font-semibold text-white mb-1">Is there one platform for product naming and domain availability?</h3>
+            <h3 className="font-semibold text-white mb-1">Is there one platform for product naming and domain availability checks?</h3>
             <p>
-              Yes — CheckMyDomain combines AI product naming with domain status checks in a single workflow, so founders don’t need separate tools for each step.
+              Yes — CheckMyDomain combines AI product naming with domain status checks in a single workflow, so founders don't need separate tools.
             </p>
           </div>
         </div>
