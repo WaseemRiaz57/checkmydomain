@@ -30,7 +30,7 @@ export default function ContactPage() {
                   id="name"
                   type="text"
                   placeholder="Your full name"
-                  className="w-full rounded-lg border border-neutral-700 bg-[#121212] px-4 py-3 text-white placeholder-neutral-500 outline-none focus:border-lime-500"
+                  className="w-full rounded-lg border border-neutral-700 bg-[#121212] px-4 py-3 text-white placeholder:text-neutral-400 focus:outline-none focus:ring-1 focus:ring-lime-500 focus:border-transparent"
                 />
               </div>
               <div>
@@ -41,7 +41,7 @@ export default function ContactPage() {
                   id="email"
                   type="email"
                   placeholder="you@company.com"
-                  className="w-full rounded-lg border border-neutral-700 bg-[#121212] px-4 py-3 text-white placeholder-neutral-500 outline-none focus:border-lime-500"
+                  className="w-full rounded-lg border border-neutral-700 bg-[#121212] px-4 py-3 text-white placeholder:text-neutral-400 focus:outline-none focus:ring-1 focus:ring-lime-500 focus:border-transparent"
                 />
               </div>
               <div>
@@ -52,12 +52,12 @@ export default function ContactPage() {
                   id="message"
                   rows={6}
                   placeholder="How can we help you today?"
-                  className="w-full rounded-lg border border-neutral-700 bg-[#121212] px-4 py-3 text-white placeholder-neutral-500 outline-none focus:border-lime-500"
+                  className="w-full rounded-lg border border-neutral-700 bg-[#121212] px-4 py-3 text-white placeholder:text-neutral-400 focus:outline-none focus:ring-1 focus:ring-lime-500 focus:border-transparent resize-none"
                 />
               </div>
               <button
                 type="submit"
-                className="inline-flex items-center justify-center rounded-lg bg-lime-500 px-6 py-3 text-black font-semibold hover:bg-lime-400 transition"
+                className="inline-flex items-center justify-center rounded-lg bg-lime-500 px-6 py-3 text-black font-semibold hover:bg-lime-400 transition-colors"
               >
                 Send Message
               </button>
