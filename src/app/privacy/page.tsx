@@ -3,7 +3,7 @@ import { createPageMetadata } from "@/lib/seo";
 export const metadata = createPageMetadata({
   title: "Privacy Policy | CheckMyDomain",
   description:
-    "Read how CheckMyDomain collects, uses, and protects your data when using our AI naming and domain checking platform.",
+    "How CheckMyDomain collects, uses and protects your data when you use the AI business name generator and domain availability checker.",
   path: "/privacy",
 });
 
