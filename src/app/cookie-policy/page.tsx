@@ -3,7 +3,7 @@ import { createPageMetadata } from "@/lib/seo";
 export const metadata = createPageMetadata({
   title: "Cookie Policy | CheckMyDomain",
   description:
-    "Understand how CheckMyDomain uses cookies and similar technologies to improve your experience.",
+    "How CheckMyDomain uses cookies, what they are for, and how you can manage them in your browser.",
   path: "/cookie-policy",
 });
 
