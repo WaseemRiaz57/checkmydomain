@@ -5,7 +5,7 @@ const features = [
     icon: Sparkles,
     title: "Instant AI Suggestions",
     description:
-      "Smart naming models that understand your brand vision immediately.",
+"Smart naming models in this business domain name generator understand your brand vision immediately.",
   },
   {
     icon: Gauge,
