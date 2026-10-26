@@ -229,7 +229,7 @@ export default function ToolClient() {
           </h1>
           <p className="text-neutral-400 text-lg max-w-2xl mx-auto">
             Describe your business, generate brandable company names with AI,
-            then check matching domain availability in one guided workflow.
+            then check matching domain availability in one guided workflow, a free domain name generator and checker for founders.
           </p>
         </div>
 
