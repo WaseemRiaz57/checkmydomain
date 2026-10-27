@@ -308,7 +308,7 @@ export default function Hero() {
                       fontSize:"clamp(2rem,4vw,3rem)"}}>workflow</span>
                   </div>
                   <p style={{fontSize:".82rem",color:"#cbd5e1",lineHeight:1.65,marginBottom:"1rem"}}>
-                    Use one business domain name generator to explore ideas,
+                    Use one <Link href="/tool">business domain name generator</Link> to explore ideas,
                     compare names, and check matching domains.
                   </p>
                   <div className="trust-chips" style={{display:"flex",flexWrap:"wrap",gap:"12px"}}>
