@@ -11,6 +11,12 @@ const DEFAULT_EXTENSIONS = [
 const CHECK_CONCURRENCY = 5;
 const RDAP_MAX_RETRIES = 2;
 
+// Authoritative RDAP endpoints, from the free IANA RDAP bootstrap file.
+// rdap.org is no longer queried: it refuses requests from the Vercel
+// production environment (403), which batching alone cannot fix.
+const IANA_RDAP_BOOTSTRAP_URL = "https://data.iana.org/rdap/dns.json";
+const RDAP_USER_AGENT = "CheckMyDomain/1.0 (https://www.checkmydomain.me)";
+
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 interface DomainResult {
@@ -19,29 +25,99 @@ interface DomainResult {
   status: "available" | "taken" | "error";
 }
 
-async function queryRdap(fullDomain: string): Promise<"available" | "taken"> {
+type RdapBootstrap = {
+  services: Array<[string[], string[]]>;
+};
+
+// Cached in memory so the bootstrap file is not re-fetched on every
+// request. Serverless instances keep their own copy for their lifetime,
+// and concurrent requests share one in-flight fetch.
+let rdapBaseByTld: Map<string, string> | null = null;
+let rdapBootstrapPromise: Promise<Map<string, string>> | null = null;
+
+async function loadRdapBaseByTld(): Promise<Map<string, string>> {
+  if (rdapBaseByTld) return rdapBaseByTld;
+  if (!rdapBootstrapPromise) {
+    rdapBootstrapPromise = (async () => {
+      const response = await fetch(IANA_RDAP_BOOTSTRAP_URL, {
+        method: "GET",
+        cache: "no-store",
+        headers: {
+          Accept: "application/json",
+          "User-Agent": RDAP_USER_AGENT,
+        },
+        signal: AbortSignal.timeout(10000),
+      });
+      if (!response.ok) {
+        throw new Error(`RDAP bootstrap unexpected status ${response.status}`);
+      }
+      const data = (await response.json()) as RdapBootstrap;
+      const map = new Map<string, string>();
+      for (const [tlds, baseUrls] of data.services ?? []) {
+        const base = baseUrls?.[0];
+        if (!base) continue;
+        for (const tld of tlds ?? []) {
+          map.set(tld.toLowerCase(), base);
+        }
+      }
+      rdapBaseByTld = map;
+      return map;
+    })().catch((error) => {
+      rdapBootstrapPromise = null;
+      throw error;
+    });
+  }
+  return rdapBootstrapPromise;
+}
+
+async function getRdapBaseUrl(fullDomain: string): Promise<string | null> {
+  const tld = fullDomain.split(".").pop()?.toLowerCase();
+  if (!tld) return null;
+  const map = await loadRdapBaseByTld();
+  return map.get(tld) ?? null;
+}
+
+// Returns null when the IANA bootstrap file has no authoritative RDAP
+// base URL for the domain's TLD, so the caller can fall back to DNS.
+async function queryRdap(fullDomain: string): Promise<"available" | "taken" | null> {
+  const baseUrl = await getRdapBaseUrl(fullDomain);
+  if (!baseUrl) return null;
+  const normalizedBase = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
   let lastStatus: number | null = null;
   for (let attempt = 0; attempt <= RDAP_MAX_RETRIES; attempt++) {
-    const response = await fetch(`https://rdap.org/domain/${fullDomain}`, {
-      method: "GET",
-      cache: "no-store",
-      headers: {
-        Accept: "application/rdap+json",
-      },
-      signal: AbortSignal.timeout(5000),
-    });
+    try {
+      const response = await fetch(`${normalizedBase}domain/${fullDomain}`, {
+        method: "GET",
+        cache: "no-store",
+        headers: {
+          Accept: "application/json",
+          "User-Agent": RDAP_USER_AGENT,
+        },
+        signal: AbortSignal.timeout(5000),
+      });
 
-    if (response.status === 200) return "taken";
-    if (response.status === 404) return "available";
+      if (response.status === 200) return "taken";
+      if (response.status === 404) return "available";
 
-    lastStatus = response.status;
-    // 403/429 are typically burst/rate-limit refusals: back off briefly and retry.
-    if ((response.status === 403 || response.status === 429) && attempt < RDAP_MAX_RETRIES) {
-      await sleep(500 * (attempt + 1));
-      continue;
+      lastStatus = response.status;
+      // 403/429 are typically burst/rate-limit refusals: back off briefly and retry.
+      if ((response.status === 403 || response.status === 429) && attempt < RDAP_MAX_RETRIES) {
+        await sleep(500 * (attempt + 1));
+        continue;
+      }
+
+      throw new Error(`RDAP unexpected status ${response.status} for ${fullDomain}`);
+    } catch (error) {
+      if (error instanceof Error && error.message.startsWith("RDAP unexpected status")) {
+        throw error;
+      }
+      // Network/timeout errors: back off and retry, then error as before.
+      if (attempt < RDAP_MAX_RETRIES) {
+        await sleep(500 * (attempt + 1));
+        continue;
+      }
+      throw error;
     }
-
-    throw new Error(`RDAP unexpected status ${response.status} for ${fullDomain}`);
   }
   throw new Error(`RDAP unexpected status ${lastStatus} for ${fullDomain}`);
 }
@@ -58,7 +134,14 @@ async function checkDomain(fullDomain: string): Promise<"available" | "taken"> {
       return "taken";
     } catch {
       // 3) RDAP fallback when DNS has no signal, with retry on 403/429.
-      return queryRdap(fullDomain);
+      const rdapResult = await queryRdap(fullDomain);
+      if (rdapResult === null) {
+        // No authoritative RDAP endpoint for this TLD in the IANA
+        // bootstrap file. DNS above already found no NS or A record,
+        // so fall back to that DNS evidence instead of erroring.
+        return "available";
+      }
+      return rdapResult;
     }
   }
 }
