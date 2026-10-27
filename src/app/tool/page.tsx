@@ -1,4 +1,5 @@
 import ToolClient from "@/components/tool/ToolClient";
+import Link from "next/link";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
@@ -30,6 +31,16 @@ const faqs = [
     question: "Does an available domain mean the name is safe to use as a brand?",
     answer:
       "No. Domain availability is not a trademark check. Run a proper trademark search for your market before committing to a name.",
+  },
+  {
+    question: "What is a domain suggestion tool?",
+    answer:
+      "A domain suggestion tool suggests brandable business names and instantly checks whether matching domains are available, so founders do not fall in love with a name they cannot own online. CheckMyDomain's domain suggestion approach starts from a short business description, generates brandable ideas, and checks matching domains using RDAP, free and without signup.",
+  },
+  {
+    question: "How is an AI domain checker different from a normal domain search?",
+    answer:
+      "A normal search checks one name at a time, while CheckMyDomain's AI domain checker generates many brandable ideas from a business description and checks their availability together using RDAP. It is free, requires no signup, and does not register domains itself.",
   },
 ];
 
@@ -85,7 +96,15 @@ export default function ToolPage() {
                   </strong>{" "}
                   Check each name across the extensions that matter to you,
                   including .com, .ai and .io, or add a custom extension.
-                  Availability is checked using RDAP.
+                  Availability is checked using RDAP. For bulk availability
+                  checks, use the{" "}
+                  <Link
+                    href="/domain-checker"
+                    className="font-semibold text-[#84CC16] underline decoration-[#84CC16]/40 underline-offset-4 hover:decoration-[#84CC16]"
+                  >
+                    bulk domain checker
+                  </Link>
+                  .
                 </li>
                 <li>
                   <strong className="font-semibold text-white">
