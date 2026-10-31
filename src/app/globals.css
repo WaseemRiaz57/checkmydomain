@@ -23,12 +23,6 @@
     min-height: 100vh;
   }
 
-  h1,
-  h2,
-  h3 {
-    font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
-  }
-
   :focus-visible {
     outline: 2px solid #ccff00;
     outline-offset: 3px;
@@ -224,21 +218,16 @@
   }
 }
 
-/* ── Marquee (TLD strip) ── */
-@keyframes cmd-marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.cmd-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: cmd-marquee 38s linear infinite;
-}
-.cmd-marquee:hover .cmd-marquee-track,
-.cmd-marquee:focus-within .cmd-marquee-track {
-  animation-play-state: paused;
-}
 @media (prefers-reduced-motion: reduce) {
-  .cmd-marquee-track { animation: none; }
   html { scroll-behavior: auto; }
 }
+
+/* ── Static page typography (legal, about, etc.) ── */
+.doc h2 { @apply mb-3 mt-12 text-2xl font-bold tracking-tight text-white; }
+.doc h3 { @apply mb-1 mt-6 text-lg font-semibold text-white; }
+.doc p { @apply mb-4 max-w-prose leading-relaxed text-slate-300; }
+.doc ul { @apply mb-6 max-w-prose list-disc space-y-2 pl-5 text-slate-300 marker:text-lime; }
+.doc ol { @apply mb-6 max-w-prose list-decimal space-y-2 pl-5 text-slate-300 marker:text-lime; }
+.doc a:not([class]), .doc .mail { @apply text-lime underline underline-offset-4; }
+.doc li > h2 { @apply mt-6 text-xl; }
+.doc li { @apply max-w-prose; }

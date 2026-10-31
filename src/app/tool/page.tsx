@@ -139,23 +139,20 @@ export default function ToolPage() {
                 __html: JSON.stringify(faqJsonLd).replace(/</g, "\u003c"),
               }}
             />
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#84CC16]">
-              FAQ
-            </p>
             <h2 id="tool-faq-heading" className="mb-8 text-3xl font-bold text-white">
               Frequently asked questions
             </h2>
-            <div className="space-y-3">
+            <div className="border-t border-white/10">
               {faqs.map(({ question, answer }) => (
                 <details
                   key={question}
-                  className="group rounded-xl border border-white/10 bg-white/[0.02] open:border-[#84CC16]/30 open:bg-[#84CC16]/5"
+                  className="group border-b border-white/10 open:bg-transparent"
                 >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 font-semibold text-white">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold text-white">
                     <span>{question}</span>
                     <span className="text-slate-400 group-open:text-[#84CC16]">+</span>
                   </summary>
-                  <p className="px-6 pb-5 leading-7 text-slate-300">{answer}</p>
+                  <p className="pb-5 leading-7 text-slate-300">{answer}</p>
                 </details>
               ))}
             </div>

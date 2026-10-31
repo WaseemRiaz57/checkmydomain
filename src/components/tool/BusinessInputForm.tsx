@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Sparkles, ChevronDown, Loader2 } from "lucide-react";
 
 export interface FormData {
@@ -116,6 +116,16 @@ export default function BusinessInputForm({ onSubmit, isLoading }: Props) {
     industry: "",
     vibe: "",
   });
+
+  // Prefill from the homepage search (/tool?q=...)
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("q")?.trim();
+    if (q) {
+      setFormData((prev) =>
+        prev.businessDescription ? prev : { ...prev, businessDescription: q.slice(0, 300) }
+      );
+    }
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

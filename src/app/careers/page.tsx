@@ -1,3 +1,4 @@
+import PageShell from "@/components/PageShell";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -11,19 +12,16 @@ export const dynamic = "force-static";
 
 export default function CareersPage() {
   return (
-    <section className="min-h-screen bg-[#121212] text-white px-4">
-      <div className="max-w-4xl mx-auto py-16 text-center">
-        <h1 className="text-3xl md:text-5xl font-bold mb-4">Careers</h1>
-        <p className="text-neutral-300 text-lg mb-8">
-          We are currently brewing amazing content. Check back soon!
-        </p>
-        <Link
-          href="/"
-          className="inline-flex items-center rounded-lg bg-lime-500 px-6 py-3 font-semibold text-black hover:bg-lime-400 transition-colors"
-        >
-          Return Home
-        </Link>
-      </div>
-    </section>
+    <PageShell
+      title="Careers"
+      intro="We are currently brewing amazing content. Check back soon!"
+    >
+      <Link
+        href="/"
+        className="mt-6 inline-flex items-center rounded-xl bg-lime px-6 py-3 font-bold text-dark-bg no-underline transition-transform hover:-translate-y-0.5"
+      >
+        Return home
+      </Link>
+    </PageShell>
   );
 }
