@@ -1,29 +1,23 @@
-import { Sparkles, Gauge, Globe, Shield } from "lucide-react";
-
 const features = [
   {
-    icon: Sparkles,
-    title: "Instant AI Suggestions",
+    title: "Names that sound like brands",
     description:
-"Smart naming models in this business domain name generator understand your brand vision immediately.",
+      "The generator reads your description and returns short, pronounceable names, not keyword stuffing.",
   },
   {
-    icon: Gauge,
-    title: "Domain Status Checks",
+    title: "Availability beside every name",
     description:
-      "Compare generated names across your selected extensions before choosing a brand.",
+      "See which extensions are open for each idea before you get attached to it.",
   },
   {
-    icon: Globe,
-    title: "Flexible Extension Selection",
+    title: "Your extensions, not ours",
     description:
-      "Check popular extensions such as .com, .ai, and .io, or add a custom extension.",
+      "Pick .com, .ai, .io and more, or type in a custom one if your industry has its own.",
   },
   {
-    icon: Shield,
-    title: "Next-Step Links",
+    title: "A clear way to register",
     description:
-      "Open a registration provider after you find a domain worth pursuing.",
+      "When a domain is worth having, open a registrar from the result and finish there.",
   },
 ];
 
@@ -32,29 +26,31 @@ export default function Features() {
     <section
       id="features"
       aria-labelledby="features-heading"
-      className="py-24 px-4 sm:px-6 border-y border-lime/5 bg-gradient-to-b from-transparent to-lime/5"
+      className="px-4 py-24 sm:px-6 lg:py-32"
     >
-      <div className="max-w-5xl mx-auto">
-        <h2 id="features-heading" className="sr-only">
-          Domain Search Features
+      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <h2
+          id="features-heading"
+          className="text-balance text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl lg:sticky lg:top-32 lg:self-start"
+        >
+          One tool instead of a dozen browser tabs.
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12">
-          {features.map((feature) => (
-            <div key={feature.title} className="flex items-start gap-5">
-              <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-lime/10 border border-lime/20 flex items-center justify-center shadow-[0_0_20px_rgba(204,255,0,0.1)]">
-                <feature.icon className="h-6 w-6 text-lime" />
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-white mb-1">
-                  {feature.title}
-                </h3>
-                <p className="text-sm text-slate-400 leading-relaxed">
-                  {feature.description}
-                </p>
-              </div>
+
+        <dl className="divide-y divide-white/10 border-y border-white/10">
+          {features.map((f) => (
+            <div
+              key={f.title}
+              className="group grid gap-2 py-7 transition-colors sm:grid-cols-[14rem_1fr] sm:gap-8 sm:py-8"
+            >
+              <dt className="font-display text-xl font-semibold tracking-tight text-white transition-colors group-hover:text-lime">
+                {f.title}
+              </dt>
+              <dd className="max-w-prose leading-relaxed text-slate-400">
+                {f.description}
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );

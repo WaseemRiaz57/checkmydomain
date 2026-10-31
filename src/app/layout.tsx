@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Bricolage_Grotesque, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Analytics } from "@vercel/analytics/react";
 import { SITE_URL, SOCIAL_IMAGE } from "@/lib/seo";
 
-const inter = Inter({
+const display = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-display",
+  display: "swap",
+});
+
+const sans = Hanken_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-sans",
   display: "swap",
 });
 
@@ -97,9 +103,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} font-sans flex flex-col min-h-screen relative overflow-x-hidden`}
+        className={`${display.variable} ${sans.variable} font-sans flex flex-col min-h-screen relative overflow-x-hidden`}
       >
         <Navbar />
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
         <main id="main-content" className="flex-grow">
           {children}
           <Analytics />
