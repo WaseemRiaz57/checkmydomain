@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import HeroSearch from "@/components/HeroSearch";
 import NameBoard from "@/components/NameBoard";
 
 export default function Hero() {
@@ -23,25 +23,19 @@ export default function Hero() {
             AI, then checks .com, .ai, .io and more in the same step.
           </p>
 
-          <div className="mt-9 flex flex-col items-start gap-5 sm:flex-row sm:items-center">
-            <Link
-              href="/tool"
-              className="group inline-flex items-center gap-2 rounded-xl bg-lime px-6 py-3.5 text-base font-bold text-dark-bg transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_0_0_rgba(204,255,0,0.25)] active:translate-y-0 active:shadow-none"
-              aria-label="Generate business names and check matching domains"
-            >
-              Generate business names
-              <ArrowUpRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-            <Link
-              href="/domain-checker"
-              className="text-[0.95rem] font-medium text-slate-200 underline decoration-lime/50 decoration-2 underline-offset-[6px] transition-colors hover:text-lime hover:decoration-lime"
-            >
-              Already have names? Check many at once
-            </Link>
+          <div className="mt-9">
+            <HeroSearch />
           </div>
 
           <p className="mt-6 text-sm text-slate-400">
-            Free, no signup. Popular and custom extensions.
+            Free, no signup. Already have names?{" "}
+            <Link
+              href="/domain-checker"
+              className="font-medium text-slate-200 underline decoration-lime/50 decoration-2 underline-offset-4 transition-colors hover:text-lime hover:decoration-lime"
+            >
+              Check many at once
+            </Link>
+            .
           </p>
         </div>
 
