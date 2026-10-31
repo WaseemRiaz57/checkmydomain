@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useReducedMotion } from "framer-motion";
 
 const TLDS = [".com", ".ai", ".io", ".co"] as const;
 
@@ -17,10 +16,10 @@ const TOTAL = ROWS.length * TLDS.length;
 const OPEN = ROWS.flatMap((r) => r.free).filter(Boolean).length;
 
 export default function NameBoard() {
-  const reduce = useReducedMotion();
   const [resolved, setResolved] = useState(0);
 
   useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
       setResolved(TOTAL);
       return;
@@ -34,7 +33,7 @@ export default function NameBoard() {
       }, 85);
     }, 700);
     return () => clearTimeout(start);
-  }, [reduce]);
+  }, []);
 
   const done = resolved >= TOTAL;
 

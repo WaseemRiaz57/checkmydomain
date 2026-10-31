@@ -1,5 +1,4 @@
 import Hero from "@/components/Hero";
-import TldStrip from "@/components/TldStrip";
 import Features from "@/components/Features";
 import Steps from "@/components/Steps";
 import FAQ from "@/components/FAQ";
@@ -110,7 +109,6 @@ export default function Home() {
         }}
       />
       <Hero />
-      <TldStrip />
       <Features />
       <Steps />
       <FAQ />

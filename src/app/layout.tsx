@@ -1,18 +1,12 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Hanken_Grotesk } from "next/font/google";
+import { Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Analytics } from "@vercel/analytics/react";
 import { SITE_URL, SOCIAL_IMAGE } from "@/lib/seo";
 
-const display = Bricolage_Grotesque({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const sans = Hanken_Grotesk({
+const font = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
@@ -103,7 +97,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${display.variable} ${sans.variable} font-sans flex flex-col min-h-screen relative overflow-x-hidden`}
+        className={`${font.variable} font-sans flex flex-col min-h-screen relative overflow-x-hidden`}
       >
         <Navbar />
         <a href="#main-content" className="skip-link">

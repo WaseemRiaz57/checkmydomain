@@ -1,3 +1,4 @@
+import PageShell from "@/components/PageShell";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
@@ -9,77 +10,40 @@ export const metadata = createPageMetadata({
 
 export const dynamic = "force-static";
 
+const contacts = [
+  {
+    label: "Support",
+    email: "support@checkmydomain.com",
+    note: "Help with domain checks or the name generator.",
+  },
+  {
+    label: "Partnerships",
+    email: "partnerships@checkmydomain.com",
+    note: "Business and partnership questions.",
+  },
+];
+
 export default function ContactPage() {
   return (
-    <section className="min-h-screen bg-[#121212] text-white px-4">
-      <div className="max-w-4xl mx-auto py-12 md:py-16">
-        <h1 className="text-3xl md:text-5xl font-bold mb-6">Contact Us</h1>
-        <p className="text-neutral-300 text-lg leading-relaxed mb-10">
-          Need help with domain checks, account issues, or partnership opportunities? Our team is here to help.
-        </p>
-
-        <div className="grid md:grid-cols-5 gap-6">
-          <div className="md:col-span-3 rounded-2xl border border-neutral-800 bg-neutral-900 p-6">
-            <h2 className="text-2xl font-semibold mb-4">Send a Message</h2>
-            <form className="space-y-4">
-              <div>
-                <label htmlFor="name" className="block text-sm text-neutral-300 mb-1.5">
-                  Name
-                </label>
-                <input
-                  id="name"
-                  type="text"
-                  placeholder="Your full name"
-                  className="w-full rounded-lg border border-neutral-700 bg-[#121212] px-4 py-3 text-white placeholder:text-neutral-400 focus:outline-none focus:ring-1 focus:ring-lime-500 focus:border-transparent"
-                />
-              </div>
-              <div>
-                <label htmlFor="email" className="block text-sm text-neutral-300 mb-1.5">
-                  Email
-                </label>
-                <input
-                  id="email"
-                  type="email"
-                  placeholder="you@company.com"
-                  className="w-full rounded-lg border border-neutral-700 bg-[#121212] px-4 py-3 text-white placeholder:text-neutral-400 focus:outline-none focus:ring-1 focus:ring-lime-500 focus:border-transparent"
-                />
-              </div>
-              <div>
-                <label htmlFor="message" className="block text-sm text-neutral-300 mb-1.5">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  rows={6}
-                  placeholder="How can we help you today?"
-                  className="w-full rounded-lg border border-neutral-700 bg-[#121212] px-4 py-3 text-white placeholder:text-neutral-400 focus:outline-none focus:ring-1 focus:ring-lime-500 focus:border-transparent resize-none"
-                />
-              </div>
-              <button
-                type="submit"
-                className="inline-flex items-center justify-center rounded-lg bg-lime-500 px-6 py-3 text-black font-semibold hover:bg-lime-400 transition-colors"
-              >
-                Send Message
-              </button>
-            </form>
-          </div>
-
-          <aside className="md:col-span-2 rounded-2xl border border-neutral-800 bg-neutral-900 p-6 h-fit">
-            <h2 className="text-2xl font-semibold mb-4">Contact Details</h2>
-            <ul className="space-y-4 text-neutral-300 text-sm leading-relaxed">
-              <li>
-                <span className="text-white font-medium">Support:</span> support@checkmydomain.com
-              </li>
-              <li>
-                <span className="text-white font-medium">Partnerships:</span> partnerships@checkmydomain.com
-              </li>
-              <li>
-                <span className="text-white font-medium">Response Time:</span> Usually within 1 business day.
-              </li>
-            </ul>
-          </aside>
-        </div>
+    <PageShell
+      title="Contact us"
+      intro="Need help with domain checks, account issues, or partnership opportunities? Email the team directly. We usually reply within 1 business day."
+    >
+      <div className="not-prose mt-8 grid gap-4 sm:grid-cols-2">
+        {contacts.map((c) => (
+          <a
+            key={c.email}
+            href={`mailto:${c.email}`}
+            className="group rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition-colors hover:border-lime/50"
+          >
+            <p className="text-xl font-bold text-white">{c.label}</p>
+            <p className="mt-1 text-sm text-slate-400">{c.note}</p>
+            <p className="mt-6 break-all font-semibold text-lime underline-offset-4 group-hover:underline">
+              {c.email}
+            </p>
+          </a>
+        ))}
       </div>
-    </section>
+    </PageShell>
   );
 }
