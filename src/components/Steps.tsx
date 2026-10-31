@@ -1,66 +1,61 @@
-import { PenLine, Brain, BadgeCheck } from "lucide-react";
-
 const steps = [
   {
-    number: "01",
-    icon: PenLine,
     title: "Describe",
-    description:
-      "Tell us about your brand, values, and industry in your own words.",
+    description: "Write what you're building in a sentence or two.",
+    sample: "Subscription coffee for night-shift nurses",
   },
   {
-    number: "02",
-    icon: Brain,
-    title: "AI Suggests",
-    description:
-      "Our AI suggests a set of brandable names based on your description.",
+    title: "Pick names",
+    description: "Read the AI suggestions and keep the ones you like.",
+    sample: "Nightcap Roasters, Graveyard Grind, Dawnshift",
   },
   {
-    number: "03",
-    icon: BadgeCheck,
-    title: "Check Availability",
-    description:
-      "Check each selected name across the domain extensions that matter to you.",
+    title: "Check domains",
+    description: "See which extensions are open for each name you kept.",
+    sample: "nightcaproasters.co is open",
   },
 ];
 
 export default function Steps() {
   return (
-    <section id="steps" className="py-24 px-6 border-t border-lime/10">
-      <div className="max-w-7xl mx-auto">
-        {/* Section heading */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-4">
-            Three Simple Steps
-          </h2>
-          <div className="h-1.5 w-20 bg-lime mx-auto rounded-full" />
-        </div>
+    <section
+      id="steps"
+      aria-labelledby="steps-heading"
+      className="border-t border-white/10 px-4 py-24 sm:px-6 lg:py-32"
+    >
+      <div className="mx-auto max-w-7xl">
+        <h2
+          id="steps-heading"
+          className="max-w-2xl text-balance text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl"
+        >
+          From a rough idea to a name you can register.
+        </h2>
 
-        {/* Step cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {steps.map((step) => (
-            <div
-              key={step.number}
-              className="relative p-8 rounded-3xl bg-slate-800/20 border border-slate-700/50 group hover:border-lime/40 transition-all"
+        <ol className="mt-14 grid gap-10 md:grid-cols-3 md:gap-0">
+          {steps.map((s, i) => (
+            <li
+              key={s.title}
+              className="relative md:border-l md:border-white/10 md:px-8 md:first:border-l-0 md:first:pl-0"
             >
-              {/* Number badge */}
-              <span className="absolute -top-4 -left-4 w-12 h-12 rounded-2xl bg-lime flex items-center justify-center text-dark-bg font-black text-xl shadow-lg shadow-lime/30">
-                {step.number}
+              <span
+                aria-hidden="true"
+                className="font-display text-7xl font-extrabold leading-none tracking-tighter text-white/10 sm:text-8xl"
+              >
+                {i + 1}
               </span>
-
-              <div className="mt-4 mb-6">
-                <step.icon className="h-10 w-10 text-lime" />
-              </div>
-
-              <h3 className="text-xl font-bold text-white mb-3">
-                {step.title}
+              <h3 className="mt-4 text-2xl font-semibold tracking-tight text-white">
+                {s.title}
               </h3>
-              <p className="text-slate-400 leading-relaxed">
-                {step.description}
+              <p className="mt-2 max-w-xs leading-relaxed text-slate-400">
+                {s.description}
               </p>
-            </div>
+              <p className="mt-5 max-w-xs rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-3 text-sm text-slate-300">
+                <span className="text-slate-500">e.g. </span>
+                {s.sample}
+              </p>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

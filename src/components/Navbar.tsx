@@ -1,4 +1,3 @@
-import { Zap } from "lucide-react";
 import Link from "next/link";
 import MobileNav from "@/components/MobileNav";
 
@@ -17,41 +16,51 @@ export default function Navbar() {
       <a
         href={HOSTINGER_OFFER_URL}
         target="_blank"
-        rel="noopener noreferrer"
-        className="block bg-gradient-to-r from-purple-600 to-indigo-600 px-4 py-2.5 text-center text-sm font-semibold leading-snug text-white shadow-lg shadow-purple-950/20 transition-opacity hover:opacity-95 sm:text-base"
+        rel="noopener noreferrer sponsored"
+        className="block border-b border-lime/20 bg-[#14160a] px-4 py-2 text-center text-xs text-slate-200 transition-colors hover:bg-[#1b1e0c] sm:text-sm"
       >
-        <span className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-          <span>🚀 Launch your project today! Get 20% OFF Web Hosting + a FREE Domain.</span>
-          <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white ring-1 ring-white/20">
-            Claim Offer
-          </span>
-        </span>
+        <span className="font-semibold text-lime">Hosting offer:</span>{" "}
+        20% off web hosting plus a free domain with Hostinger.{" "}
+        <span className="underline underline-offset-4">Claim it</span>
       </a>
 
       <nav
         aria-label="Primary navigation"
-        className="relative border-b border-white/5 bg-dark-bg/80 backdrop-blur-md"
+        className="relative border-b border-white/10 bg-dark-bg/90 backdrop-blur-md"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2" aria-label="CheckMyDomain home">
-            <Zap className="h-6 w-6 text-lime" />
-            <span className="text-lg font-bold tracking-tight text-white">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
+          <Link
+            href="/"
+            className="flex items-center gap-2.5"
+            aria-label="CheckMyDomain home"
+          >
+            <span
+              aria-hidden="true"
+              className="flex h-7 w-7 items-center justify-center rounded-md bg-lime font-display text-sm font-extrabold text-dark-bg"
+            >
+              .m
+            </span>
+            <span className="font-display text-lg font-bold tracking-tight text-white">
               CheckMyDomain
             </span>
           </Link>
 
-          {/* Center nav links (desktop) */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden items-center gap-8 md:flex">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
-                className="text-sm font-medium text-slate-400 hover:text-[#84CC16] transition-colors"
+                className="text-sm font-medium text-slate-300 transition-colors hover:text-lime"
                 href={link.href}
               >
                 {link.label}
               </Link>
             ))}
+            <Link
+              href="/tool"
+              className="rounded-lg bg-lime px-4 py-2 text-sm font-bold text-dark-bg transition-transform duration-200 hover:-translate-y-0.5"
+            >
+              Name generator
+            </Link>
           </div>
 
           <MobileNav links={navLinks} />

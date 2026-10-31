@@ -16,57 +16,37 @@ const faqs = [
   },
 ];
 
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((faq) => ({
-    "@type": "Question",
-    name: faq.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: faq.answer,
-    },
-  })),
-};
-
 export default function FAQ() {
   return (
-    <section id="faq" className="py-24 px-6" aria-labelledby="faq-heading">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
-      <div className="max-w-3xl mx-auto">
-        {/* Section heading */}
-        <div className="text-center mb-16">
-          <p className="text-lime font-bold tracking-widest uppercase text-xs mb-3">
-            FAQ
-          </p>
-          <h2 id="faq-heading" className="text-3xl md:text-4xl font-extrabold text-white mb-4">
-            Frequently asked questions
-          </h2>
-          <p className="text-slate-400 max-w-lg mx-auto text-sm leading-relaxed">
-            Everything you need to know about CheckMyDomain.
-          </p>
-        </div>
+    <section
+      id="faq"
+      aria-labelledby="faq-heading"
+      className="border-t border-white/10 px-4 py-24 sm:px-6 lg:py-32"
+    >
+      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <h2
+          id="faq-heading"
+          className="text-balance text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl"
+        >
+          Questions people ask before they start.
+        </h2>
 
-        <div className="space-y-3">
+        <div className="divide-y divide-white/10 border-y border-white/10">
           {faqs.map((faq) => (
-            <details
-              key={faq.question}
-              className="group rounded-xl border border-white/10 bg-white/[0.02] open:border-lime/30 open:bg-lime/5"
-            >
-              <summary className="cursor-pointer list-none px-6 py-5 text-sm font-semibold text-white marker:content-[''] flex items-center justify-between gap-4">
+            <details key={faq.question} className="group py-1">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-lg font-semibold tracking-tight text-white marker:content-[''] [&::-webkit-details-marker]:hidden">
                 <span>{faq.question}</span>
-                <span className="text-slate-400 group-open:text-lime transition-colors">+</span>
+                <span
+                  aria-hidden="true"
+                  className="relative h-5 w-5 shrink-0 text-slate-400 transition-colors group-open:text-lime"
+                >
+                  <span className="absolute left-0 top-1/2 h-0.5 w-5 -translate-y-1/2 bg-current" />
+                  <span className="absolute left-1/2 top-0 h-5 w-0.5 -translate-x-1/2 bg-current transition-transform duration-200 group-open:scale-y-0" />
+                </span>
               </summary>
-              <div className="px-6 pb-5">
-                <p className="text-sm text-slate-400 leading-relaxed">
-                  {faq.answer}
-                </p>
-              </div>
+              <p className="max-w-prose pb-6 leading-relaxed text-slate-400">
+                {faq.answer}
+              </p>
             </details>
           ))}
         </div>

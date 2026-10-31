@@ -3,20 +3,25 @@ import Link from "next/link";
 
 export default function CTA() {
   return (
-    <section className="px-6 py-12">
-      <div className="max-w-5xl mx-auto rounded-3xl bg-lime px-8 py-16 md:py-20 text-center">
-        <h2 className="text-3xl md:text-5xl font-extrabold text-dark-bg mb-4 leading-tight">
-          Ready to find your perfect domain?
-        </h2>
-        <p className="text-dark-bg/70 text-base md:text-lg max-w-xl mx-auto mb-10">
-          Join thousands of founders who launched faster with AI-powered domain
-          discovery. It&apos;s free to start.
-        </p>
+    <section className="px-4 pb-24 sm:px-6 lg:pb-32" aria-labelledby="cta-heading">
+      <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 rounded-[2rem] bg-lime px-6 py-12 sm:px-12 sm:py-16 lg:flex-row lg:items-end">
+        <div className="max-w-2xl">
+          <h2
+            id="cta-heading"
+            className="text-balance text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] text-dark-bg sm:text-6xl"
+          >
+            Your name is probably still available.
+          </h2>
+          <p className="mt-4 max-w-md text-lg text-dark-bg/70">
+            Describe your business and see what&apos;s open. It takes about a minute.
+          </p>
+        </div>
         <Link
           href="/tool"
-          className="inline-flex items-center gap-2 bg-dark-bg text-lime px-8 py-4 rounded-xl font-bold text-base hover:bg-dark-bg/90 transition-all"
+          className="group inline-flex shrink-0 items-center gap-2 rounded-xl bg-dark-bg px-7 py-4 text-base font-bold text-lime transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-dark-bg"
         >
-          Start Searching Now <ArrowRight className="h-5 w-5" />
+          Start searching
+          <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
         </Link>
       </div>
     </section>

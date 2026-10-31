@@ -1,4 +1,3 @@
-import { Zap } from "lucide-react";
 import Link from "next/link";
 
 const footerLinks = {
@@ -26,8 +25,8 @@ export default function Footer() {
           {/* Logo & description */}
           <div className="md:col-span-4">
             <Link href="/" className="flex items-center gap-2 mb-4">
-              <Zap className="h-5 w-5 text-lime" />
-              <span className="font-bold text-white">CheckMyDomain</span>
+              <span aria-hidden="true" className="flex h-6 w-6 items-center justify-center rounded-md bg-lime font-display text-xs font-extrabold text-dark-bg">.m</span>
+              <span className="font-display font-bold text-white">CheckMyDomain</span>
             </Link>
             <p className="text-sm text-slate-400 leading-relaxed max-w-xs">
               AI-powered domain discovery for founders, creators, and
