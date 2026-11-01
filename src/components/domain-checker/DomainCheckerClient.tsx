@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, KeyboardEvent, useMemo, useState } from "react";
+import { FormEvent, KeyboardEvent, useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 // Yahan Check icon import kiya gaya hai
 import { Loader2, Plus, Search, X, Check } from "lucide-react";
@@ -80,6 +80,13 @@ export default function DomainCheckerClient() {
   const [results, setResults] = useState<DomainResult[]>([]);
   const [isChecking, setIsChecking] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // Prefill from the homepage (/domain-checker?name=yourbrand.com)
+  useEffect(() => {
+    const raw = new URLSearchParams(window.location.search).get("name");
+    const prefilled = normalizeDomainName((raw ?? "").split(".")[0]);
+    if (prefilled) setNamesList((prev) => (prev.length ? prev : [prefilled]));
+  }, []);
 
   const checksPreview = useMemo(
     () => namesList.length * selectedExtensions.length,
