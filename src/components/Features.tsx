@@ -1,23 +1,30 @@
-const features = [
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
+const tools = [
   {
-    title: "Names that sound like brands",
-    description:
-      "The generator reads your description and returns short, pronounceable names, not keyword stuffing.",
+    id: "name-generator",
+    title: "Generate business names",
+    lead: "Describe what you are building and get brandable name ideas.",
+    points: [
+      "Short, pronounceable names, not keyword stuffing",
+      "Choose the industry and the vibe you want",
+      "Keep the ones you like and regenerate for more",
+    ],
+    href: "/tool",
+    cta: "Open the name generator",
   },
   {
-    title: "Availability beside every name",
-    description:
-      "See which extensions are open for each idea before you get attached to it.",
-  },
-  {
-    title: "Your extensions, not ours",
-    description:
-      "Pick .com, .ai, .io and more, or type in a custom one if your industry has its own.",
-  },
-  {
-    title: "A clear way to register",
-    description:
-      "When a domain is worth having, open a registrar from the result and finish there.",
+    id: "domain-checker",
+    title: "Check domain availability",
+    lead: "Type any name and see which extensions are free.",
+    points: [
+      "Check .com, .ai, .io and more, or add a custom extension",
+      "Check a whole shortlist at once",
+      "Open a registrar when a domain is worth having",
+    ],
+    href: "/domain-checker",
+    cta: "Open the domain checker",
   },
 ];
 
@@ -28,29 +35,43 @@ export default function Features() {
       aria-labelledby="features-heading"
       className="px-4 py-24 sm:px-6 lg:py-32"
     >
-      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+      <div className="mx-auto max-w-7xl">
         <h2
           id="features-heading"
-          className="text-balance text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl lg:sticky lg:top-32 lg:self-start"
+          className="max-w-2xl text-balance text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl"
         >
-          One tool instead of a dozen browser tabs.
+          Two tools. Use one, or use both.
         </h2>
 
-        <dl className="divide-y divide-white/10 border-y border-white/10">
-          {features.map((f) => (
-            <div
-              key={f.title}
-              className="group grid gap-2 py-7 transition-colors sm:grid-cols-[14rem_1fr] sm:gap-8 sm:py-8"
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          {tools.map((t) => (
+            <article
+              key={t.id}
+              id={t.id}
+              className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.02] p-7 sm:p-9"
             >
-              <dt className="font-display text-xl font-semibold tracking-tight text-white transition-colors group-hover:text-lime">
-                {f.title}
-              </dt>
-              <dd className="max-w-prose leading-relaxed text-slate-400">
-                {f.description}
-              </dd>
-            </div>
+              <h3 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                {t.title}
+              </h3>
+              <p className="mt-3 text-lg leading-relaxed text-slate-300">{t.lead}</p>
+              <ul className="mt-6 space-y-3 text-slate-400">
+                {t.points.map((p) => (
+                  <li key={p} className="flex gap-3">
+                    <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-lime" />
+                    {p}
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href={t.href}
+                className="group mt-8 inline-flex items-center gap-2 self-start rounded-xl bg-lime px-5 py-3 font-bold text-dark-bg transition-transform duration-200 hover:-translate-y-0.5"
+              >
+                {t.cta}
+                <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-0.5" />
+              </Link>
+            </article>
           ))}
-        </dl>
+        </div>
       </div>
     </section>
   );
