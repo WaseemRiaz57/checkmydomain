@@ -8,7 +8,7 @@ import type { DomainResult } from "@/components/tool/DomainResults";
 
 const DomainResults = dynamic(() => import("@/components/tool/DomainResults"), {
   loading: () => (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center text-sm text-slate-300">
+    <div className="rounded-lg panel p-6 text-center text-sm text-ink-2">
       Loading domain results...
     </div>
   ),
@@ -224,49 +224,45 @@ export default function DomainCheckerClient() {
   }
 
   return (
-    <section className="bg-dark-bg text-white min-h-screen pt-20 sm:pt-24 pb-24 px-4 sm:px-6 overflow-x-hidden">
-      <div
-        className="fixed inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(circle at 20% 10%, rgba(132, 204, 22, 0.08) 0%, transparent 45%), radial-gradient(circle at 80% 85%, rgba(132, 204, 22, 0.05) 0%, transparent 50%)",
-        }}
-      />
-
-      <div className="relative z-10 max-w-5xl mx-auto">
-        <section aria-labelledby="bulk-domain-checker-heading" className="mb-10">
-          <header className="text-center mb-8">
+    <>
+    <section aria-labelledby="bulk-domain-checker-heading" className="px-4 pt-16 sm:px-6 md:pt-24">
+      <div className="mx-auto max-w-6xl">
+          <header>
             <h1
               id="bulk-domain-checker-heading"
-              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4 break-words"
+              className="text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-6xl"
             >
-              Bulk <span className="text-[#84CC16]">Domain Availability</span> Checker
+              Bulk Domain Availability Checker
             </h1>
-            <p className="text-neutral-400 text-base md:text-lg max-w-3xl mx-auto">
+            <p className="mt-6 max-w-prose text-lg leading-relaxed text-ink-2">
               Paste or add multiple names, select the domain extensions you
               want, and check every combination at once. No signup required.
             </p>
-            <ul className="mt-5 flex flex-wrap justify-center gap-2 text-xs font-medium text-slate-300">
+            <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted">
               {["Add multiple names", "Select extensions", "Check all combinations", "No signup required"].map((item) => (
-                <li key={item} className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5">
+                <li key={item}>
                   {item}
                 </li>
               ))}
             </ul>
           </header>
+      </div>
+    </section>
 
-          <article className="glass-card p-4 sm:p-5 rounded-2xl border border-white/10 max-w-4xl mx-auto">
+    <section className="px-4 pb-24 pt-10 sm:px-6">
+      <div className="mx-auto max-w-6xl">
+          <article className="panel mb-10 p-4 sm:p-5">
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
                 <label
                   htmlFor="domain-name-input"
-                  className="block text-sm font-medium text-slate-300 mb-2"
+                  className="block text-sm font-medium text-ink-2 mb-2"
                 >
                   Add Brand Names
                 </label>
                 <div className="flex flex-col sm:flex-row items-stretch gap-2">
                   <div className="relative flex-1 min-w-0">
-                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
+                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted" />
                     <input
                       id="domain-name-input"
                       type="text"
@@ -274,13 +270,13 @@ export default function DomainCheckerClient() {
                       onChange={(e) => setNameInput(e.target.value)}
                       onKeyDown={handleNameInputEnter}
                       placeholder="Enter a brand name..."
-                      className="w-full h-12 rounded-xl bg-white/[0.04] border border-white/10 pl-12 pr-4 text-white placeholder:text-slate-400 text-base focus:outline-none focus:border-[#84CC16]/60 focus:ring-2 focus:ring-[#84CC16]/20"
+                      className="w-full h-12 rounded-lg bg-paper border border-muted/60 pl-12 pr-4 text-ink placeholder:text-muted text-base focus:outline-none focus:border-lime/60 focus:ring-2 focus:ring-lime/20"
                     />
                   </div>
                   <button
                     type="button"
                     onClick={addName}
-                    className="h-12 px-4 rounded-xl bg-[#84CC16] text-[#0A0A0F] font-semibold hover:bg-[#65a30d] transition-colors flex items-center justify-center gap-1.5"
+                    className="h-12 px-4 rounded-lg bg-lime text-paper font-semibold hover:bg-lime transition-colors flex items-center justify-center gap-1.5"
                   >
                     <Plus className="h-4 w-4" />
                     Add
@@ -289,19 +285,19 @@ export default function DomainCheckerClient() {
 
                 <div className="mt-3 flex flex-wrap gap-2">
                   {namesList.length === 0 ? (
-                    <p className="text-xs text-slate-400">No names added yet.</p>
+                    <p className="text-xs text-muted">No names added yet.</p>
                   ) : (
                     namesList.map((name) => (
                       <span
                         key={name}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 border border-white/10 text-sm text-slate-200"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ink/10 border border-rule text-sm text-ink"
                       >
                         <span className="max-w-[180px] truncate">{name}</span>
                         <button
                           type="button"
                           onClick={() => removeName(name)}
                           aria-label={`Remove ${name}`}
-                          className="text-slate-400 hover:text-white transition-colors"
+                          className="text-muted hover:text-ink transition-colors"
                         >
                           <X className="h-3.5 w-3.5" />
                         </button>
@@ -313,10 +309,10 @@ export default function DomainCheckerClient() {
 
               <div>
                 <div className="flex items-center justify-between gap-3 mb-3">
-                  <p className="text-sm font-medium text-slate-300">Select Extensions</p>
+                  <p className="text-sm font-medium text-ink-2">Select Extensions</p>
                   
                   {/* Yahan Checkbox ki UI update ki gayi hai */}
-                  <label htmlFor="select-all-extensions" className="inline-flex items-center gap-2 text-sm text-slate-300 cursor-pointer select-none group relative">
+                  <label htmlFor="select-all-extensions" className="inline-flex items-center gap-2 text-sm text-ink-2 cursor-pointer select-none group relative">
                     <input
                       id="select-all-extensions"
                       type="checkbox"
@@ -328,10 +324,10 @@ export default function DomainCheckerClient() {
                           deselectAllExtensions();
                         }
                       }}
-                      className="peer appearance-none shrink-0 w-5 h-5 rounded-[4px] border border-white/20 bg-white/5 checked:bg-[#84CC16] checked:border-[#84CC16] cursor-pointer transition-all focus:outline-none focus:ring-2 focus:ring-[#84CC16] focus:ring-offset-0"
+                      className="peer appearance-none shrink-0 w-5 h-5 rounded-[4px] border border-muted/60 bg-ink/5 checked:bg-lime checked:border-lime cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-lime focus:ring-offset-0"
                     />
-                    <Check className="absolute left-[2px] top-[2px] w-4 h-4 text-[#0f172a] pointer-events-none opacity-0 peer-checked:opacity-100 transition-opacity" strokeWidth={4} />
-                    <span className="group-hover:text-white transition-colors">Select All</span>
+                    <Check className="absolute left-[2px] top-[2px] w-4 h-4 text-paper-2 pointer-events-none opacity-0 peer-checked:opacity-100 transition-opacity" strokeWidth={4} />
+                    <span className="group-hover:text-ink transition-colors">Select All</span>
                   </label>
                 </div>
 
@@ -345,8 +341,8 @@ export default function DomainCheckerClient() {
                         onClick={() => toggleExtension(ext)}
                         className={`px-3.5 py-1.5 rounded-full text-sm font-semibold border transition-colors ${
                           selected
-                            ? "bg-[#84CC16] text-[#0A0A0F] border-[#84CC16]"
-                            : "bg-[#1f2937] text-white border-white/10 hover:bg-[#2b3442]"
+                            ? "bg-lime text-paper border-lime"
+                            : "bg-paper-2 text-ink border-rule hover:bg-paper-2"
                         }`}
                         aria-pressed={selected}
                       >
@@ -369,12 +365,12 @@ export default function DomainCheckerClient() {
                     }}
                     aria-label="Add a custom domain extension"
                     placeholder="e.g. .xyz"
-                    className="h-10 sm:max-w-[220px] w-full rounded-lg bg-white/[0.04] border border-white/10 px-3 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#84CC16]/60 focus:ring-2 focus:ring-[#84CC16]/20"
+                    className="h-10 sm:max-w-[220px] w-full rounded-lg bg-paper border border-muted/60 px-3 text-sm text-ink placeholder:text-muted focus:outline-none focus:border-lime/60 focus:ring-2 focus:ring-lime/20"
                   />
                   <button
                     type="button"
                     onClick={addCustomExtension}
-                    className="h-10 px-3.5 rounded-lg border border-[#84CC16]/40 bg-[#84CC16]/10 text-[#84CC16] hover:bg-[#84CC16]/20 transition-colors text-sm font-medium"
+                    className="h-10 px-3.5 rounded-lg border border-lime/40 bg-lime/10 text-lime hover:bg-lime/20 transition-colors text-sm font-medium"
                   >
                     Add Custom Extension
                   </button>
@@ -382,13 +378,13 @@ export default function DomainCheckerClient() {
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-muted">
                   Estimated checks: {namesList.length} name{namesList.length !== 1 ? "s" : ""} × {selectedExtensions.length} ext{selectedExtensions.length !== 1 ? "s" : ""} = {checksPreview}
                 </p>
                 <button
                   type="submit"
                   disabled={isChecking}
-                  className="h-12 sm:h-14 px-6 rounded-xl bg-[#84CC16] text-dark-bg font-bold text-sm sm:text-base hover:bg-[#65a30d] transition-colors disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="h-12 sm:h-14 px-6 rounded-lg bg-lime text-paper font-bold text-sm sm:text-base hover:bg-lime transition-colors disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {isChecking ? (
                     <>
@@ -402,10 +398,9 @@ export default function DomainCheckerClient() {
               </div>
             </form>
           </article>
-        </section>
 
         {error && (
-          <div className="mb-6 flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 px-4 sm:px-5 py-3 text-sm text-red-300 break-words">
+          <div className="mb-6 flex items-center gap-2 rounded-lg border border-error/20 bg-error/10 px-4 sm:px-5 py-3 text-sm text-error break-words">
             <svg
               aria-hidden="true"
               className="h-4 w-4 shrink-0"
@@ -425,10 +420,10 @@ export default function DomainCheckerClient() {
         {results.length > 0 && (
           <section aria-labelledby="bulk-results-heading" className="space-y-4">
             <header className="px-1">
-              <h2 id="bulk-results-heading" className="text-xl font-semibold text-white mb-1">
+              <h2 id="bulk-results-heading" className="text-xl font-semibold text-ink mb-1">
                 Bulk Availability Results
               </h2>
-              <p className="text-sm text-slate-400">
+              <p className="text-sm text-muted">
                 Checked {submittedNames.length} brand name{submittedNames.length !== 1 ? "s" : ""} across {selectedExtensions.length} extension{selectedExtensions.length !== 1 ? "s" : ""} ({checksCount} total checks).
               </p>
             </header>
@@ -437,12 +432,13 @@ export default function DomainCheckerClient() {
               <DomainResults results={results} onRegenerate={handleReset} />
             </article>
 
-            <div className="px-1 text-xs text-slate-400 break-words">
+            <div className="px-1 text-xs text-muted break-words">
               Names checked: {submittedNames.join(", ")}
             </div>
           </section>
         )}
       </div>
     </section>
+    </>
   );
 }

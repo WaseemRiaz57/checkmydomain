@@ -47,7 +47,7 @@ export default function AboutPage() {
       </p>
       <h3>Who is this tool for?</h3>
       <p>
-        Founders, marketers, creators, and teams who need reliable naming ideas and domain checks in one streamlined flow.
+        Founders, marketers, creators, and teams who need reliable naming ideas and domain checks in one flow.
       </p>
       <h3>Is there one platform for product naming and domain availability checks?</h3>
       <p>

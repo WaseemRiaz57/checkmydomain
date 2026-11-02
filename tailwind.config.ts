@@ -1,5 +1,7 @@
 import type { Config } from "tailwindcss";
 
+const c = (name: string) => `oklch(var(--c-${name}) / <alpha-value>)`;
+
 const config: Config = {
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -7,46 +9,25 @@ const config: Config = {
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
+    // Hallmark tokens only: the default palette is not available.
+    colors: {
+      transparent: "transparent",
+      current: "currentColor",
+      paper: { DEFAULT: c("paper"), 2: c("paper-2"), 3: c("paper-3") },
+      rule: c("rule"),
+      ink: { DEFAULT: c("ink"), 2: c("ink-2") },
+      muted: c("muted"),
+      lime: { DEFAULT: c("accent"), ink: c("accent-ink") },
+      error: c("error"),
+      warn: c("warn"),
+    },
     extend: {
-      colors: {
-        lime: {
-          DEFAULT: "#CCFF00",
-          50: "#F5FFB3",
-          100: "#EEFF80",
-          200: "#DDFF33",
-          300: "#CCFF00",
-          400: "#A3CC00",
-          500: "#7A9900",
-          600: "#526600",
-          700: "#293300",
-        },
-        dark: {
-          DEFAULT: "#0A0A0F",
-          bg: "#0A0A0F",
-          card: "#12121A",
-          border: "#1E1E2E",
-          surface: "#16161F",
-          muted: "#8888A0",
-        },
-      },
       fontFamily: {
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        display: ["var(--font-sans)", "system-ui", "sans-serif"],
+        sans: ["var(--font-rethink)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-rethink)", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["var(--font-azeret)", "ui-monospace", "monospace"],
       },
-      backgroundImage: {
-        "mesh-gradient":
-          "radial-gradient(at 20% 20%, rgba(204, 255, 0, 0.08) 0%, transparent 50%), " +
-          "radial-gradient(at 80% 50%, rgba(204, 255, 0, 0.05) 0%, transparent 50%), " +
-          "radial-gradient(at 50% 80%, rgba(10, 10, 15, 0.9) 0%, transparent 100%)",
-      },
-      boxShadow: {
-        glow: "0 0 20px rgba(204, 255, 0, 0.15), 0 0 60px rgba(204, 255, 0, 0.05)",
-        "glow-lg":
-          "0 0 30px rgba(204, 255, 0, 0.25), 0 0 80px rgba(204, 255, 0, 0.1)",
-      },
-      animation: {
-        "pulse-slow": "pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite",
-      },
+      borderRadius: { card: "var(--radius-card)" },
     },
   },
   plugins: [],

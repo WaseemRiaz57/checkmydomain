@@ -15,7 +15,7 @@ export default function MobileNav({ links }: { links: NavLink[] }) {
   return (
     <div className="md:hidden">
       <button
-        className="text-white"
+        className="flex h-11 w-11 items-center justify-center rounded-card text-ink transition-colors hover:bg-ink/10"
         onClick={() => setMobileOpen((open) => !open)}
         aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
         aria-expanded={mobileOpen}
@@ -28,12 +28,12 @@ export default function MobileNav({ links }: { links: NavLink[] }) {
       {mobileOpen && (
         <div
           id="mobile-navigation"
-          className="absolute left-0 right-0 top-16 border-t border-white/5 bg-dark-bg/95 backdrop-blur-md px-4 sm:px-6 pb-6 pt-4 space-y-4"
+          className="absolute left-0 right-0 top-16 border-b border-rule bg-paper px-4 pb-6 pt-2 sm:px-6"
         >
           {links.map((link) => (
             <Link
               key={link.href}
-              className="block text-sm font-medium text-slate-400 hover:text-[#84CC16] transition-colors"
+              className="block border-b border-rule py-4 text-lg font-semibold text-ink transition-colors hover:text-lime"
               href={link.href}
               onClick={() => setMobileOpen(false)}
             >

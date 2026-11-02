@@ -39,7 +39,7 @@ export default function HeroPanel() {
       <div
         role="tablist"
         aria-label="Choose what to do"
-        className="mb-3 inline-flex rounded-xl border border-white/10 bg-white/[0.03] p-1"
+        className="mb-3 inline-flex rounded-card border border-rule bg-paper-2 p-1"
       >
         {TABS.map((t) => (
           <button
@@ -50,10 +50,10 @@ export default function HeroPanel() {
             aria-controls="hero-panel"
             type="button"
             onClick={() => setActive(t.id)}
-            className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
+            className={`min-h-11 rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
               active === t.id
-                ? "bg-lime text-dark-bg"
-                : "text-slate-300 hover:text-white"
+                ? "bg-paper-3 text-ink"
+                : "text-ink-2 hover:text-ink"
             }`}
           >
             {t.label}
@@ -68,10 +68,10 @@ export default function HeroPanel() {
         action={tab.action}
         method="get"
       >
-        <label htmlFor="hero-input" className="mb-2 block text-sm font-medium text-slate-300">
+        <label htmlFor="hero-input" className="mb-2 block text-sm font-medium text-ink-2">
           {tab.inputLabel}
         </label>
-        <div className="flex flex-col gap-2 rounded-2xl border border-white/15 bg-white/[0.04] p-2 transition-colors focus-within:border-lime sm:flex-row">
+        <div className="flex flex-col gap-2 rounded-card border border-muted/60 bg-paper-2 p-2 transition-colors focus-within:border-lime sm:flex-row">
           <input
             key={active}
             id="hero-input"
@@ -81,27 +81,27 @@ export default function HeroPanel() {
             placeholder={tab.placeholder}
             maxLength={300}
             autoComplete="off"
-            className="min-w-0 flex-1 bg-transparent px-3 py-3 text-base text-white placeholder:text-slate-500 focus:outline-none"
+            className="min-w-0 flex-1 bg-transparent px-3 py-3 text-base text-ink placeholder:text-muted focus:outline-none"
           />
           <button
             type="submit"
-            className="group inline-flex items-center justify-center gap-2 rounded-xl bg-lime px-5 py-3 font-bold text-dark-bg transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0"
+            className="group inline-flex items-center justify-center gap-2 rounded-lg bg-lime px-5 py-3 font-bold text-lime-ink transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0"
           >
             {tab.button}
             <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-0.5" />
           </button>
         </div>
 
-        <p className="mt-3 text-sm text-slate-400">{tab.hint}</p>
+        <p className="mt-3 text-sm text-muted">{tab.hint}</p>
 
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <span className="text-sm text-slate-400">Try:</span>
+          <span className="text-sm text-muted">Try:</span>
           {tab.examples.map((ex) => (
             <button
               key={ex}
               type="button"
               onClick={() => setValues((v) => ({ ...v, [active]: ex }))}
-              className="rounded-full border border-white/10 px-3 py-1.5 text-sm text-slate-300 transition-colors hover:border-lime/60 hover:text-lime"
+              className="min-h-11 rounded-full border border-rule px-4 py-2 text-sm text-ink-2 transition-colors hover:border-lime/60 hover:text-lime"
             >
               {ex}
             </button>

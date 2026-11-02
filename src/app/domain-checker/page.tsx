@@ -61,18 +61,15 @@ export default function DomainCheckerPage() {
       <DomainCheckerClient />
 
       <section
-        className="border-t border-white/5 bg-[#0A0A0F] px-4 py-20 text-white sm:px-6"
+        className="border-t border-rule px-4 py-20 text-ink sm:px-6 md:py-24"
         aria-labelledby="domain-checker-guide-heading"
       >
-        <div className="mx-auto max-w-4xl">
-          <div className="space-y-12 text-slate-300">
+        <div className="mx-auto max-w-6xl">
+          <div className="max-w-5xl space-y-12 text-ink-2 [&_p]:max-w-prose">
             <div>
-              <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#84CC16]">
-                Domain checking guide
-              </p>
               <h2
                 id="domain-checker-guide-heading"
-                className="mb-5 text-3xl font-bold tracking-tight text-white sm:text-4xl"
+                className="mb-5 text-4xl font-bold tracking-[-0.02em] text-ink sm:text-5xl"
               >
                 Check several domain ideas in one organized search
               </h2>
@@ -95,7 +92,7 @@ export default function DomainCheckerPage() {
 
             <div className="grid gap-8 md:grid-cols-2">
               <div>
-                <h3 className="mb-3 text-xl font-semibold text-white">
+                <h3 className="mb-3 text-xl font-semibold text-ink">
                   Who the bulk checker is for
                 </h3>
                 <p className="leading-7">
@@ -106,7 +103,7 @@ export default function DomainCheckerPage() {
                   several extensions. If you still need ideas, start with the{" "}
                   <Link
                     href="/tool"
-                    className="font-semibold text-[#84CC16] underline decoration-[#84CC16]/40 underline-offset-4 hover:decoration-[#84CC16]"
+                    className="font-semibold text-lime underline decoration-lime/40 underline-offset-4 hover:decoration-lime"
                   >
                     AI business name generator
                   </Link>{" "}
@@ -114,10 +111,10 @@ export default function DomainCheckerPage() {
                 </p>
               </div>
               <div>
-                <h3 className="mb-3 text-xl font-semibold text-white">
+                <h3 className="mb-3 text-xl font-semibold text-ink">
                   How to check multiple names
                 </h3>
-                <ol className="list-decimal space-y-2 pl-5 leading-7 marker:font-semibold marker:text-[#84CC16]">
+                <ol className="list-decimal space-y-2 pl-5 leading-7 marker:font-semibold marker:text-lime">
                   <li>Enter a name and select Add; repeat for each idea.</li>
                   <li>Select the extensions relevant to your audience.</li>
                   <li>Review the estimated number of combinations.</li>
@@ -132,7 +129,7 @@ export default function DomainCheckerPage() {
             </div>
 
             <div>
-              <h3 className="mb-3 text-xl font-semibold text-white">
+              <h3 className="mb-3 text-xl font-semibold text-ink">
                 Choose extensions that fit the brand
               </h3>
               <p className="leading-7">
@@ -154,24 +151,24 @@ export default function DomainCheckerPage() {
             </div>
 
             <div className="grid gap-4 sm:grid-cols-3">
-              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-                <h3 className="mb-2 font-semibold text-[#84CC16]">Available</h3>
+              <div className="panel p-5">
+                <h3 className="mb-2 font-semibold text-lime">Available</h3>
                 <p className="text-sm leading-6">
                   DNS did not indicate an active domain and the fallback RDAP
                   service returned a not-found response. Confirm with a
                   registrar before buying.
                 </p>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-                <h3 className="mb-2 font-semibold text-white">Taken / unavailable</h3>
+              <div className="panel p-5">
+                <h3 className="mb-2 font-semibold text-ink">Taken / unavailable</h3>
                 <p className="text-sm leading-6">
                   The checker found name servers, an address record, or an RDAP
                   domain record that indicates the domain is already in use or
                   registered.
                 </p>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-                <h3 className="mb-2 font-semibold text-amber-300">Error / unknown</h3>
+              <div className="panel p-5">
+                <h3 className="mb-2 font-semibold text-warn">Error / unknown</h3>
                 <p className="text-sm leading-6">
                   A lookup failed or returned an unexpected response. Treat
                   this as inconclusive and check the domain directly with a
@@ -181,7 +178,7 @@ export default function DomainCheckerPage() {
             </div>
 
             <div>
-              <h3 className="mb-3 text-xl font-semibold text-white">
+              <h3 className="mb-3 text-xl font-semibold text-ink">
                 Understand the limits before deciding
               </h3>
               <p className="leading-7">
@@ -198,7 +195,7 @@ export default function DomainCheckerPage() {
             </div>
 
             <div>
-              <h3 className="mb-3 text-xl font-semibold text-white">
+              <h3 className="mb-3 text-xl font-semibold text-ink">
                 After you find an available domain
               </h3>
               <p className="leading-7">
@@ -215,7 +212,7 @@ export default function DomainCheckerPage() {
             </div>
           </div>
 
-          <section className="mt-20" aria-labelledby="domain-checker-faq-heading">
+          <section className="mt-20 max-w-5xl [&_p]:max-w-prose" aria-labelledby="domain-checker-faq-heading">
             <script
               type="application/ld+json"
               dangerouslySetInnerHTML={{
@@ -224,21 +221,21 @@ export default function DomainCheckerPage() {
             />
             <h2
               id="domain-checker-faq-heading"
-              className="mb-8 text-3xl font-bold text-white"
+              className="mb-8 text-3xl font-bold text-ink"
             >
               Bulk domain checker questions
             </h2>
-            <div className="border-t border-white/10">
+            <div className="border-t border-rule">
               {faqs.map(({ question, answer }) => (
                 <details
                   key={question}
-                  className="group border-b border-white/10 open:bg-transparent"
+                  className="group border-b border-rule open:bg-transparent"
                 >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold text-white">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold text-ink">
                     <span>{question}</span>
-                    <span className="text-slate-400 group-open:text-[#84CC16]">+</span>
+                    <span className="text-muted group-open:text-lime">+</span>
                   </summary>
-                  <p className="pb-5 leading-7 text-slate-300">{answer}</p>
+                  <p className="pb-5 leading-7 text-ink-2">{answer}</p>
                 </details>
               ))}
             </div>

@@ -21,12 +21,12 @@ export default function Steps() {
     <section
       id="steps"
       aria-labelledby="steps-heading"
-      className="border-t border-white/10 px-4 py-24 sm:px-6 lg:py-32"
+      className="border-t border-rule px-4 py-24 sm:px-6 lg:py-32"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-6xl">
         <h2
           id="steps-heading"
-          className="max-w-2xl text-balance text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl"
+          className="max-w-2xl text-balance text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-ink sm:text-5xl"
         >
           From a rough idea to a name you can register.
         </h2>
@@ -35,22 +35,22 @@ export default function Steps() {
           {steps.map((s, i) => (
             <li
               key={s.title}
-              className="relative md:border-l md:border-white/10 md:px-8 md:first:border-l-0 md:first:pl-0"
+              className="relative md:border-l md:border-rule md:px-8 md:first:border-l-0 md:first:pl-0"
             >
               <span
                 aria-hidden="true"
-                className="font-display text-7xl font-extrabold leading-none tracking-tighter text-white/10 sm:text-8xl"
+                className="font-display text-7xl font-extrabold leading-none tracking-tighter text-ink/10 sm:text-8xl"
               >
                 {i + 1}
               </span>
-              <h3 className="mt-4 text-2xl font-semibold tracking-tight text-white">
+              <h3 className="mt-4 text-2xl font-semibold tracking-tight text-ink">
                 {s.title}
               </h3>
-              <p className="mt-2 max-w-xs leading-relaxed text-slate-400">
+              <p className="mt-2 max-w-xs leading-relaxed text-muted">
                 {s.description}
               </p>
-              <p className="mt-5 max-w-xs rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-3 text-sm text-slate-300">
-                <span className="text-slate-500">e.g. </span>
+              <p className="mt-5 max-w-xs rounded-lg border border-rule bg-ink/[0.03] px-3.5 py-3 text-sm text-ink-2">
+                <span className="text-muted">e.g. </span>
                 {s.sample}
               </p>
             </li>

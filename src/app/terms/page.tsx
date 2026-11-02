@@ -30,7 +30,7 @@ export default function TermsPage() {
         </li>
 
         <li>
-          <h2>Account Responsibilities</h2>
+          <h2>Account Responsi<wbr />bilities</h2>
           <p>
             You are responsible for safeguarding your credentials and for all activity under your account.
           </p>

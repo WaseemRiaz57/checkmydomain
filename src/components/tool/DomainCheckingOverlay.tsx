@@ -53,7 +53,7 @@ export default function DomainCheckingOverlay({ visible }: { visible: boolean })
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35 }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/80 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-paper/80 "
         >
           {/* ───── Central animation container ───── */}
           <div className="relative flex items-center justify-center w-40 h-40 mb-10">
@@ -64,7 +64,7 @@ export default function DomainCheckingOverlay({ visible }: { visible: boolean })
                 return (
                   <span
                     key={i}
-                    className="absolute left-1/2 top-1/2 block h-1.5 w-1.5 rounded-full bg-lime-400"
+                    className="absolute left-1/2 top-1/2 block h-1.5 w-1.5 rounded-full bg-lime"
                     style={{
                       transform: `rotate(${angle}deg) translateY(-70px) rotate(-${angle}deg)`,
                       opacity: 0.25 + (i / ORBIT_DOTS) * 0.75,
@@ -76,7 +76,7 @@ export default function DomainCheckingOverlay({ visible }: { visible: boolean })
 
             {/* Middle pulsing ring */}
             <motion.div
-              className="absolute rounded-full border-2 border-lime-500/40"
+              className="absolute rounded-full border-2 border-lime/40"
               style={{ width: 100, height: 100 }}
               animate={{ scale: [1, 1.25, 1], opacity: [0.5, 0.15, 0.5] }}
               transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
@@ -84,7 +84,7 @@ export default function DomainCheckingOverlay({ visible }: { visible: boolean })
 
             {/* Inner pulsing ring (offset) */}
             <motion.div
-              className="absolute rounded-full border-2 border-lime-500/25"
+              className="absolute rounded-full border-2 border-lime/25"
               style={{ width: 70, height: 70 }}
               animate={{ scale: [1, 1.35, 1], opacity: [0.35, 0.1, 0.35] }}
               transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
@@ -92,14 +92,14 @@ export default function DomainCheckingOverlay({ visible }: { visible: boolean })
 
             {/* Center glowing orb */}
             <motion.div
-              className="relative z-10 h-14 w-14 rounded-full bg-lime-500"
-              style={{ boxShadow: "0 0 40px rgba(204,255,0,.55), 0 0 80px rgba(204,255,0,.2)" }}
+              className="relative z-10 h-14 w-14 rounded-full bg-lime"
               animate={{ scale: [1, 1.1, 1] }}
               transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
             >
               {/* Globe icon inside orb */}
               <svg
-                className="absolute inset-0 m-auto h-7 w-7 text-[#08090b]"
+                aria-hidden="true"
+                className="absolute inset-0 m-auto h-7 w-7 text-paper-2"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -116,7 +116,7 @@ export default function DomainCheckingOverlay({ visible }: { visible: boolean })
 
           {/* ───── Status text ───── */}
           <motion.p
-            className="text-lg font-semibold text-white mb-2 tracking-tight"
+            className="text-lg font-semibold text-ink mb-2 tracking-tight"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15 }}
@@ -133,7 +133,7 @@ export default function DomainCheckingOverlay({ visible }: { visible: boolean })
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.4 }}
-                className="text-sm text-neutral-400 text-center leading-relaxed"
+                className="text-sm text-muted text-center leading-relaxed"
               >
                 {TIPS[tipIdx]}
               </motion.p>
@@ -141,9 +141,9 @@ export default function DomainCheckingOverlay({ visible }: { visible: boolean })
           </div>
 
           {/* ───── Subtle progress bar ───── */}
-          <div className="mt-8 w-56 h-1 rounded-full bg-white/10 overflow-hidden">
+          <div className="mt-8 w-56 h-1 rounded-full bg-ink/10 overflow-hidden">
             <motion.div
-              className="h-full rounded-full bg-lime-500/60"
+              className="h-full rounded-full bg-lime/60"
               initial={{ width: "0%" }}
               animate={{ width: "100%" }}
               transition={{ duration: 35, ease: "linear" }}

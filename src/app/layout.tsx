@@ -1,14 +1,22 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque } from "next/font/google";
+import { Rethink_Sans, Azeret_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Analytics } from "@vercel/analytics/react";
 import { SITE_URL, SOCIAL_IMAGE } from "@/lib/seo";
 
-const font = Bricolage_Grotesque({
+const rethink = Rethink_Sans({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-rethink",
+  adjustFontFallback: false,
+  display: "swap",
+});
+
+// Domain names are the product's material, so they get their own face.
+const azeret = Azeret_Mono({
+  subsets: ["latin"],
+  variable: "--font-azeret",
   display: "swap",
 });
 
@@ -95,9 +103,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="scroll-smooth">
       <body
-        className={`${font.variable} font-sans flex flex-col min-h-screen relative overflow-x-hidden`}
+        className={`${rethink.variable} ${azeret.variable} font-sans flex flex-col min-h-dvh relative`}
       >
         <Navbar />
         <a href="#main-content" className="skip-link">

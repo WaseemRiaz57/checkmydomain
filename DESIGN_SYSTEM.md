@@ -1,50 +1,35 @@
 # CheckMyDomain design system
 
-Dark surface, one loud lime. Everything else stays quiet so lime means "available / act here".
+Built with Hallmark as a custom identity (no catalog theme). Source of truth: `src/app/tokens.css`; Tailwind reads the same tokens (`tailwind.config.ts`), so classes like `bg-paper-2`, `text-ink-2`, `border-rule`, `bg-lime` are the only colours available.
 
-## Color
-| Token | Value | Use |
-|---|---|---|
-| `dark-bg` | `#0A0A0F` | Page background (flat, no gradients) |
-| `lime` | `#CCFF00` | Primary action, "Free" status, one CTA block per page |
-| `white` / `slate-300` | | Headings / body on dark |
-| `slate-400` | | Secondary text |
-| `white/10` | | Hairline borders and dividers |
-| Hosting banner | `#14160A` + `lime/20` border | Affiliate bar, kept in theme |
+**Idea:** every business name is an address, and the site shows whether yours is still free. Lime means free or act here, and nothing else uses it.
 
-Dark text on lime, lime text only on dark. Taken = muted + strikethrough, not red.
+## Colour (OKLCH)
+| Token | Use |
+|---|---|
+| `paper` 16% 0.014 128 | Page ground, a tinted olive-black |
+| `paper-2` / `paper-3` | Panels / raised and active surfaces |
+| `rule` | Hairlines and dividers |
+| `ink` / `ink-2` / `muted` | Headings / body / secondary text and field edges |
+| `lime` (brand, 94% 0.26 124) | Primary action, Free status, links in documents |
+| `lime-ink` | Text on lime |
+| `error` / `warn` | Failures and cautions only |
 
-## Typography
-- Display: Bricolage Grotesque (`font-display`, applied to h1-h3), weights 600-800, tracking -0.03em, leading ~1.05.
-- Body: Hanken Grotesk (`font-sans`), 16-18px, relaxed leading, max ~65ch.
-- Scale: hero 2.6rem to 4.5rem; section h2 4xl to 5xl; item titles xl; meta xs.
-- Sentence case. No all-caps labels or eyebrows.
+## Type
+Rethink Sans for everything, 400 to 800. Azeret Mono (`.address`, `font-mono`) only for domain names, because they are the product's material. Sentence case, no tracked capitals, no eyebrows. Heads tight at -0.03em, body 16 to 18px, 65ch measure.
 
-## Buttons
-- Primary: lime fill, dark bold text, `rounded-xl`, `px-6 py-3.5`. Hover lifts 2px with a hard-offset lime shadow; arrow nudges.
-- On lime blocks: dark fill, lime text.
-- Secondary: text link with 2px lime underline, full lime on hover.
-- Focus: global 2px lime outline, 3px offset.
+## Layout
+One container, `max-w-6xl`, 16/24px gutters; document text at 3xl, tools at the full container. Every page opens with a left-aligned h1 and one lead sentence; the work or document starts in the next section. Nav and footer are shared, with the lightning-bolt wordmark.
 
-## Surfaces
-- Panels: `rounded-2xl`, `border-white/10`, bg `#0F100D`. No glass blur or glow.
-- Lists use hairline dividers, not boxed cards.
-- Radii: 6-8px chips, 12px buttons, 16px panels, 32px CTA block.
-
-## Navigation
-- Sticky hosting bar over a 64px nav. Logo is a lime `.m` tile plus wordmark.
-- Desktop: text links + lime "Name generator" button. Below 768px: 44px menu button, full-width drawer, Escape closes, lime CTA at the bottom.
-- Skip link to `#main-content`.
-
-## Breakpoints
-Tailwind defaults: `md 768` (nav switches), `lg 1024` (hero and sections go two-column). 16px gutter on mobile, 24px from `sm`, max width 80rem.
+## Components
+- `.panel`: the one surface (paper-2, rule border, 14px radius). Controls inside use `rounded-lg`.
+- Primary button: lime fill, `lime-ink` text, 12 to 14px radius, lifts 2px on hover.
+- Fields: `bg-paper` with a `muted/60` edge (3:1 on the panel).
+- `PageShell`: shared layout for About, Contact, legal, blog and careers. `.doc` styles its prose.
+- Hero: tabbed two-door search (Generate names / Check a domain) plus the example address board.
 
 ## Motion
-- One orchestrated moment: the hero name board resolves cell by cell on load.
-- TLD marquee is CSS only (38s linear), pauses on hover/focus.
-- Everything else responds to input. `prefers-reduced-motion` shows final states and stops the marquee.
+One moment: the address board resolving. Everything else answers input. `prefers-reduced-motion` shows final states.
 
-## Content
-Name things by what the user does: "Generate business names", "Check domains". No unverifiable claims.
-
-Scope note: this covers the domain tool site. Product cards and cart patterns from the e-commerce brief don't apply here.
+## Gates
+Checked with Hallmark's `sloplint --render`: 0 FAIL, 0 open Reflex; the waivers are stamped in `globals.css`.
