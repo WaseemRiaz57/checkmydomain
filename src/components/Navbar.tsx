@@ -7,6 +7,7 @@ const HOSTINGER_OFFER_URL =
 
 const navLinks = [
   { label: "Home", href: "/" },
+  { label: "Name Generator", href: "/tool" },
   { label: "Domain Checker", href: "/domain-checker" },
   { label: "FAQ", href: "/#faq" },
 ];
@@ -18,35 +19,29 @@ export default function Navbar() {
         href={HOSTINGER_OFFER_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="block bg-gradient-to-r from-purple-600 to-indigo-600 px-4 py-2.5 text-center text-sm font-semibold leading-snug text-white shadow-lg shadow-purple-950/20 transition-opacity hover:opacity-95 sm:text-base"
+        className="block border-b border-rule bg-paper-3 px-4 py-2 text-center text-sm leading-snug text-ink-2 transition-colors hover:text-ink"
       >
-        <span className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-          <span>🚀 Launch your project today! Get 20% OFF Web Hosting + a FREE Domain.</span>
-          <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white ring-1 ring-white/20">
-            Claim Offer
-          </span>
-        </span>
+        <span className="hidden sm:inline">Launch your project today! </span>Get 20% off web hosting<span className="hidden sm:inline"> and a free domain</span>.{" "}
+        <span className="whitespace-nowrap font-semibold text-lime underline underline-offset-4">Claim offer</span>
       </a>
 
       <nav
         aria-label="Primary navigation"
-        className="relative border-b border-white/5 bg-dark-bg/80 backdrop-blur-md"
+        className="relative border-b border-rule bg-paper/95"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          {/* Logo */}
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Link href="/" className="flex items-center gap-2" aria-label="CheckMyDomain home">
             <Zap className="h-6 w-6 text-lime" />
-            <span className="text-lg font-bold tracking-tight text-white">
+            <span className="text-lg font-bold tracking-tight text-ink">
               CheckMyDomain
             </span>
           </Link>
 
-          {/* Center nav links (desktop) */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden items-center gap-8 md:flex">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
-                className="text-sm font-medium text-slate-400 hover:text-[#84CC16] transition-colors"
+                className="whitespace-nowrap text-sm font-medium text-ink-2 transition-colors hover:text-lime"
                 href={link.href}
               >
                 {link.label}

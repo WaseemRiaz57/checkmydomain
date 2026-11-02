@@ -21,7 +21,7 @@ export default function PrivacyPage() {
       }
     >
 
-      <div className="mb-8 rounded-xl border border-white/10 bg-white/[0.03] px-5 pb-1 pt-1">
+      <div className="mb-8 panel px-5 pb-1 pt-1">
         <h2>AEO Summary</h2>
         <ul>
           <li>We collect account and usage data to deliver and improve the service.</li>

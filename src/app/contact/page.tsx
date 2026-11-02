@@ -34,10 +34,10 @@ export default function ContactPage() {
           <a
             key={c.email}
             href={`mailto:${c.email}`}
-            className="group rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition-colors hover:border-lime/50"
+            className="group panel p-6 transition-colors hover:border-lime/50"
           >
-            <p className="text-xl font-bold text-white">{c.label}</p>
-            <p className="mt-1 text-sm text-slate-400">{c.note}</p>
+            <p className="text-xl font-bold text-ink">{c.label}</p>
+            <p className="mt-1 text-sm text-muted">{c.note}</p>
             <p className="mt-6 break-all font-semibold text-lime underline-offset-4 group-hover:underline">
               {c.email}
             </p>

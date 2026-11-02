@@ -63,35 +63,35 @@ export default function ToolPage() {
       <ToolClient />
 
       <section
-        className="border-t border-white/5 bg-[#0A0A0F] px-4 py-20 text-white sm:px-6"
+        className="border-t border-rule px-4 py-20 text-ink sm:px-6 md:py-24"
         aria-labelledby="tool-guide-heading"
       >
-        <div className="mx-auto max-w-4xl">
-          <div className="space-y-12 text-slate-300">
+        <div className="mx-auto max-w-6xl">
+          <div className="max-w-5xl space-y-12 text-ink-2 [&_p]:max-w-prose">
             <div>
               <h2
                 id="tool-guide-heading"
-                className="mb-5 text-3xl font-bold tracking-tight text-white sm:text-4xl"
+                className="mb-5 text-4xl font-bold tracking-[-0.02em] text-ink sm:text-5xl"
               >
                 How the AI business name generator works
               </h2>
-              <ol className="list-decimal space-y-3 pl-5 text-lg leading-8 marker:font-semibold marker:text-[#84CC16]">
+              <ol className="list-decimal space-y-3 pl-5 text-lg leading-8 marker:font-semibold marker:text-lime">
                 <li>
-                  <strong className="font-semibold text-white">
+                  <strong className="font-semibold text-ink">
                     Describe your brand.
                   </strong>{" "}
                   Tell the generator about your business, your values and your
                   industry in your own words.
                 </li>
                 <li>
-                  <strong className="font-semibold text-white">
+                  <strong className="font-semibold text-ink">
                     Get brandable name ideas.
                   </strong>{" "}
                   The AI suggests names based on your description, not random
                   word combinations.
                 </li>
                 <li>
-                  <strong className="font-semibold text-white">
+                  <strong className="font-semibold text-ink">
                     Check the domains.
                   </strong>{" "}
                   Check each name across the extensions that matter to you,
@@ -100,14 +100,14 @@ export default function ToolPage() {
                   checks, use the{" "}
                   <Link
                     href="/domain-checker"
-                    className="font-semibold text-[#84CC16] underline decoration-[#84CC16]/40 underline-offset-4 hover:decoration-[#84CC16]"
+                    className="font-semibold text-lime underline decoration-lime/40 underline-offset-4 hover:decoration-lime"
                   >
                     bulk domain checker
                   </Link>
                   .
                 </li>
                 <li>
-                  <strong className="font-semibold text-white">
+                  <strong className="font-semibold text-ink">
                     Register with a registrar.
                   </strong>{" "}
                   When a name works, open a registration provider from the
@@ -118,7 +118,7 @@ export default function ToolPage() {
             </div>
 
             <div>
-              <h2 className="mb-5 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              <h2 className="mb-5 text-4xl font-bold tracking-[-0.02em] text-ink sm:text-5xl">
                 What makes a name brandable?
               </h2>
               <p className="text-lg leading-8">
@@ -132,27 +132,27 @@ export default function ToolPage() {
             </div>
           </div>
 
-          <section className="mt-20" aria-labelledby="tool-faq-heading">
+          <section className="mt-20 max-w-5xl [&_p]:max-w-prose" aria-labelledby="tool-faq-heading">
             <script
               type="application/ld+json"
               dangerouslySetInnerHTML={{
                 __html: JSON.stringify(faqJsonLd).replace(/</g, "\u003c"),
               }}
             />
-            <h2 id="tool-faq-heading" className="mb-8 text-3xl font-bold text-white">
+            <h2 id="tool-faq-heading" className="mb-8 text-3xl font-bold text-ink">
               Frequently asked questions
             </h2>
-            <div className="border-t border-white/10">
+            <div className="border-t border-rule">
               {faqs.map(({ question, answer }) => (
                 <details
                   key={question}
-                  className="group border-b border-white/10 open:bg-transparent"
+                  className="group border-b border-rule open:bg-transparent"
                 >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold text-white">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold text-ink">
                     <span>{question}</span>
-                    <span className="text-slate-400 group-open:text-[#84CC16]">+</span>
+                    <span className="text-muted group-open:text-lime">+</span>
                   </summary>
-                  <p className="pb-5 leading-7 text-slate-300">{answer}</p>
+                  <p className="pb-5 leading-7 text-ink-2">{answer}</p>
                 </details>
               ))}
             </div>

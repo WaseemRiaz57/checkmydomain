@@ -40,23 +40,23 @@ const statusConfig = {
   taken: {
     label: "Taken",
     icon: XCircle,
-    badge: "bg-red-500/15 text-red-400 border border-red-500/20",
+    badge: "bg-error/15 text-error border border-error/20",
     row: "opacity-60",
-    iconColor: "text-red-400",
+    iconColor: "text-error",
   },
   premium: {
     label: "Premium",
     icon: CheckCircle2,
-    badge: "bg-amber-500/15 text-amber-400 border border-amber-500/20",
-    row: "hover:bg-amber-500/5",
-    iconColor: "text-amber-400",
+    badge: "bg-warn/15 text-warn border border-warn/20",
+    row: "hover:bg-warn/5",
+    iconColor: "text-warn",
   },
   error: {
     label: "Error",
     icon: XCircle,
-    badge: "bg-slate-500/15 text-slate-400 border border-slate-500/20",
+    badge: "bg-muted/15 text-muted border border-muted/20",
     row: "opacity-40",
-    iconColor: "text-slate-400",
+    iconColor: "text-muted",
   },
 };
 
@@ -198,18 +198,16 @@ export default function DomainResults({ results, onRegenerate }: Props) {
         <div>
           <div className="flex items-center gap-2 mb-1">
             <Globe className="h-5 w-5 text-lime" />
-            <p className="text-sm font-medium text-white">
+            <p className="text-sm font-medium text-ink">
               {results.length} domains checked
             </p>
           </div>
           <div className="flex items-center gap-3 text-xs">
             <span className="text-lime">{totalAvailable} available</span>
-            <span className="text-slate-400">·</span>
-            <span className="text-red-400">{totalTaken} taken</span>
+                        <span className="text-error">{totalTaken} taken</span>
             {totalError > 0 && (
               <>
-                <span className="text-slate-400">·</span>
-                <span className="text-slate-400">{totalError} error</span>
+                                <span className="text-muted">{totalError} error</span>
               </>
             )}
           </div>
@@ -218,7 +216,7 @@ export default function DomainResults({ results, onRegenerate }: Props) {
         {/* Regenerate */}
         <button
           onClick={onRegenerate}
-          className="flex items-center gap-2 px-4 py-2 rounded-xl border border-white/10 text-xs font-medium text-slate-300 hover:text-white hover:border-white/20 hover:bg-white/5 transition-all"
+          className="flex items-center gap-2 px-4 py-2 rounded-lg border border-rule text-xs font-medium text-ink-2 hover:text-ink hover:border-muted/60 hover:bg-ink/5 transition-colors"
         >
           <RefreshCw className="h-3.5 w-3.5" />
           Start Over
@@ -231,20 +229,20 @@ export default function DomainResults({ results, onRegenerate }: Props) {
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-4">
         {/* Search */}
         <div className="relative flex-1">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             aria-label="Search available domains"
             placeholder="Search domains..."
-            className="w-full bg-white/[0.04] border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-lime/40 focus:ring-1 focus:ring-lime/20 transition-all"
+            className="w-full bg-paper border border-muted/60 rounded-lg pl-10 pr-4 py-2.5 text-sm text-ink placeholder:text-muted focus:outline-none focus:border-lime/40 focus:ring-1 focus:ring-lime/20 transition-colors"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery("")}
               aria-label="Clear domain search"
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-ink transition-colors"
             >
               <X className="h-4 w-4" />
             </button>
@@ -258,9 +256,9 @@ export default function DomainResults({ results, onRegenerate }: Props) {
             onClick={() => setSortOpen(!sortOpen)}
             aria-expanded={sortOpen}
             aria-haspopup="listbox"
-            className="h-[42px] px-4 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-slate-300 flex items-center gap-2 hover:bg-white/[0.08] hover:border-white/20 transition-all w-full sm:w-auto"
+            className="h-[42px] px-4 rounded-lg bg-paper border border-muted/60 text-sm text-ink-2 flex items-center gap-2 hover:bg-ink/[0.08] hover:border-muted/60 transition-colors w-full sm:w-auto"
           >
-            <span className="text-slate-400 text-xs">Sort:</span>
+            <span className="text-muted text-xs">Sort:</span>
             <span className="font-medium">{SORT_OPTIONS.find((o) => o.value === sortBy)?.label}</span>
             <ChevronDown className={`h-3.5 w-3.5 ml-1 transition-transform ${sortOpen ? "rotate-180" : ""}`} />
           </button>
@@ -273,7 +271,7 @@ export default function DomainResults({ results, onRegenerate }: Props) {
                 transition={{ duration: 0.15 }}
                 role="listbox"
                 aria-labelledby="domain-results-sort"
-                className="absolute right-0 top-full mt-2 z-50 w-52 bg-[#1a1a2e] border border-white/10 rounded-xl shadow-2xl overflow-hidden"
+                className="absolute right-0 top-full mt-2 z-50 w-52 bg-paper-2 border border-rule rounded-lg shadow-2xl overflow-hidden"
               >
                 {SORT_OPTIONS.map((opt) => (
                   <button
@@ -287,7 +285,7 @@ export default function DomainResults({ results, onRegenerate }: Props) {
                     className={`w-full px-4 py-2.5 text-left text-sm flex items-center justify-between transition-colors ${
                       sortBy === opt.value
                         ? "bg-lime/10 text-lime"
-                        : "text-slate-300 hover:bg-white/5"
+                        : "text-ink-2 hover:bg-ink/5"
                     }`}
                   >
                     {opt.label}
@@ -303,16 +301,16 @@ export default function DomainResults({ results, onRegenerate }: Props) {
         <button
           onClick={() => setFiltersOpen(!filtersOpen)}
           aria-expanded={filtersOpen}
-          className={`h-[42px] px-4 rounded-xl border text-sm font-medium flex items-center gap-2 transition-all shrink-0 ${
+          className={`h-[42px] px-4 rounded-lg border text-sm font-medium flex items-center gap-2 transition-colors shrink-0 ${
             filtersOpen || activeFilterCount > 0
               ? "bg-lime/10 border-lime/30 text-lime"
-              : "bg-white/[0.04] border-white/10 text-slate-300 hover:bg-white/[0.08]"
+              : "bg-ink/[0.04] border-rule text-ink-2 hover:bg-ink/[0.08]"
           }`}
         >
           <SlidersHorizontal className="h-4 w-4" />
           Filters
           {activeFilterCount > 0 && (
-            <span className="h-5 w-5 rounded-full bg-lime text-dark-bg text-[10px] font-bold flex items-center justify-center">
+            <span className="h-5 w-5 rounded-full bg-lime text-paper text-xs font-bold flex items-center justify-center">
               {activeFilterCount}
             </span>
           )}
@@ -331,23 +329,23 @@ export default function DomainResults({ results, onRegenerate }: Props) {
             transition={{ duration: 0.25 }}
             className="overflow-hidden"
           >
-            <div className="mb-4 p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
+            <div className="mb-4 p-4 rounded-lg bg-ink/[0.02] border border-rule">
               {/* Toggle Filters Row */}
               <div className="flex flex-wrap items-center gap-3 mb-4">
                 {/* Selected Only */}
                 <button
                   onClick={() => setShowOnlySelected(!showOnlySelected)}
                   aria-pressed={showOnlySelected}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all flex items-center gap-1.5 ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors flex items-center gap-1.5 ${
                     showOnlySelected
                       ? "bg-lime/15 border-lime/40 text-lime"
-                      : "bg-white/[0.03] border-white/10 text-slate-400 hover:border-white/20"
+                      : "bg-ink/[0.03] border-rule text-muted hover:border-muted/60"
                   }`}
                 >
                   <Star className="h-3 w-3" />
                   Selected Only
                   {selectedDomains.size > 0 && (
-                    <span className="text-[10px] opacity-70">({selectedDomains.size})</span>
+                    <span className="text-xs opacity-70">({selectedDomains.size})</span>
                   )}
                 </button>
 
@@ -359,7 +357,7 @@ export default function DomainResults({ results, onRegenerate }: Props) {
                       setActiveExtFilters([]);
                       setSearchQuery("");
                     }}
-                    className="px-3 py-1.5 rounded-full text-xs font-medium text-red-400 border border-red-500/20 hover:bg-red-500/10 transition-all flex items-center gap-1"
+                    className="px-3 py-1.5 rounded-full text-xs font-medium text-error border border-error/20 hover:bg-error/10 transition-colors flex items-center gap-1"
                   >
                     <X className="h-3 w-3" />
                     Clear All
@@ -369,7 +367,7 @@ export default function DomainResults({ results, onRegenerate }: Props) {
 
               {/* Extension Filter Pills */}
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                <p className="text-xs font-semibold  text-muted mb-2">
                   Filter by Extension
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -381,10 +379,10 @@ export default function DomainResults({ results, onRegenerate }: Props) {
                         key={ext}
                         onClick={() => toggleExtFilter(ext)}
                         aria-pressed={isActive}
-                        className={`px-3 py-1 rounded-full text-xs font-semibold border transition-all ${
+                        className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${
                           isActive
                             ? "bg-lime/15 border-lime/40 text-lime"
-                            : "bg-white/[0.03] border-white/10 text-slate-400 hover:border-white/20"
+                            : "bg-ink/[0.03] border-rule text-muted hover:border-muted/60"
                         }`}
                       >
                         {ext}
@@ -403,23 +401,23 @@ export default function DomainResults({ results, onRegenerate }: Props) {
           SELECT ALL + RESULTS COUNT
          ════════════════════════════════════════ */}
       <div className="flex items-center justify-between mb-3">
-        <p className="text-xs text-slate-400">
-          Showing <span className="text-white font-medium">{filteredResults.length}</span> of {results.length} results
+        <p className="text-xs text-muted">
+          Showing <span className="text-ink font-medium">{filteredResults.length}</span> of {results.length} results
         </p>
         <button
           onClick={handleSelectAllFiltered}
-          className="flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-lime transition-colors"
+          className="flex items-center gap-1.5 text-xs font-medium text-muted hover:text-lime transition-colors"
         >
           <span
-            className={`h-4 w-4 rounded border-2 flex items-center justify-center transition-all ${
+            className={`h-4 w-4 rounded border-2 flex items-center justify-center transition-colors ${
               allFilteredSelected
                 ? "bg-lime border-lime"
                 : someFilteredSelected
                   ? "border-lime/60 bg-lime/20"
-                  : "border-white/20"
+                  : "border-muted/60"
             }`}
           >
-            {allFilteredSelected && <Check className="h-2.5 w-2.5 text-dark-bg" strokeWidth={3} />}
+            {allFilteredSelected && <Check className="h-2.5 w-2.5 text-paper" strokeWidth={3} />}
             {someFilteredSelected && !allFilteredSelected && <Minus className="h-2.5 w-2.5 text-lime" strokeWidth={3} />}
           </span>
           {allFilteredSelected ? "Deselect All" : "Select All"}
@@ -429,11 +427,11 @@ export default function DomainResults({ results, onRegenerate }: Props) {
       {/* ════════════════════════════════════════
           DOMAIN LIST
          ════════════════════════════════════════ */}
-      <div className="glass-card rounded-xl overflow-hidden">
+      <div className="panel rounded-lg overflow-hidden">
         {filteredResults.length === 0 ? (
           <div className="p-8 text-center">
-            <Search className="h-8 w-8 text-slate-400 mx-auto mb-3" />
-            <p className="text-sm text-slate-400">No domains match your filters.</p>
+            <Search className="h-8 w-8 text-muted mx-auto mb-3" />
+            <p className="text-sm text-muted">No domains match your filters.</p>
             <button
               onClick={() => {
                 setSearchQuery("");
@@ -460,7 +458,7 @@ export default function DomainResults({ results, onRegenerate }: Props) {
                 variants={rowVariants}
                 initial="hidden"
                 animate="visible"
-                className={`flex items-center justify-between gap-2 p-2 sm:p-3 border-b border-white/5 last:border-b-0 transition-colors ${config.row}`}
+                className={`flex items-center justify-between gap-2 p-2 sm:p-3 border-b border-rule last:border-b-0 transition-colors ${config.row}`}
               >
                 {/* Left: checkbox + icon + domain text */}
                 <div className="flex items-center gap-2 flex-1 min-w-0">
@@ -469,22 +467,22 @@ export default function DomainResults({ results, onRegenerate }: Props) {
                     onClick={() => toggleDomainSelection(domainKey)}
                     aria-label={`${isSelected ? "Deselect" : "Select"} ${domainName}`}
                     aria-pressed={isSelected}
-                    className={`h-5 w-5 rounded-md border-2 flex items-center justify-center flex-shrink-0 transition-all ${
+                    className={`h-5 w-5 rounded-md border-2 flex items-center justify-center flex-shrink-0 transition-colors ${
                       isSelected
                         ? "bg-lime border-lime"
-                        : "border-white/15 hover:border-white/30"
+                        : "border-rule hover:border-muted/60"
                     }`}
                   >
-                    {isSelected && <Check className="h-3 w-3 text-dark-bg" strokeWidth={3} />}
+                    {isSelected && <Check className="h-3 w-3 text-paper" strokeWidth={3} />}
                   </button>
 
                   {/* Status icon */}
                   <StatusIcon className={`h-4 w-4 flex-shrink-0 ${config.iconColor}`} />
 
                   {/* Domain name */}
-                  <p className="truncate text-sm sm:text-base font-medium text-white">
+                  <p className="truncate text-sm sm:text-base font-medium text-ink">
                     {result.domain}
-                    <span className="text-slate-400">{result.extension}</span>
+                    <span className="text-muted">{result.extension}</span>
                   </p>
                 </div>
 
@@ -502,7 +500,7 @@ export default function DomainResults({ results, onRegenerate }: Props) {
                         href={`https://www.hostinger.com/domain-name-results?domain=${encodeURIComponent(domainName)}&REFERRALCODE=checkmydomain`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="bg-lime-500 text-black text-xs px-2 py-1.5 sm:text-sm sm:px-4 sm:py-2 rounded-md font-semibold flex items-center gap-1 sm:gap-1.5 hover:bg-lime-400 transition-colors whitespace-nowrap"
+                        className="bg-lime text-paper text-xs px-2 py-1.5 sm:text-sm sm:px-4 sm:py-2 rounded-md font-semibold flex items-center gap-1 sm:gap-1.5 hover:bg-lime transition-colors whitespace-nowrap"
                       >
                         Buy Now
                         <ExternalLink className="h-3 w-3" />
@@ -511,9 +509,9 @@ export default function DomainResults({ results, onRegenerate }: Props) {
                         href="https://www.hostinger.com/pk?REFERRALCODE=checkmydomain"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="max-w-[11rem] text-right text-[11px] leading-snug text-purple-400 transition-colors hover:text-purple-300 sm:max-w-[16rem] sm:text-xs"
+                        className="max-w-[11rem] text-right text-xs leading-snug text-muted transition-colors hover:text-muted sm:max-w-[16rem] sm:text-xs"
                       >
-                        🎁 Pro Tip: Get this domain for FREE with Hostinger Web Hosting!
+                        Tip: get this domain for free with Hostinger web hosting.
                       </a>
                     </div>
                   )}
@@ -536,24 +534,24 @@ export default function DomainResults({ results, onRegenerate }: Props) {
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
             className="fixed bottom-0 left-0 right-0 z-50 p-4"
           >
-            <div className="max-w-4xl mx-auto glass-card rounded-2xl p-4 glow-lime border-lime/20">
+            <div className="max-w-4xl mx-auto panel rounded-lg p-4 border-lime/20">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="h-10 w-10 rounded-xl bg-lime/10 flex items-center justify-center">
+                  <div className="h-10 w-10 rounded-lg bg-lime/10 flex items-center justify-center">
                     <Star className="h-4 w-4 text-lime" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-white">
+                    <p className="text-sm font-medium text-ink">
                       {selectedDomains.size} domain{selectedDomains.size > 1 ? "s" : ""} saved
                     </p>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-muted">
                       Use &quot;Selected Only&quot; filter to view
                     </p>
                   </div>
                 </div>
                 <button
                   onClick={() => setSelectedDomains(new Set())}
-                  className="w-full sm:w-auto px-4 py-2 rounded-xl border border-white/10 text-xs font-medium text-slate-300 hover:bg-white/5 transition-all"
+                  className="w-full sm:w-auto px-4 py-2 rounded-lg border border-rule text-xs font-medium text-ink-2 hover:bg-ink/5 transition-colors"
                 >
                   Clear Selection
                 </button>

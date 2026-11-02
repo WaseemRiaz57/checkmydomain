@@ -18,7 +18,7 @@ export default function BlogPage() {
     >
       <Link
         href="/"
-        className="mt-6 inline-flex items-center rounded-xl bg-lime px-6 py-3 font-bold text-dark-bg no-underline transition-transform hover:-translate-y-0.5"
+        className="mt-6 inline-flex items-center rounded-card bg-lime px-6 py-3 font-bold text-paper no-underline transition-transform hover:-translate-y-0.5"
       >
         Return home
       </Link>

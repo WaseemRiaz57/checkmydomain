@@ -12,7 +12,7 @@ const NameResultsGrid = dynamic(
   () => import("@/components/tool/NameResultsGrid"),
   {
     loading: () => (
-      <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center text-sm text-slate-300">
+      <div className="panel p-6 text-center text-sm text-ink-2">
         Loading name options...
       </div>
     ),
@@ -21,7 +21,7 @@ const NameResultsGrid = dynamic(
 
 const DomainResults = dynamic(() => import("@/components/tool/DomainResults"), {
   loading: () => (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center text-sm text-slate-300">
+    <div className="panel p-6 text-center text-sm text-ink-2">
       Loading domain results...
     </div>
   ),
@@ -204,36 +204,32 @@ export default function ToolClient() {
   }, []);
 
   return (
+    <>
     <section
       aria-labelledby="tool-heading"
-      className="bg-dark-bg text-white min-h-screen pt-20 sm:pt-24 pb-32 px-4 sm:px-6 overflow-x-hidden"
+      className="px-4 pt-16 sm:px-6 md:pt-24"
     >
-      {isChecking && <DomainCheckingOverlay visible />}
-
-      <div
-        className="fixed inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(circle at 30% 10%, rgba(204, 255, 0, 0.06) 0%, transparent 50%), radial-gradient(circle at 70% 80%, rgba(204, 255, 0, 0.04) 0%, transparent 50%)",
-        }}
-      />
-
-      <div className="relative z-10 max-w-4xl mx-auto">
-        <div className="text-center mb-12">
+      <div className="mx-auto max-w-6xl">
+        <div>
           <h1
             id="tool-heading"
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4"
+            className="text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-6xl"
           >
-            <span className="text-white">AI Business Name Generator </span>
-            <span className="text-lime-500">and Domain Checker</span>
+            AI Business Name Generator and Domain Checker
           </h1>
-          <p className="text-neutral-400 text-lg max-w-2xl mx-auto">
+          <p className="mt-6 max-w-prose text-lg leading-relaxed text-ink-2">
             Describe your business, generate brandable company names with AI,
             then check matching domain availability in one guided workflow, a free domain name generator and checker for founders.
           </p>
         </div>
+      </div>
+    </section>
 
-        <div className="flex items-center justify-center gap-3 md:gap-6 mb-10">
+    <section className="px-4 pb-24 pt-10 sm:px-6 md:pb-32">
+      {isChecking && <DomainCheckingOverlay visible />}
+
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-8 flex flex-wrap items-center gap-3 md:gap-6">
           {steps.map((step, i) => {
             const StepIcon = step.icon;
             const isActive = activeStep === step.num;
@@ -246,17 +242,17 @@ export default function ToolClient() {
                     if (isCompleted) setActiveStep(step.num);
                   }}
                   disabled={!isCompleted}
-                  className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                  className={`flex items-center gap-2 px-4 py-2.5 rounded-card text-sm font-medium transition-colors ${
                     isActive
-                      ? "bg-lime-500/10 border border-lime-500 text-lime-500"
+                      ? "bg-lime/10 border border-lime text-lime"
                       : isCompleted
-                        ? "bg-white/5 border border-white/10 text-neutral-300 cursor-pointer hover:bg-white/10"
-                        : "bg-white/[0.02] border border-white/5 text-neutral-400"
+                        ? "bg-ink/5 border border-rule text-ink-2 cursor-pointer hover:bg-ink/10"
+                        : "bg-ink/[0.02] border border-rule text-muted"
                   }`}
                 >
                   {isCompleted ? (
                     <div className="h-5 w-5 rounded-full bg-lime flex items-center justify-center">
-                      <Check className="h-3 w-3 text-dark-bg" strokeWidth={3} />
+                      <Check className="h-3 w-3 text-paper" strokeWidth={3} />
                     </div>
                   ) : (
                     <StepIcon className="h-4 w-4" />
@@ -268,7 +264,7 @@ export default function ToolClient() {
                 {i < steps.length - 1 && (
                   <div
                     className={`h-px w-8 md:w-12 transition-colors ${
-                      activeStep > step.num ? "bg-lime/40" : "bg-white/10"
+                      activeStep > step.num ? "bg-lime/40" : "bg-ink/10"
                     }`}
                   />
                 )}
@@ -278,7 +274,7 @@ export default function ToolClient() {
         </div>
 
         {error && (
-          <div className="mb-6 flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 px-4 sm:px-5 py-3 text-sm text-red-300 break-words">
+          <div className="mb-6 flex items-center gap-2 rounded-card border border-error/20 bg-error/10 px-4 sm:px-5 py-3 text-sm text-error break-words">
             <svg
               aria-hidden="true"
               className="h-4 w-4 shrink-0"
@@ -295,7 +291,7 @@ export default function ToolClient() {
           </div>
         )}
 
-        <div className="rounded-3xl p-6 md:p-8 bg-[#1a1a1a] border border-neutral-800 shadow-[0_8px_30px_rgba(0,0,0,0.35)]">
+        <div className="rounded-card p-6 md:p-8 bg-paper-2 border border-paper-3 ">
           {activeStep === 1 && (
             <BusinessInputForm
               onSubmit={handleFormSubmit}
@@ -327,5 +323,6 @@ export default function ToolClient() {
         </div>
       </div>
     </section>
+    </>
   );
 }

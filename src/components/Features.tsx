@@ -35,10 +35,10 @@ export default function Features() {
       aria-labelledby="features-heading"
       className="px-4 py-24 sm:px-6 lg:py-32"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-6xl">
         <h2
           id="features-heading"
-          className="max-w-2xl text-balance text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl"
+          className="max-w-2xl text-balance text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-ink sm:text-5xl"
         >
           Two tools. Use one, or use both.
         </h2>
@@ -48,13 +48,13 @@ export default function Features() {
             <article
               key={t.id}
               id={t.id}
-              className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.02] p-7 sm:p-9"
+              className="flex flex-col rounded-card border border-rule bg-ink/[0.02] p-7 sm:p-9"
             >
-              <h3 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              <h3 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
                 {t.title}
               </h3>
-              <p className="mt-3 text-lg leading-relaxed text-slate-300">{t.lead}</p>
-              <ul className="mt-6 space-y-3 text-slate-400">
+              <p className="mt-3 text-lg leading-relaxed text-ink-2">{t.lead}</p>
+              <ul className="mt-6 space-y-3 text-muted">
                 {t.points.map((p) => (
                   <li key={p} className="flex gap-3">
                     <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-lime" />
@@ -64,7 +64,7 @@ export default function Features() {
               </ul>
               <Link
                 href={t.href}
-                className="group mt-8 inline-flex items-center gap-2 self-start rounded-xl bg-lime px-5 py-3 font-bold text-dark-bg transition-transform duration-200 hover:-translate-y-0.5"
+                className="group mt-8 inline-flex items-center gap-2 self-start whitespace-nowrap rounded-card bg-lime px-4 py-3 text-sm font-bold sm:px-5 sm:text-base text-paper transition-transform duration-200 hover:-translate-y-0.5"
               >
                 {t.cta}
                 <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-0.5" />
