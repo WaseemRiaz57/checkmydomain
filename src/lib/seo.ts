@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const SITE_URL = "https://www.checkmydomain.me";
-export const SOCIAL_IMAGE = "/og-image.png";
+export const SOCIAL_IMAGE = "https://www.checkmydomain.me/og-image.png";
 
 type PageMetadataOptions = {
   title: string;
