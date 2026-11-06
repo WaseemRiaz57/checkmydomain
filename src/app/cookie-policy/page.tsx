@@ -1,3 +1,4 @@
+import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -20,7 +21,6 @@ export default function CookiePolicyPage() {
         </>
       }
     >
-
       <h2>What Are Cookies?</h2>
       <p>
         Cookies are small text files stored on your browser to help websites remember your preferences, maintain sessions, and improve performance.
@@ -36,6 +36,9 @@ export default function CookiePolicyPage() {
       <h2>Managing Cookies</h2>
       <p>
         You can manage or delete cookies from your browser settings. Disabling essential cookies may impact core product functionality.
+      </p>
+      <p>
+        <Link href="/tool">AI Name Generator</Link> · <Link href="/domain-checker">Domain Checker</Link>
       </p>
     </PageShell>
   );
