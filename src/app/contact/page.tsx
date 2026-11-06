@@ -36,7 +36,7 @@ export default function ContactPage() {
             href={`mailto:${c.email}`}
             className="group panel p-6 transition-colors hover:border-lime/50"
           >
-            <p className="text-xl font-bold text-ink">{c.label}</p>
+            <h2 className="text-xl font-bold text-ink">{c.label}</h2>
             <p className="mt-1 text-sm text-muted">{c.note}</p>
             <p className="mt-6 break-all font-semibold text-lime underline-offset-4 group-hover:underline">
               {c.email}
