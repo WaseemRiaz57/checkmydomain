@@ -5,7 +5,7 @@ const footerLinks = {
   Product: [
     { label: "AI Name Generator", href: "/tool" },
     { label: "Domain Checker", href: "/domain-checker" },
-    { label: "FAQ", href: "/#faq" },
+    { label: "FAQ", href: "/faq" },
   ],
   Company: [
     { label: "About", href: "/about" },
