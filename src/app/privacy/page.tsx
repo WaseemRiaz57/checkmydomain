@@ -1,3 +1,4 @@
+import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -20,7 +21,6 @@ export default function PrivacyPage() {
         </>
       }
     >
-
       <div className="mb-8 panel px-5 pb-1 pt-1">
         <h2>AEO Summary</h2>
         <ul>
@@ -43,8 +43,8 @@ export default function PrivacyPage() {
 
       <h2>2. How We Use Your Data</h2>
       <ul>
-        <li>Provide AI-generated naming suggestions tailored to your context.</li>
-        <li>Run and display domain availability checks.</li>
+        <li>Provide <Link href="/tool">AI-generated naming suggestions</Link> tailored to your context.</li>
+        <li>Run and display <Link href="/domain-checker">domain availability checks</Link>.</li>
         <li>Improve product quality, reliability, and user experience.</li>
         <li>Communicate important updates, support responses, and security notices.</li>
       </ul>
@@ -64,15 +64,30 @@ export default function PrivacyPage() {
         Depending on your jurisdiction, you may have rights regarding your personal data.
       </p>
       <ul>
-        <li>Request a copy of your personal data.</li>
+        <li>Access a copy of your personal data.</li>
         <li>Request correction of inaccurate information.</li>
-        <li>Request deletion of your account and related data, subject to legal requirements.</li>
-        <li>Object to or restrict certain processing activities.</li>
+        <li>Request deletion of your account and associated data.</li>
+        <li>Withdraw consent where processing is based on consent.</li>
       </ul>
 
-      <h2>Contact</h2>
+      <h2>5. Data Retention</h2>
       <p>
-        For privacy requests, contact us at <span className="mail">privacy@checkmydomain.com</span>.
+        We retain data only as long as needed for service operation, security, legal obligations, and resolving disputes.
+      </p>
+
+      <h2>6. Security Measures</h2>
+      <p>
+        We use technical and organisational measures such as access controls, encryption in transit, and monitoring. No system can guarantee absolute security, but we work to protect the information you share with us.
+      </p>
+
+      <h2>7. Children</h2>
+      <p>
+        CheckMyDomain is not intended for users under 16 years of age. We do not knowingly collect data from children.
+      </p>
+
+      <h2>8. Contact</h2>
+      <p>
+        For privacy questions or requests, contact us at privacy@checkmydomain.com.
       </p>
     </PageShell>
   );
