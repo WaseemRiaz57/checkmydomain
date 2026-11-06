@@ -1,3 +1,4 @@
+import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -18,7 +19,8 @@ export default function AboutPage() {
     >
       <h2>What is CheckMyDomain?</h2>
       <p>
-        CheckMyDomain combines AI name generation with live domain verification so you can move from idea to launch without switching between multiple tools.
+        CheckMyDomain combines <Link href="/tool">AI name generation</Link> with{" "}
+        <Link href="/domain-checker">live domain verification</Link> so you can move from idea to launch without switching between multiple tools.
       </p>
       <ul>
         <li>Get AI-powered product naming suggestions generated from your business description.</li>
@@ -26,7 +28,6 @@ export default function AboutPage() {
         <li>Check selected domain extensions using DNS lookups with an RDAP fallback.</li>
         <li>Evaluate options in one workflow designed for speed and clarity.</li>
       </ul>
-
       <h2>Why Choose Our AI Naming Tool?</h2>
       <p>
         Most naming workflows are slow and fragmented. We built CheckMyDomain to reduce cognitive load and help teams make naming decisions with confidence.
@@ -35,7 +36,6 @@ export default function AboutPage() {
       <p>Designed for startups, solo builders, agencies, and product teams launching new ideas.</p>
       <h3>Fast by Default</h3>
       <p>Generate and validate names in minutes, not hours of manual searching.</p>
-
       <h2>AEO Quick Answers</h2>
       <h3>How does CheckMyDomain generate names?</h3>
       <p>
