@@ -1,3 +1,4 @@
+import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -20,7 +21,6 @@ export default function TermsPage() {
         </>
       }
     >
-
       <ol>
         <li>
           <h2>Acceptance of Terms</h2>
@@ -28,9 +28,8 @@ export default function TermsPage() {
             You must be legally capable of entering into this agreement. If you use the service on behalf of an organization, you confirm you have authority to bind that organization.
           </p>
         </li>
-
         <li>
-          <h2>Account Responsi<wbr />bilities</h2>
+          <h2>Account Responsibilities</h2>
           <p>
             You are responsible for safeguarding your credentials and for all activity under your account.
           </p>
@@ -40,7 +39,6 @@ export default function TermsPage() {
             <li>Notify us promptly of unauthorized access.</li>
           </ul>
         </li>
-
         <li>
           <h2>Acceptable Use</h2>
           <p>You agree not to misuse the platform, including:</p>
@@ -50,42 +48,36 @@ export default function TermsPage() {
             <li>Using the service for unlawful or fraudulent activities.</li>
           </ul>
         </li>
-
         <li>
           <h2>Intellectual Property</h2>
           <p>
             The platform interface, software, and branding are owned by CheckMyDomain and protected by applicable IP laws. You retain rights to your submitted business input content.
           </p>
         </li>
-
         <li>
           <h2>Service Availability</h2>
           <p>
             We aim for high availability but do not guarantee uninterrupted service. Features may change, improve, or be discontinued as the platform evolves.
           </p>
         </li>
-
         <li>
           <h2>Payment and Subscriptions</h2>
           <p>
             Paid plans, if offered, are billed under the pricing terms shown at purchase. Fees are non-refundable unless required by law.
           </p>
         </li>
-
         <li>
           <h2>Disclaimer and Limitation of Liability</h2>
           <p>
             The service is provided &quot;as is&quot;. To the maximum extent permitted by law, CheckMyDomain is not liable for indirect, incidental, or consequential damages arising from use of the platform.
           </p>
         </li>
-
         <li>
           <h2>Termination</h2>
           <p>
             We may suspend or terminate access for violations of these Terms or security risks. You may stop using the service at any time.
           </p>
         </li>
-
         <li>
           <h2>Contact</h2>
           <p>
@@ -93,6 +85,9 @@ export default function TermsPage() {
           </p>
         </li>
       </ol>
+      <p>
+        <Link href="/tool">AI Name Generator</Link> · <Link href="/domain-checker">Domain Checker</Link>
+      </p>
     </PageShell>
   );
 }
