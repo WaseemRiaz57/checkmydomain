@@ -9,7 +9,7 @@ const navLinks = [
   { label: "Home", href: "/" },
   { label: "Name Generator", href: "/tool" },
   { label: "Domain Checker", href: "/domain-checker" },
-  { label: "FAQ", href: "/#faq" },
+  { label: "FAQ", href: "/faq" },
 ];
 
 export default function Navbar() {
