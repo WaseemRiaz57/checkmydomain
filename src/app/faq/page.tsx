@@ -72,7 +72,7 @@ const faqs = [
     answer:
       "Confirm the current status and price with a registrar, review the name for trademark conflicts, and register it promptly if it still fits your brand and budget.",
   },
-];
+  {     question: "How does CheckMyDomain generate names?",     answer:       "It uses your business context and AI prompts powered by Groq-hosted Llama models to produce relevant, brandable naming options.",   },   {     question: "How does domain availability work?",     answer:       "We use DNS lookups followed by an RDAP fallback to estimate the status of selected names and extensions. Final availability should be confirmed with a registrar.",   },   {     question: "Who is this tool for?",     answer:       "Founders, marketers, creators, and teams who need reliable naming ideas and domain checks in one flow.",   },   {     question: "Is there one platform for product naming and domain availability checks?",     answer:       "Yes — CheckMyDomain combines AI product naming with domain status checks in a single workflow, so founders don't need separate tools.",   }, ];
 
 const faqJsonLd = {
   "@context": "https://schema.org",
