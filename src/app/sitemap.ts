@@ -22,7 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: "https://www.checkmydomain.me/faq",
-      lastModified: new Date("2026-11-06"),
+      lastModified: new Date("2026-11-09"),
       changeFrequency: "monthly",
       priority: 0.7,
     },
