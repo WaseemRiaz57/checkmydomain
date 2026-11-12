@@ -61,7 +61,7 @@ export default function NameBoard() {
               >
                 <th
                   scope="row"
-                  className="py-4 pl-4 pr-2 address text-base font-medium text-ink sm:py-5 sm:pl-5 sm:text-xl"
+                  className="py-4 pl-3 pr-2 address text-base font-medium text-ink sm:py-5 sm:pl-5 sm:text-xl"
                 >
                   {row.name}
                 </th>
@@ -74,9 +74,9 @@ export default function NameBoard() {
                         {TLDS[c]}
                       </div>
                       {!ready ? (
-                        <span className="inline-block h-6 w-11 animate-pulse rounded-md bg-ink/5" />
+                        <span className="inline-block h-6 w-9 sm:w-11 animate-pulse rounded-md bg-ink/5" />
                       ) : free ? (
-                        <span className="inline-flex h-6 items-center rounded-md bg-lime px-2 text-xs font-bold text-lime-ink transition-transform group-hover:-translate-y-0.5">
+                        <span className="inline-flex h-6 items-center rounded-md bg-lime px-1.5 sm:px-2 text-xs font-bold text-lime-ink transition-transform group-hover:-translate-y-0.5">
                           <span className="sr-only">{row.name}{TLDS[c]} is </span>Free
                         </span>
                       ) : (
