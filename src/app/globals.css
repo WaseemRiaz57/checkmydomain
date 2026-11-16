@@ -1,21 +1,17 @@
-/* Hallmark · shape: Two-door address desk · genre: modern-minimal · theme: custom · redesign: full · job: try · idea: "Every business name is an address; the site shows whether yours is still free" · vibe: "precise, dark olive, one lime signal"
- * paper: oklch(16% 0.014 128) · accent: oklch(94% 0.26 124) · display: Rethink Sans · body: Rethink Sans · hero: left-aligned head with a two-door search and a live-style address board · nav: wordmark left, links right · footer: wordmark and link columns · imagery: the product, built · signature: the address board resolving name by name
- * axes: dark/grotesk-heavy/chromatic-lime · posture: dark · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V4 · weakest: E, kept the existing lime brand colour on a tinted olive-black ground because the logo and brand are lime; the ground is tinted, not neutral near-black */
-/* Hallmark · waive 44c · compact head, document or tool begins within the first screen · CheckMyDomain content pages open with a compact head so the domain document or tool starts on the first screen */
-/* Hallmark · waive 44a · head sits high, the work follows directly below · the head of a CheckMyDomain content page sits high on purpose because the domain work below it is the page */
-/* Hallmark · waive 59 · head and body are separate sections 40 to 81px apart · CheckMyDomain document and tool pages keep head and body close so the domain form follows its heading */
-/* Hallmark · waive 78 · legal and about pages carry document headings under a page title · CheckMyDomain legal and about documents set section heads at document scale, since a domain policy is read, not scanned */
-/* Hallmark · waive 39b · controls are app UI, 32 to 40px with a larger hit area · CheckMyDomain tool controls are app UI at 32 to 40px with a 44px hit area for domain results and the name grid */
-/* Hallmark · reworded "Generate a business name. Check if its domain is available." to "Name your business, then check its domain." · 58 names the long opener */
+/* Hallmark · shape: Search taken apart · genre: cinematic tool · theme: custom · redesign: full · job: try · idea: "Every business name is an address; the site shows whether yours is still free" · vibe: "dark olive, condensed lettering, one lime signal, one daylight sheet"
+ * paper: oklch(16% 0.014 128) · accent: oklch(94% 0.26 124) · bone: oklch(93% 0.028 112) · display: Archivo condensed · body: Archivo · hero: headline beside a name search opened into four layers that close as you scroll · nav: wordmark left, links and one action right · footer: wordmark and link columns · imagery: the product, drawn in CSS · signature: the layers closing into one result board
+ * Earlier Hallmark waivers for the tool and document pages still apply: compact heads (44a, 44c, 59), document headings (78), app-scale controls (39b). */
 @import "./tokens.css";
 @import "./base.css" layer(base);
+@import "./scene.css";
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 h1, h2, h3 { overflow-wrap: break-word; min-width: 0; }
+/* Headings are set condensed, like lettering over a shop door. */
+h1, h2 { font-stretch: var(--stretch-display); word-spacing: 0.08em; }
 
 @layer base {
   html { color-scheme: dark; }
@@ -34,6 +30,46 @@ h1, h2, h3 { overflow-wrap: break-word; min-width: 0; }
     border-radius: var(--radius-card);
     color: var(--color-ink);
   }
+  /* Buttons. Primary fills with ink from the bottom on hover; quiet draws its edge in. */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 3.25rem; padding: 0 1.5rem; border-radius: var(--radius-control);
+    font-weight: 700; font-size: 1.0625rem; white-space: nowrap; text-decoration: none;
+    transition: background-size 0.4s var(--ease-out), color 0.25s, box-shadow 0.25s, transform 0.12s;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary {
+    color: var(--color-accent-ink);
+    background: linear-gradient(var(--color-ink), var(--color-ink)) bottom / 100% 0 no-repeat, var(--color-accent);
+  }
+  .btn-primary:hover { background-size: 100% 100%, auto; }
+  .btn-quiet { color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-muted); }
+  .btn-quiet:hover { box-shadow: inset 0 0 0 2px var(--color-accent); }
+  .btn-ink {
+    color: var(--color-accent);
+    background: linear-gradient(var(--color-ink), var(--color-ink)) bottom / 100% 0 no-repeat, var(--color-paper);
+  }
+  .btn-ink:hover { background-size: 100% 100%, auto; color: var(--color-paper); }
+
+  .btn-dark { color: var(--color-bone); background: linear-gradient(var(--color-accent), var(--color-accent)) bottom / 100% 0 no-repeat, var(--color-bone-ink); }
+  .btn-dark:hover { background-size: 100% 100%, auto; color: var(--color-accent-ink); }
+
+  /* Section headings on the homepage */
+  .display { font-size: var(--text-section); font-weight: 800; font-stretch: var(--stretch-display); line-height: 0.95; letter-spacing: var(--tracking-display); }
+
+  /* The daylight sheet that rides up over the scene */
+  .sheet { position: relative; z-index: 10; border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; background: var(--color-bone); color: var(--color-bone-ink); }
+  .sheet ::selection { background: var(--color-bone-ink); color: var(--color-bone); }
+  .sheet :focus-visible { outline-color: var(--color-bone-ink); }
+
+  /* Tool names open from condensed to full width under the pointer */
+  .service-name { font-stretch: 64%; transition: font-stretch 0.5s var(--ease-out); }
+  @media (hover: hover) { .service:hover .service-name { font-stretch: 100%; } }
+
+  /* Nav links: underline draws from the left */
+  .nav-link { background: linear-gradient(var(--color-accent), var(--color-accent)) left bottom / 0 2px no-repeat; padding-block: 0.375rem; transition: background-size 0.3s var(--ease-out), color 0.2s; }
+  .nav-link:hover { background-size: 100% 2px; color: var(--color-ink); }
+
   .skip-link {
     position: absolute; left: var(--space-md); top: -4rem; z-index: var(--z-modal);
     background: var(--color-accent); color: var(--color-accent-ink);

@@ -1,6 +1,6 @@
 import Hero from "@/components/Hero";
 import Features from "@/components/Features";
-import Steps from "@/components/Steps";
+import Tools from "@/components/Tools";
 import FAQ from "@/components/FAQ";
 import CTA from "@/components/CTA";
 import { createPageMetadata, SITE_URL } from "@/lib/seo";
@@ -110,7 +110,7 @@ export default function Home() {
       />
       <Hero />
       <Features />
-      <Steps />
+      <Tools />
       <FAQ />
       <CTA />
     </>

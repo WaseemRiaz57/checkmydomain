@@ -61,13 +61,8 @@ export default function HeroPanel() {
         ))}
       </div>
 
-      <form
-        id="hero-panel"
-        role="tabpanel"
-        aria-labelledby={`tab-${active}`}
-        action={tab.action}
-        method="get"
-      >
+      <div id="hero-panel" role="tabpanel" aria-labelledby={`tab-${active}`}>
+      <form action={tab.action} method="get">
         <label htmlFor="hero-input" className="mb-2 block text-sm font-medium text-ink-2">
           {tab.inputLabel}
         </label>
@@ -108,6 +103,7 @@ export default function HeroPanel() {
           ))}
         </div>
       </form>
+      </div>
     </div>
   );
 }

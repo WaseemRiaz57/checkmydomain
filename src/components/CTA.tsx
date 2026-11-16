@@ -1,27 +1,25 @@
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 export default function CTA() {
   return (
-    <section className="px-4 pb-24 sm:px-6 lg:pb-32" aria-labelledby="cta-heading">
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 rounded-[2rem] bg-lime px-6 py-12 sm:px-12 sm:py-16 lg:flex-row lg:items-end">
-        <div className="max-w-2xl">
+    <section
+      aria-labelledby="cta-heading"
+      className="relative z-10 bg-lime px-4 py-24 text-lime-ink sm:px-6 lg:py-36"
+    >
+      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
+        <div>
           <h2
             id="cta-heading"
-            className="text-balance text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] text-paper sm:text-6xl"
+            className="max-w-[10em] text-[clamp(3.25rem,10vw,9rem)] font-extrabold leading-[0.86] [font-stretch:64%]"
           >
             Your name is probably still available.
           </h2>
-          <p className="mt-4 max-w-md text-lg text-paper/70">
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-lime-ink/80">
             Describe your business and see what&apos;s open. It takes about a minute.
           </p>
         </div>
-        <Link
-          href="/tool"
-          className="group inline-flex shrink-0 items-center gap-2 rounded-card bg-paper px-7 py-4 text-base font-bold text-lime transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-paper"
-        >
+        <Link href="/tool" className="btn btn-ink shrink-0 focus-visible:outline-paper">
           Start searching
-          <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
         </Link>
       </div>
     </section>
