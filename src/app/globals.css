@@ -1,5 +1,5 @@
-/* Hallmark · shape: Site taken apart · genre: cinematic studio · theme: custom · redesign: full · job: hire · idea: "The domain is only the address; we build the place" · vibe: "night street, shopfront lettering, one lime signal, one daylight sheet"
- * paper: oklch(16% 0.014 128) · accent: oklch(94% 0.26 124) · bone: oklch(93% 0.028 112) · display: Archivo condensed · body: Archivo · hero: headline beside a website opened into four layers that close as you scroll · nav: wordmark left, links and one action right · footer: wordmark and link columns · imagery: the product, drawn in CSS · signature: the layers closing into one site
+/* Hallmark · shape: Search taken apart · genre: cinematic tool · theme: custom · redesign: full · job: try · idea: "Every business name is an address; the site shows whether yours is still free" · vibe: "dark olive, condensed lettering, one lime signal, one daylight sheet"
+ * paper: oklch(16% 0.014 128) · accent: oklch(94% 0.26 124) · bone: oklch(93% 0.028 112) · display: Archivo condensed · body: Archivo · hero: headline beside a name search opened into four layers that close as you scroll · nav: wordmark left, links and one action right · footer: wordmark and link columns · imagery: the product, drawn in CSS · signature: the layers closing into one result board
  * Earlier Hallmark waivers for the tool and document pages still apply: compact heads (44a, 44c, 59), document headings (78), app-scale controls (39b). */
 @import "./tokens.css";
 @import "./base.css" layer(base);
@@ -51,6 +51,9 @@ h1, h2 { font-stretch: var(--stretch-display); word-spacing: 0.08em; }
   }
   .btn-ink:hover { background-size: 100% 100%, auto; color: var(--color-paper); }
 
+  .btn-dark { color: var(--color-bone); background: linear-gradient(var(--color-accent), var(--color-accent)) bottom / 100% 0 no-repeat, var(--color-bone-ink); }
+  .btn-dark:hover { background-size: 100% 100%, auto; color: var(--color-accent-ink); }
+
   /* Section headings on the homepage */
   .display { font-size: var(--text-section); font-weight: 800; font-stretch: var(--stretch-display); line-height: 0.95; letter-spacing: var(--tracking-display); }
 
@@ -59,18 +62,9 @@ h1, h2 { font-stretch: var(--stretch-display); word-spacing: 0.08em; }
   .sheet ::selection { background: var(--color-bone-ink); color: var(--color-bone); }
   .sheet :focus-visible { outline-color: var(--color-bone-ink); }
 
-  /* Service names open from condensed to full width under the pointer */
+  /* Tool names open from condensed to full width under the pointer */
   .service-name { font-stretch: 64%; transition: font-stretch 0.5s var(--ease-out); }
   @media (hover: hover) { .service:hover .service-name { font-stretch: 100%; } }
-
-  /* Process: the rail fills and each step lights as it is reached */
-  .rail { transform-origin: top; transform: scaleY(var(--p, 1)); }
-  [data-live] .step { opacity: 0.62; transition: opacity 0.5s var(--ease-out); }
-  [data-live] .step-mark { background: var(--color-paper); color: var(--color-muted); transition: background-color 0.4s, color 0.4s; }
-  [data-step="1"] .step:nth-child(-n+1), [data-step="2"] .step:nth-child(-n+2),
-  [data-step="3"] .step:nth-child(-n+3), [data-step="4"] .step:nth-child(-n+4) { opacity: 1; }
-  [data-step="1"] .step:nth-child(-n+1) .step-mark, [data-step="2"] .step:nth-child(-n+2) .step-mark,
-  [data-step="3"] .step:nth-child(-n+3) .step-mark, [data-step="4"] .step:nth-child(-n+4) .step-mark { background: var(--color-accent); color: var(--color-accent-ink); }
 
   /* Nav links: underline draws from the left */
   .nav-link { background: linear-gradient(var(--color-accent), var(--color-accent)) left bottom / 0 2px no-repeat; padding-block: 0.375rem; transition: background-size 0.3s var(--ease-out), color 0.2s; }

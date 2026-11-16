@@ -1,3 +1,4 @@
+import Link from "next/link";
 import HeroPanel from "@/components/HeroPanel";
 import NameBoard from "@/components/NameBoard";
 
@@ -10,11 +11,17 @@ export default function Tools() {
     >
       <div className="mx-auto max-w-6xl">
         <h2 id="tools-heading" className="display max-w-[13em] text-ink">
-          Not open yet? Start with the name.
+          Start with an idea, or a name you already have.
         </h2>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-2">
-          Our free tools suggest business names and show which domains are
-          still available. No signup, and no obligation to hire us afterwards.
+          Free, no signup. Need to check a whole shortlist?{" "}
+          <Link
+            href="/domain-checker"
+            className="font-medium text-ink underline decoration-lime/50 decoration-2 underline-offset-4 transition-colors hover:text-lime hover:decoration-lime"
+          >
+            Use the bulk checker
+          </Link>
+          .
         </p>
 
         <div className="mt-12 grid items-start gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">

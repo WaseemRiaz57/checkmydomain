@@ -10,17 +10,16 @@ export default function CTA() {
         <div>
           <h2
             id="cta-heading"
-            className="max-w-[9em] text-[clamp(3.25rem,10vw,9rem)] font-extrabold leading-[0.86] [font-stretch:64%]"
+            className="max-w-[10em] text-[clamp(3.25rem,10vw,9rem)] font-extrabold leading-[0.86] [font-stretch:64%]"
           >
-            Tell us about your business.
+            Your name is probably still available.
           </h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-lime-ink/80">
-            A few lines is enough: what you do, where you are, and what you
-            want the website to change.
+            Describe your business and see what&apos;s open. It takes about a minute.
           </p>
         </div>
-        <Link href="/contact" className="btn btn-ink shrink-0 focus-visible:outline-paper">
-          Start a project
+        <Link href="/tool" className="btn btn-ink shrink-0 focus-visible:outline-paper">
+          Start searching
         </Link>
       </div>
     </section>

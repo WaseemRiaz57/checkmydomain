@@ -9,13 +9,7 @@ type NavLink = {
   href: string;
 };
 
-export default function MobileNav({
-  links,
-  action,
-}: {
-  links: NavLink[];
-  action: NavLink;
-}) {
+export default function MobileNav({ links }: { links: NavLink[] }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -26,7 +20,7 @@ export default function MobileNav({
   }, [mobileOpen]);
 
   return (
-    <div className="lg:hidden">
+    <div className="md:hidden">
       <button
         className="flex h-11 w-11 items-center justify-center rounded-control text-ink transition-colors hover:bg-ink/10"
         onClick={() => setMobileOpen((open) => !open)}
@@ -53,13 +47,6 @@ export default function MobileNav({
               {link.label}
             </Link>
           ))}
-          <Link
-            href={action.href}
-            className="btn btn-primary mt-6 w-full"
-            onClick={() => setMobileOpen(false)}
-          >
-            {action.label}
-          </Link>
         </div>
       )}
     </div>

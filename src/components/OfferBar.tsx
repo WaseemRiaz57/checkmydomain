@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 const HOSTINGER_OFFER_URL =
   "https://www.hostinger.com/pk?REFERRALCODE=checkmydomain";
 
-/** Hosting offer for people using the tools. Kept off the studio homepage. */
+/** Hosting offer for people using the tools. Kept off the homepage, where the opening scene pins under the nav. */
 export default function OfferBar() {
   if (usePathname() === "/") return null;
 

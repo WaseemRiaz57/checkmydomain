@@ -1,5 +1,5 @@
-/* The opening scene: a website taken apart into its four layers, then closed
- * into one as the visitor scrolls. Motion is driven by CSS variables that
+/* The opening scene: one name search taken apart into its four layers, then
+ * closed into a single result board as the visitor scrolls. Motion is driven by CSS variables that
  * ScrollProgress writes (--p, --h, --c, --k) and by [data-step].
  * Without [data-live] (no JS, or reduced motion) it is a still: the open model
  * beside the headline, with the four captions listed underneath. */
@@ -110,64 +110,31 @@
   box-shadow: 0 0 0 1.5px oklch(var(--c-accent) / 0.9);
 }
 
-/* ── the bakery site, drawn in em ─────────────────────────── */
+/* ── one example search, drawn in em ─────────────────────── */
 .m-base { background: var(--color-paper-2); overflow: hidden; }
-.m-pos { position: absolute; display: block; }
-.wire { border: 1px dashed oklch(var(--c-muted) / 0.55); border-radius: 0.4em; }
+.wire { border: 1px dashed oklch(var(--c-muted) / 0.55); border-radius: 0.4em; opacity: calc(1 - var(--c)); }
 
-.m-chrome { position: absolute; inset: 0 0 auto; height: 2.4em; border-bottom: 1px solid var(--color-rule); }
-.m-chrome i { position: absolute; top: 0.9em; width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--color-rule); }
-.m-chrome i:nth-child(1) { left: 1em; } .m-chrome i:nth-child(2) { left: 2em; } .m-chrome i:nth-child(3) { left: 3em; }
-.m-address { position: absolute; left: 12em; top: 0.5em; width: 16em; height: 1.4em; border-radius: 0.7em; }
-.m-address-text { display: grid; place-items: center; }
-.m-address-text::before { content: ""; }
-.m-address-text { font: 500 0.72em/1 var(--font-outlier); color: var(--color-ink-2); left: calc(12em / 0.72); top: calc(0.5em / 0.72); width: calc(16em / 0.72); height: calc(1.4em / 0.72); }
+.m-bar { position: absolute; inset: 0 0 auto; height: 3.4em; display: flex; align-items: center; gap: 0.8em; padding: 0 1em; border-bottom: 1px solid var(--color-rule); }
+.m-field { flex: 1; padding: 0.55em 0.9em; border-radius: 0.5em; box-shadow: inset 0 0 0 1px var(--color-rule); background: var(--color-paper); font-size: 0.85em; color: var(--color-ink-2); white-space: nowrap; overflow: hidden; }
+.m-go { padding: 0.55em 1em; border-radius: 0.5em; background: var(--color-accent); color: var(--color-accent-ink); font-size: 0.85em; font-weight: 700; white-space: nowrap; }
 
-.m-page { inset: 2.4em 0 0; background: var(--color-paper-3); border-radius: 0 0 0.9em 0.9em; }
-.m-nav { left: 2em; right: 2em; top: 2.75em; height: 1.5em; }
-.m-awning { left: 0; right: 0; top: 4.6em; height: 1.7em; }
-.m-head { left: 2em; top: 7.5em; width: 20.5em; height: 5.2em; }
-.m-sub { left: 2em; top: 13.5em; width: 17em; height: 1.2em; }
-.m-btns { left: 2em; top: 15.6em; width: 17em; height: 2em; }
-.m-img { left: 25em; top: 7.5em; width: 13em; height: 10.1em; border-radius: 0.8em; }
-.m-tile { top: 19.2em; width: 11.33em; height: 4.4em; border-radius: 0.6em; }
-.m-tile-1 { left: 2em; } .m-tile-2 { left: 14.33em; } .m-tile-3 { left: 26.67em; }
+.m-row { position: absolute; left: 0; right: 0; height: 5.4em; border-bottom: 1px solid var(--color-rule); }
+.m-row:last-child { border-bottom: 0; }
+.m-row-clear { border-color: transparent; }
+.m-name { position: absolute; left: 1.6em; top: 1.7em; width: 12em; height: 2em; }
+.m-name-text { top: 0; height: 100%; width: auto; display: flex; align-items: center; font-family: var(--font-outlier); font-weight: 500; letter-spacing: -0.02em; color: var(--color-ink); }
+/* text size is set on an inner box so the em offsets above stay in model units */
+.m-name-text { font-size: 1.55em; left: calc(1.6em / 1.55); }
+.m-cell { position: absolute; top: 1.1em; width: 4.3em; height: 3.2em; }
+.m-cell-text { display: flex; flex-direction: column; justify-content: center; gap: 0.35em; }
+.m-cell-text i { font-style: normal; font-size: 0.7em; line-height: 1; color: var(--color-muted); }
+.m-cell-text b { align-self: flex-start; padding: 0.35em 0.6em; border-radius: 0.4em; font-size: 0.75em; line-height: 1; font-weight: 400; color: var(--color-muted); text-decoration: line-through; padding-left: 0; }
+.m-cell-text b[data-free] { padding-left: 0.6em; background: var(--color-accent); color: var(--color-accent-ink); font-weight: 700; text-decoration: none; }
 
-.m-awning.wire { border-radius: 0; border-inline: 0; }
-.m-awning-fill {
-  height: 2.2em;
-  background: repeating-linear-gradient(90deg, var(--color-accent) 0 2em, var(--color-bone) 2em 4em);
-  /* scalloped hem, like a shop awning */
-  -webkit-mask: linear-gradient(#000 0 0) top / 100% 1.7em no-repeat, radial-gradient(circle at 1em 0, #000 0.98em, #0000 1em) 0 1.7em / 2em 1em repeat-x;
-          mask: linear-gradient(#000 0 0) top / 100% 1.7em no-repeat, radial-gradient(circle at 1em 0, #000 0.98em, #0000 1em) 0 1.7em / 2em 1em repeat-x;
-}
-.m-img-fill { background: var(--color-bone); overflow: hidden; }
-.m-img-fill b { position: absolute; left: 50%; top: 26%; width: 7em; height: 7em; margin-left: -3.5em; border-radius: 50%; background: var(--color-accent); }
-.m-img-fill::after { content: ""; position: absolute; inset: 62% 0 0; background: oklch(var(--c-bone-ink) / 0.9); }
-.m-fill-a { background: oklch(var(--c-ink) / 0.07); }
-.m-fill-b { background: oklch(var(--c-ink) / 0.07); }
-.m-fill-c { background: oklch(var(--c-accent) / 0.16); }
-
-.m-nav-text { display: flex; align-items: center; gap: 1.6em; font-size: 0.78em; left: calc(2em / 0.78); right: calc(2em / 0.78); top: calc(2.75em / 0.78); height: calc(1.5em / 0.78); color: var(--color-ink-2); }
-.m-nav-text b { margin-right: auto; font-weight: 800; font-stretch: 75%; font-size: 1.25em; color: var(--color-ink); }
-.m-head-text { font-size: 2.75em; font-weight: 800; font-stretch: 66%; line-height: 0.92; color: var(--color-ink); left: calc(2em / 2.75); top: calc(7.5em / 2.75); width: calc(20.5em / 2.75); height: auto; }
-.m-sub-text { font-size: 0.82em; color: var(--color-ink-2); left: calc(2em / 0.82); top: calc(13.5em / 0.82); width: calc(20em / 0.82); white-space: nowrap; }
-.m-btns-text { display: flex; gap: 0.8em; font-size: 0.78em; font-weight: 700; left: calc(2em / 0.78); top: calc(15.6em / 0.78); width: auto; height: calc(2em / 0.78); }
-.m-btns-text > * { display: grid; place-items: center; padding: 0 1.2em; border-radius: 0.5em; white-space: nowrap; }
-.m-btns-text b { background: var(--color-accent); color: var(--color-accent-ink); }
-.m-btns-text span { box-shadow: inset 0 0 0 1px var(--color-muted); color: var(--color-ink); }
-.m-tile-text { display: flex; align-items: flex-end; padding: 0.7em 0.9em; font-size: 0.9em; font-weight: 700; font-stretch: 80%; color: var(--color-ink); top: calc(19.2em / 0.9); width: calc(11.33em / 0.9); height: calc(4.4em / 0.9); }
-.m-tile-text.m-tile-1 { left: calc(2em / 0.9); } .m-tile-text.m-tile-2 { left: calc(14.33em / 0.9); } .m-tile-text.m-tile-3 { left: calc(26.67em / 0.9); }
-
-.m-found { position: absolute; right: -1.2em; bottom: -2em; width: 16.5em; padding: 0.9em; border-radius: 0.9em; background: var(--color-bone); color: var(--color-bone-ink); box-shadow: 0 1.2em 2.4em oklch(8% 0.01 128 / 0.5); }
-.m-query { display: block; padding: 0.45em 0.9em; border-radius: 1em; background: oklch(var(--c-bone-ink) / 0.08); font-size: 0.72em; }
-.m-result { display: flex; gap: 0.7em; align-items: flex-start; margin-top: 0.8em; }
-.m-result b { display: block; font-size: 0.95em; font-weight: 800; font-stretch: 80%; line-height: 1.1; }
-.m-result div span { display: block; margin-top: 0.25em; font-size: 0.66em; opacity: 0.75; }
-.m-pin { flex: none; width: 1.3em; height: 1.3em; margin-top: 0.1em; border-radius: 50% 50% 50% 0; rotate: -45deg; background: var(--color-bone-ink); box-shadow: inset 0 0 0 0.38em var(--color-bone-ink), inset 0 0 0 1em var(--color-accent); }
-.m-actions { display: flex; gap: 0.4em; margin-top: 0.8em; font-size: 0.66em; font-weight: 700; }
-.m-actions span { padding: 0.45em 0.9em; border-radius: 1em; box-shadow: inset 0 0 0 1px oklch(var(--c-bone-ink) / 0.3); }
-.m-actions span:first-child { background: var(--color-bone-ink); color: var(--color-bone); box-shadow: none; }
+.m-found { position: absolute; right: -1.2em; bottom: -2em; width: 15.5em; padding: 1.1em; border-radius: 0.9em; background: var(--color-bone); color: var(--color-bone-ink); box-shadow: 0 1.2em 2.4em oklch(8% 0.01 128 / 0.5); }
+.m-domain { display: block; font-family: var(--font-outlier); font-size: 1.2em; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+.m-note { display: block; margin-top: 0.4em; font-size: 0.78em; opacity: 0.75; }
+.m-open { display: inline-block; margin-top: 1em; padding: 0.6em 1em; border-radius: 0.5em; background: var(--color-bone-ink); color: var(--color-bone); font-size: 0.78em; font-weight: 700; }
 
 /* ── captions ─────────────────────────────────────────────── */
 /* still layout: a plain list under the model */

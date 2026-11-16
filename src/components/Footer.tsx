@@ -2,16 +2,14 @@ import { Zap } from "lucide-react";
 import Link from "next/link";
 
 const footerLinks = {
-  Studio: [
-    { label: "Services", href: "/#services" },
-    { label: "Process", href: "/#process" },
-    { label: "About", href: "/about" },
-    { label: "Contact", href: "/contact" },
-  ],
-  "Free tools": [
+  Product: [
     { label: "AI Name Generator", href: "/tool" },
     { label: "Domain Checker", href: "/domain-checker" },
     { label: "FAQ", href: "/faq" },
+  ],
+  Company: [
+    { label: "About", href: "/about" },
+    { label: "Contact", href: "/contact" },
   ],
   Legal: [
     { label: "Privacy Policy", href: "/privacy" },
@@ -32,9 +30,8 @@ export default function Footer() {
               <span className="font-bold text-ink">CheckMyDomain</span>
             </Link>
             <p className="text-sm text-muted leading-relaxed max-w-xs">
-              A web studio for local businesses: websites, local SEO and
-              care after launch. Plus free tools for naming a business and
-              checking its domain.
+              AI-powered domain discovery for founders, creators, and
+              businesses. Find your perfect domain in seconds.
             </p>
           </div>
 

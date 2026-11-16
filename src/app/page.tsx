@@ -1,16 +1,14 @@
 import Hero from "@/components/Hero";
-import Services from "@/components/Services";
-import Steps from "@/components/Steps";
+import Features from "@/components/Features";
 import Tools from "@/components/Tools";
 import FAQ from "@/components/FAQ";
 import CTA from "@/components/CTA";
-import { homeFaqs } from "@/lib/home-faqs";
 import { createPageMetadata, SITE_URL } from "@/lib/seo";
 
 const title =
-  "Web Design, Development & SEO for Local Businesses | CheckMyDomain";
+  "Free AI Business Name Generator with Domain Check | CheckMyDomain";
 const description =
-  "CheckMyDomain is a web studio for local businesses: custom websites, local SEO and Google Business Profile setup, plus free business name and domain tools.";
+  "Generate brandable business names with AI and check domain availability instantly across .com, .ai, .io and more. Free to use, no signup. Try CheckMyDomain.";
 
 export const metadata = createPageMetadata({
   title,
@@ -46,16 +44,7 @@ const siteGraphJsonLd = {
       name: "CheckMyDomain",
       url: "https://www.checkmydomain.me/",
       description:
-        "CheckMyDomain is a web studio for local businesses. It designs and builds websites, sets up local SEO and Google Business Profiles, and runs free tools for naming a business and checking domain availability.",
-      knowsAbout: [
-        "Web design",
-        "Web development",
-        "Local SEO",
-        "Google Business Profile",
-        "E-commerce websites",
-        "Branding and naming",
-        "Website maintenance and hosting",
-      ],
+        "CheckMyDomain is a free AI tool that generates brandable business names and checks domain availability in one flow.",
       founder: {
         "@type": "Person",
         name: "Waseem Riaz",
@@ -74,11 +63,32 @@ const siteGraphJsonLd = {
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: homeFaqs.map((faq) => ({
-    "@type": "Question",
-    name: faq.question,
-    acceptedAnswer: { "@type": "Answer", text: faq.answer },
-  })),
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Can CheckMyDomain generate business names and check domains?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes. Describe your business in the AI name generator, choose the ideas you like, and check matching domains across your selected extensions, such as .com, .ai and .io, in the same flow.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Do I need an account to use the tools?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "No. You can generate business names and run domain checks without signing up.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Should I confirm an available domain before registering it?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes. Domain status can change, so confirm availability, registration price and renewal terms with a registrar before purchase.",
+      },
+    },
+  ],
 };
 
 export const dynamic = "force-static";
@@ -99,8 +109,7 @@ export default function Home() {
         }}
       />
       <Hero />
-      <Services />
-      <Steps />
+      <Features />
       <Tools />
       <FAQ />
       <CTA />

@@ -4,14 +4,11 @@ import MobileNav from "@/components/MobileNav";
 import OfferBar from "@/components/OfferBar";
 
 const navLinks = [
-  { label: "Services", href: "/#services" },
-  { label: "Process", href: "/#process" },
+  { label: "Home", href: "/" },
   { label: "Name Generator", href: "/tool" },
   { label: "Domain Checker", href: "/domain-checker" },
   { label: "FAQ", href: "/faq" },
 ];
-
-const action = { label: "Start a project", href: "/contact" };
 
 export default function Navbar() {
   return (
@@ -30,7 +27,7 @@ export default function Navbar() {
             </span>
           </Link>
 
-          <div className="hidden items-center gap-7 lg:flex">
+          <div className="hidden items-center gap-8 md:flex">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -40,12 +37,9 @@ export default function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <Link href={action.href} className="btn btn-primary !min-h-10 !px-4 !text-sm">
-              {action.label}
-            </Link>
           </div>
 
-          <MobileNav links={navLinks} action={action} />
+          <MobileNav links={navLinks} />
         </div>
       </nav>
     </header>

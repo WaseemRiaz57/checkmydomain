@@ -1,5 +1,22 @@
 import Link from "next/link";
-import { homeFaqs } from "@/lib/home-faqs";
+
+const homeFaqs = [
+  {
+    question: "Can CheckMyDomain generate business names and check domains?",
+    answer:
+      "Yes. Describe your business in the AI name generator, choose the ideas you like, and check matching domains across selected extensions.",
+  },
+  {
+    question: "Do I need an account to use the tools?",
+    answer:
+      "No. You can generate business names and run domain checks without signing up.",
+  },
+  {
+    question: "Should I confirm an available domain before registering it?",
+    answer:
+      "Yes. Domain status can change, so confirm availability, registration price, and renewal terms with a registrar before purchase.",
+  },
+];
 
 export default function FAQ() {
   return (
@@ -14,7 +31,7 @@ export default function FAQ() {
             Questions people ask before they start.
           </h2>
           <p className="mt-6 text-ink-2">
-            More on the tools in the{" "}
+            More answers in the{" "}
             <Link
               href="/faq"
               className="font-semibold text-ink underline decoration-lime decoration-2 underline-offset-4 hover:text-lime"
