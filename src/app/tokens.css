@@ -14,11 +14,15 @@
   --c-ink: 96% 0.012 120; --c-ink-2: 84% 0.016 124; --c-muted: 72% 0.02 125;
   --c-accent: 94% 0.26 124; --c-accent-ink: 16% 0.014 128;
   --c-error: 72% 0.16 27; --c-warn: 82% 0.14 85;
+  /* daylight sheet: the one light surface, used when the page moves from the night scene to the services list */
+  --c-bone: 93% 0.028 112; --c-bone-ink: 19% 0.02 128; --c-bone-rule: 80% 0.035 114;
   --color-paper: oklch(var(--c-paper)); --color-paper-2: oklch(var(--c-paper-2)); --color-paper-3: oklch(var(--c-paper-3));
   --color-ink: oklch(var(--c-ink)); --color-ink-2: oklch(var(--c-ink-2)); --color-muted: oklch(var(--c-muted));
   --color-rule: oklch(var(--c-rule));
+  --color-bone: oklch(var(--c-bone)); --color-bone-ink: oklch(var(--c-bone-ink)); --color-bone-rule: oklch(var(--c-bone-rule));
   --color-accent: oklch(var(--c-accent)); --color-accent-ink: oklch(var(--c-accent-ink)); --color-focus: oklch(var(--c-accent));
-  --font-display: var(--font-rethink), ui-sans-serif, system-ui, sans-serif; --font-body: var(--font-rethink), ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-azeret), ui-monospace, monospace;
-  --radius-card: 14px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
-  --tracking-display: -0.03em;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif; --font-body: var(--font-archivo), ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-azeret), ui-monospace, monospace;
+  --radius-card: 10px; --radius-control: 6px; --radius-sheet: clamp(20px, 3vw, 40px); --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --nav: 4.0625rem; /* nav row plus its hairline */
+  --tracking-display: -0.015em; --stretch-display: 68%;
 }

@@ -12,13 +12,21 @@ export const dynamic = "force-static";
 
 const contacts = [
   {
+    label: "New projects",
+    email: "partnerships@checkmydomain.com",
+    subject: "New website project",
+    note: "Tell us what your business does, where it is and what you want the website to change.",
+  },
+  {
     label: "Support",
     email: "support@checkmydomain.com",
+    subject: "",
     note: "Help with domain checks or the name generator.",
   },
   {
     label: "Partnerships",
     email: "partnerships@checkmydomain.com",
+    subject: "",
     note: "Business and partnership questions.",
   },
 ];
@@ -27,13 +35,13 @@ export default function ContactPage() {
   return (
     <PageShell
       title="Contact us"
-      intro="Need help with domain checks, account issues, or partnership opportunities? Email the team directly. We usually reply within 1 business day."
+      intro="Starting a website project, or need help with domain checks, account issues, or partnership opportunities? Email the team directly. We usually reply within 1 business day."
     >
       <div className="not-prose mt-8 grid gap-4 sm:grid-cols-2">
         {contacts.map((c) => (
           <a
-            key={c.email}
-            href={`mailto:${c.email}`}
+            key={c.label}
+            href={`mailto:${c.email}${c.subject ? `?subject=${encodeURIComponent(c.subject)}` : ""}`}
             className="group panel p-6 transition-colors hover:border-lime/50"
           >
             <h2 className="text-xl font-bold text-ink">{c.label}</h2>

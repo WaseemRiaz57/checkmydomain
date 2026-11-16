@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const TLDS = [".com", ".ai", ".io", ".co"] as const;
 
@@ -17,6 +17,7 @@ const OPEN = ROWS.flatMap((r) => r.free).filter(Boolean).length;
 
 export default function NameBoard() {
   const [resolved, setResolved] = useState(0);
+  const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -24,21 +25,32 @@ export default function NameBoard() {
       setResolved(TOTAL);
       return;
     }
-    let n = 0;
-    const start = setTimeout(() => {
-      const id = setInterval(() => {
-        n += 1;
-        setResolved(n);
-        if (n >= TOTAL) clearInterval(id);
-      }, 85);
-    }, 700);
-    return () => clearTimeout(start);
+    // Resolve the board when it scrolls into view, so the moment is seen.
+    let id: ReturnType<typeof setInterval> | undefined;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        let n = 0;
+        id = setInterval(() => {
+          n += 1;
+          setResolved(n);
+          if (n >= TOTAL) clearInterval(id);
+        }, 85);
+      },
+      { threshold: 0.4 },
+    );
+    if (ref.current) io.observe(ref.current);
+    return () => {
+      io.disconnect();
+      clearInterval(id);
+    };
   }, []);
 
   const done = resolved >= TOTAL;
 
   return (
-    <figure className="w-full">
+    <figure ref={ref} className="w-full">
       <div className="overflow-hidden rounded-card border border-rule bg-paper-2">
         <div className="flex items-baseline justify-between gap-4 border-b border-rule px-4 py-3 sm:px-5">
           <p className="text-sm text-ink-2">

@@ -1,62 +1,67 @@
+import ScrollProgress from "@/components/ScrollProgress";
+
 const steps = [
   {
-    title: "Describe",
-    description: "Write what you're building in a sentence or two.",
-    sample: "Subscription coffee for night-shift nurses",
+    title: "Talk",
+    body: "A call, or a visit if you are close by. We learn what you sell, who buys it and what the site has to do for you.",
   },
   {
-    title: "Pick names",
-    description: "Read the AI suggestions and keep the ones you like.",
-    sample: "Nightcap Roasters, Graveyard Grind, Dawnshift",
+    title: "Plan",
+    body: "You get a written scope, a page plan and a quote for your project. Nothing is built until you have agreed to it.",
   },
   {
-    title: "Check domains",
-    description: "See which extensions are open for each name you kept.",
-    sample: "nightcaproasters.co is open",
+    title: "Build",
+    body: "Design and code move together. You follow along on a working preview on your own phone, not a slideshow.",
+  },
+  {
+    title: "Launch and look after",
+    body: "We connect your domain, submit the site to Google and stay on for updates, fixes and questions.",
   },
 ];
 
 export default function Steps() {
   return (
-    <section
-      id="steps"
-      aria-labelledby="steps-heading"
-      className="border-t border-rule px-4 py-24 sm:px-6 lg:py-32"
+    <ScrollProgress
+      id="process"
+      mode="pass"
+      steps={[0.12, 0.36, 0.6, 0.84]}
+      labelledBy="process-heading"
+      className="relative z-10 bg-paper px-4 py-24 sm:px-6 lg:py-36"
     >
-      <div className="mx-auto max-w-6xl">
-        <h2
-          id="steps-heading"
-          className="max-w-2xl text-balance text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-ink sm:text-5xl"
-        >
-          From a rough idea to a name you can register.
-        </h2>
+      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <div className="lg:sticky lg:top-32 lg:self-start">
+          <h2 id="process-heading" className="display text-ink">
+            How a project runs, start to open door.
+          </h2>
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-2">
+            Four steps, in this order, with one person to talk to the whole
+            way through.
+          </p>
+        </div>
 
-        <ol className="mt-14 grid gap-10 md:grid-cols-3 md:gap-0">
-          {steps.map((s, i) => (
-            <li
-              key={s.title}
-              className="relative md:border-l md:border-rule md:px-8 md:first:border-l-0 md:first:pl-0"
-            >
-              <span
-                aria-hidden="true"
-                className="font-display text-7xl font-extrabold leading-none tracking-tighter text-ink/10 sm:text-8xl"
-              >
-                {i + 1}
-              </span>
-              <h3 className="mt-4 text-2xl font-semibold tracking-tight text-ink">
-                {s.title}
-              </h3>
-              <p className="mt-2 max-w-xs leading-relaxed text-muted">
-                {s.description}
-              </p>
-              <p className="mt-5 max-w-xs rounded-lg border border-rule bg-ink/[0.03] px-3.5 py-3 text-sm text-ink-2">
-                <span className="text-muted">e.g. </span>
-                {s.sample}
-              </p>
-            </li>
-          ))}
-        </ol>
+        <div className="relative">
+          <span aria-hidden="true" className="absolute bottom-6 left-[1.4375rem] top-6 w-px bg-rule" />
+          <span aria-hidden="true" className="rail absolute bottom-6 left-[1.4375rem] top-6 w-px bg-lime" />
+          <ol className="relative space-y-12 lg:space-y-16">
+            {steps.map((s, i) => (
+              <li key={s.title} className="step grid grid-cols-[3rem_1fr] gap-5 sm:gap-8">
+                <span
+                  aria-hidden="true"
+                  className="step-mark flex h-12 w-12 items-center justify-center rounded-full border border-rule bg-lime text-lg font-extrabold text-lime-ink"
+                >
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 className="text-3xl font-extrabold leading-none text-ink [font-stretch:68%] sm:text-4xl">
+                    {s.title}
+                  </h3>
+                  <p className="mt-3 max-w-md leading-relaxed text-ink-2">{s.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
-    </section>
+    </ScrollProgress>
   );
 }

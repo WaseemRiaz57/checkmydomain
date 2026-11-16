@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
-import { Rethink_Sans, Azeret_Mono } from "next/font/google";
+import { Archivo, Azeret_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Analytics } from "@vercel/analytics/react";
 import { SITE_URL, SOCIAL_IMAGE } from "@/lib/seo";
 
-const rethink = Rethink_Sans({
+// One variable family for everything. The width axis does the work:
+// headings run condensed like shopfront lettering, body runs at normal width.
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-rethink",
-  adjustFontFallback: false,
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
@@ -18,6 +20,7 @@ const azeret = Azeret_Mono({
   subsets: ["latin"],
   variable: "--font-azeret",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -103,9 +106,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className={`${archivo.variable} ${azeret.variable} scroll-smooth`}>
       <body
-        className={`${rethink.variable} ${azeret.variable} font-sans flex flex-col min-h-dvh relative`}
+        className="font-sans flex flex-col min-h-dvh relative"
       >
         <Navbar />
         <a href="#main-content" className="skip-link">

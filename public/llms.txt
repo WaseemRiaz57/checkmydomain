@@ -14,6 +14,10 @@
 - Workflow: Describe the brand, get AI name suggestions, check domain availability, then register through an external registrar if you choose.
 - Limitations: Domain status can change; confirm availability, price and renewal terms with a registrar before buying. CheckMyDomain does not assess trademark risk.
 
+## Studio services
+
+- CheckMyDomain also works as a web studio for local businesses: website design and development, local SEO, Google Business Profile setup, online stores and booking, naming and branding, and ongoing care and hosting. Projects are quoted individually; there is no public price list. Enquiries go through the contact page.
+
 ## Company
 
 - [About CheckMyDomain](https://www.checkmydomain.me/about): What CheckMyDomain is, why it was built, and quick answers about the tool.
