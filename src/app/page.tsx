@@ -69,7 +69,7 @@ const faqJsonLd = {
       name: "Can CheckMyDomain generate business names and check domains?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. Describe your business in the AI name generator, choose the ideas you like, and check matching domains across your selected extensions, such as .com, .ai and .io, in the same flow.",
+        text: "Yes. Describe your business in the AI name generator, choose the ideas you like, and check matching domains across selected extensions.",
       },
     },
     {
@@ -85,7 +85,7 @@ const faqJsonLd = {
       name: "Should I confirm an available domain before registering it?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. Domain status can change, so confirm availability, registration price and renewal terms with a registrar before purchase.",
+        text: "Yes. Domain status can change, so confirm availability, registration price, and renewal terms with a registrar before purchase.",
       },
     },
   ],

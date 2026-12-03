@@ -215,7 +215,7 @@ export default function ToolClient() {
             id="tool-heading"
             className="text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-6xl"
           >
-            AI Business Name Generator and Domain Checker
+            Free AI Business Name Generator with Domain Check
           </h1>
           <p className="mt-6 max-w-prose text-lg leading-relaxed text-ink-2">
             Describe your business, generate brandable company names with AI,

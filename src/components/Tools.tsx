@@ -19,7 +19,7 @@ export default function Tools() {
             href="/domain-checker"
             className="font-medium text-ink underline decoration-lime/50 decoration-2 underline-offset-4 transition-colors hover:text-lime hover:decoration-lime"
           >
-            Use the bulk checker
+            Use the bulk domain checker
           </Link>
           .
         </p>

@@ -6,7 +6,7 @@ import OfferBar from "@/components/OfferBar";
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "Name Generator", href: "/tool" },
-  { label: "Domain Checker", href: "/domain-checker" },
+  { label: "Bulk Domain Checker", href: "/domain-checker" },
   { label: "FAQ", href: "/faq" },
 ];
 

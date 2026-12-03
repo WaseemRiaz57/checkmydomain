@@ -1,4 +1,4 @@
-import PageShell from "@/components/PageShell";
+import Link from "next/link"; import PageShell from "@/components/PageShell";
 import { createPageMetadata } from "@/lib/seo";
 
 const faqs = [
@@ -88,9 +88,9 @@ const faqJsonLd = {
 };
 
 export const metadata = createPageMetadata({
-  title: "Frequently Asked Questions | CheckMyDomain",
+  title: "Domain Checker & Business Name Generator FAQ | CheckMyDomain",
   description:
-    "Answers about the AI business name generator, domain availability and registration.",
+    "Answers about the free bulk domain availability checker, AI business name generator with domain check, extensions, accuracy and registration.",
   path: "/faq",
 });
 
@@ -110,6 +110,6 @@ export default function FaqPage() {
           <p>{faq.answer}</p>
         </section>
       ))}
-    </PageShell>
+    <p>Try the <Link href="/domain-checker">bulk domain availability checker</Link> or the <Link href="/tool">business name generator with domain check</Link>.</p></PageShell>
   );
 }

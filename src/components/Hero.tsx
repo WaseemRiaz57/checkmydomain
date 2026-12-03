@@ -61,7 +61,7 @@ export default function Hero() {
                 Generate names
               </Link>
               <Link href="/domain-checker" className="btn btn-quiet">
-                Check a domain
+                Bulk domain checker
               </Link>
             </div>
           </div>

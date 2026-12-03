@@ -4,7 +4,7 @@ import { createPageMetadata } from "@/lib/seo";
 
 const title = "Free Bulk Domain Availability Checker | CheckMyDomain";
 const description =
-  "Check multiple domain names at once, free. Add your shortlist, pick extensions like .com, .ai and .io, and see every combination in one organized search.";
+  "Free bulk domain checker: check multiple domain names at once across .com, .ai, .io and more. See bulk domain availability results in one search — no signup.";
 
 export const metadata = createPageMetadata({
   title,
@@ -18,7 +18,7 @@ const faqs = [
   {
     question: "Can I check multiple domain names at once?",
     answer:
-      "Yes. Add several names, choose one or more extensions, and the tool checks every name-and-extension combination in the same search.",
+      "Yes. A bulk domain check lets you add several names, choose one or more extensions, and the tool checks every name-and-extension combination in the same search.",
   },
   {
     question: "Can I check .com, .ai and .io domains together?",
@@ -71,7 +71,7 @@ export default function DomainCheckerPage() {
                 id="domain-checker-guide-heading"
                 className="mb-5 text-4xl font-bold tracking-[-0.02em] text-ink sm:text-5xl"
               >
-                Check several domain ideas in one organized search
+                Bulk domain checker: check several domain ideas in one search
               </h2>
               <p className="text-lg leading-8">
                 A bulk domain availability checker takes a list of names and a

@@ -4,7 +4,7 @@ import Link from "next/link";
 const footerLinks = {
   Product: [
     { label: "AI Name Generator", href: "/tool" },
-    { label: "Domain Checker", href: "/domain-checker" },
+    { label: "Bulk Domain Checker", href: "/domain-checker" },
     { label: "FAQ", href: "/faq" },
   ],
   Company: [
