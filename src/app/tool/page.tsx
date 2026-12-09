@@ -42,6 +42,16 @@ const faqs = [
     answer:
       "A normal search checks one name at a time, while CheckMyDomain's AI domain checker generates many brandable ideas from a business description and checks their availability together using RDAP. It is free, requires no signup, and does not register domains itself.",
   },
+  {
+    question: "What is a business name generator with domain check?",
+    answer:
+      "It is a tool that turns a short description of a brand into brandable name ideas and then checks whether matching domains are available across extensions like .com, .ai and .io, so a founder does not fall in love with a name they cannot own online.",
+  },
+  {
+    question: "How do I check domain availability for a business name?",
+    answer:
+      "Describe the brand, get name ideas, then check each name across the extensions that matter. Confirm the final result with a registrar before paying, because availability can change and an available domain is not a trademark check.",
+  },
 ];
 
 const faqJsonLd = {
