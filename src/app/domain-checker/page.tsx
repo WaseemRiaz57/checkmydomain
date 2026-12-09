@@ -40,6 +40,11 @@ const faqs = [
     answer:
       "Confirm the current status and price with a registrar, review the name for trademark conflicts, and register it promptly if it still fits your brand and budget.",
   },
+  {
+    question: "What is a bulk domain availability checker?",
+    answer:
+        "It checks a list of names against a set of extensions in one search, so a shortlist can be compared across .com, .ai, .io and more instead of checking one name at a time.",
+  },
 ];
 
 const faqJsonLd = {
