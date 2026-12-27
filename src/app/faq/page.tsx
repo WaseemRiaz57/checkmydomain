@@ -88,7 +88,7 @@ const faqJsonLd = {
 };
 
 export const metadata = createPageMetadata({
-  title: "Domain Checker & Business Name Generator FAQ | CheckMyDomain",
+  title: "Business Name & Domain Checker FAQ | CheckMyDomain",
   description:
     "Answers about the free bulk domain availability checker, AI business name generator with domain check, extensions, accuracy and registration.",
   path: "/faq",
