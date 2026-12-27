@@ -3,9 +3,9 @@ import Link from "next/link";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "Free AI Business Name Generator with Domain Check | CheckMyDomain",
+  title: "Free AI Name Generator with Domain Check | CheckMyDomain",
   description:
-    "Free business name generator with domain check: describe your brand, get AI name ideas, and instantly check domain availability across .com, .ai and .io. No signup.",
+    "Free business name generator with domain check. Describe your brand, get AI name ideas, and check .com, .ai and .io availability instantly. No signup.",
   path: "/tool",
 });
 
