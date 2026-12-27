@@ -6,7 +6,7 @@ import CTA from "@/components/CTA";
 import { createPageMetadata, SITE_URL } from "@/lib/seo";
 
 const title =
-  "Free AI Business Name Generator with Domain Check | CheckMyDomain";
+  "CheckMyDomain — AI Business Name Generator & Domain Checker";
 const description =
   "Generate brandable business names with AI and check domain availability instantly across .com, .ai, .io and more. Free to use, no signup. Try CheckMyDomain.";
 
